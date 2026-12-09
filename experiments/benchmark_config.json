@@ -1,0 +1,66 @@
+{
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+  ],
+  "num_seeds": 30,
+  "population_size": 10,
+  "generations": 10,
+  "evaluation_budget": 100,
+  "max_failure_scenarios": 12,
+  "routing_strategy": "capacity_aware",
+  "weights": {
+    "performance": 0.25,
+    "resilience": 0.25,
+    "reliability": 0.2,
+    "bandwidth_efficiency": 0.15,
+    "cost_efficiency": 0.15
+  },
+  "constraints": {
+    "max_budget": null,
+    "budget_multiplier": 1.6,
+    "min_link_bandwidth_mbps": 100.0,
+    "min_delivery_ratio": 0.9,
+    "require_full_connectivity": true,
+    "max_articulation_points": null,
+    "require_two_edge_connected": false
+  },
+  "topologies": [
+    "data\\campus_network.json",
+    "data\\enterprise_office.json",
+    "data\\datacenter_fabric.json"
+  ],
+  "methods": [
+    "genetic_algorithm",
+    "greedy",
+    "random_search"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Small Campus Network (Synthetic)",
+  "description": "Synthetic 8-node university campus topology with gateway, dual core routers, building switches, and servers. Includes bridge links and cross-core congestion.",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "category": "campus",
+    "data_origin": "synthetic_benchmark"
+  },
+  "nodes": [
+    {"node_id": "GW1", "name": "ISP Edge Gateway", "device_type": "Gateway", "processing_capacity_mbps": 10000, "status": "active", "location": "NOC-Main", "cost": 2200, "x": 80, "y": 220},
+    {"node_id": "R1", "name": "Core Router North", "device_type": "Router", "processing_capacity_mbps": 12000, "status": "active", "location": "Core-A", "cost": 2800, "x": 280, "y": 120},
+    {"node_id": "R2", "name": "Core Router South", "device_type": "Router", "processing_capacity_mbps": 12000, "status": "active", "location": "Core-B", "cost": 2800, "x": 280, "y": 320},
+    {"node_id": "SW1", "name": "Engineering Bldg Switch", "device_type": "Switch", "processing_capacity_mbps": 5000, "status": "active", "location": "Eng-Hall", "cost": 1100, "x": 500, "y": 80},
+    {"node_id": "SW2", "name": "Science Bldg Switch", "device_type": "Switch", "processing_capacity_mbps": 5000, "status": "active", "location": "Sci-Hall", "cost": 1100, "x": 500, "y": 220},
+    {"node_id": "SW3", "name": "Library Bldg Switch", "device_type": "Switch", "processing_capacity_mbps": 4000, "status": "active", "location": "Library", "cost": 950, "x": 500, "y": 360},
+    {"node_id": "SRV1", "name": "Campus App Server", "device_type": "Server", "processing_capacity_mbps": 6000, "status": "active", "location": "DC-Rack1", "cost": 1800, "x": 720, "y": 140},
+    {"node_id": "SRV2", "name": "Academic DB Server", "device_type": "Server", "processing_capacity_mbps": 6000, "status": "active", "location": "DC-Rack2", "cost": 2000, "x": 720, "y": 300}
+  ],
+  "links": [
+    {"link_id": "L1", "source": "GW1", "target": "R1", "bandwidth_mbps": 1000, "latency_ms": 2.5, "cost": 720, "reliability": 0.999, "status": "active"},
+    {"link_id": "L2", "source": "R1", "target": "R2", "bandwidth_mbps": 1000, "latency_ms": 2.0, "cost": 700, "reliability": 0.999, "status": "active"},
+    {"link_id": "L3", "source": "R1", "target": "SW1", "bandwidth_mbps": 500, "latency_ms": 3.5, "cost": 460, "reliability": 0.997, "status": "active"},
+    {"link_id": "L4", "source": "R1", "target": "SW2", "bandwidth_mbps": 1000, "latency_ms": 4.0, "cost": 750, "reliability": 0.998, "status": "active"},
+    {"link_id": "L5", "source": "R2", "target": "SW2", "bandwidth_mbps": 500, "latency_ms": 3.5, "cost": 460, "reliability": 0.997, "status": "active"},
+    {"link_id": "L6", "source": "R2", "target": "SW3", "bandwidth_mbps": 500, "latency_ms": 4.5, "cost": 490, "reliability": 0.996, "status": "active"},
+    {"link_id": "L7", "source": "SW1", "target": "SRV1", "bandwidth_mbps": 1000, "latency_ms": 2.0, "cost": 710, "reliability": 0.999, "status": "active"},
+    {"link_id": "L8", "source": "SW2", "target": "SRV1", "bandwidth_mbps": 500, "latency_ms": 3.0, "cost": 450, "reliability": 0.998, "status": "active"},
+    {"link_id": "L9", "source": "R2", "target": "SRV2", "bandwidth_mbps": 500, "latency_ms": 4.0, "cost": 480, "reliability": 0.997, "status": "active"}
+  ],
+  "demands": [
+    {"demand_id": "D1", "source": "SW1", "destination": "GW1", "bandwidth_mbps": 380, "priority": "high", "packet_size_bytes": 1500, "volume_gb": 45.0},
+    {"demand_id": "D2", "source": "SW2", "destination": "SRV1", "bandwidth_mbps": 420, "priority": "high", "packet_size_bytes": 1400, "volume_gb": 60.0},
+    {"demand_id": "D3", "source": "SW3", "destination": "SRV2", "bandwidth_mbps": 340, "priority": "medium", "packet_size_bytes": 1500, "volume_gb": 30.0},
+    {"demand_id": "D4", "source": "SW3", "destination": "GW1", "bandwidth_mbps": 280, "priority": "medium", "packet_size_bytes": 1200, "volume_gb": 22.0},
+    {"demand_id": "D5", "source": "SRV1", "destination": "SRV2", "bandwidth_mbps": 320, "priority": "high", "packet_size_bytes": 1500, "volume_gb": 80.0}
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "campus_r2_fail",
+      "name": "Core Router R2 Failure",
+      "scenario_type": "single_node",
+      "config_json": {"failed_nodes": ["R2"]}
+    },
+    {
+      "scenario_id": "campus_l6_fail",
+      "name": "Library Bridge Link L6 Failure",
+      "scenario_type": "single_link",
+      "config_json": {"failed_links": ["L6"]}
+    },
+    {
+      "scenario_id": "campus_surge",
+      "name": "Exam Week 1.5x Traffic Surge",
+      "scenario_type": "traffic_surge",
+      "config_json": {"traffic_multiplier": 1.5}
+    }
+  ]
+}

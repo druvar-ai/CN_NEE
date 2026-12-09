@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #070b14;
+    color: #e2e8f0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b1120;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e2c4a;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2b406c;
+  }
+}
+
+.react-flow__controls {
+  background: #10182b !important;
+  border: 1px solid #1e2c4a !important;
+  border-radius: 8px !important;
+}
+.react-flow__controls-button {
+  background: #10182b !important;
+  border-bottom: 1px solid #1e2c4a !important;
+  fill: #94a3b8 !important;
+}
+.react-flow__controls-button:hover {
+  background: #162036 !important;
+  fill: #38bdf8 !important;
+}
+.react-flow__attribution {
+  display: none;
+}

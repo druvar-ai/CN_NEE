@@ -1,0 +1,67 @@
+{
+  "name": "Enterprise Office Network (Synthetic)",
+  "description": "Synthetic 12-node enterprise campus with dual WAN gateways, core/distribution routers, floor switches, and internal servers.",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "category": "enterprise",
+    "data_origin": "synthetic_benchmark"
+  },
+  "nodes": [
+    {"node_id": "GW1", "name": "Primary WAN Gateway", "device_type": "Gateway", "processing_capacity_mbps": 10000, "status": "active", "location": "MDF-West", "cost": 2500, "x": 60, "y": 140},
+    {"node_id": "GW2", "name": "Backup WAN Gateway", "device_type": "Gateway", "processing_capacity_mbps": 10000, "status": "active", "location": "MDF-East", "cost": 2500, "x": 60, "y": 340},
+    {"node_id": "CR1", "name": "Core Router 1", "device_type": "Router", "processing_capacity_mbps": 20000, "status": "active", "location": "Core-Room", "cost": 3500, "x": 240, "y": 140},
+    {"node_id": "CR2", "name": "Core Router 2", "device_type": "Router", "processing_capacity_mbps": 20000, "status": "active", "location": "Core-Room", "cost": 3500, "x": 240, "y": 340},
+    {"node_id": "DS1", "name": "Floor 1-2 Dist Switch", "device_type": "Switch", "processing_capacity_mbps": 8000, "status": "active", "location": "IDF-1", "cost": 1400, "x": 440, "y": 80},
+    {"node_id": "DS2", "name": "Floor 3-4 Dist Switch", "device_type": "Switch", "processing_capacity_mbps": 8000, "status": "active", "location": "IDF-2", "cost": 1400, "x": 440, "y": 240},
+    {"node_id": "DS3", "name": "Annex Dist Switch", "device_type": "Switch", "processing_capacity_mbps": 6000, "status": "active", "location": "Annex", "cost": 1300, "x": 440, "y": 400},
+    {"node_id": "AS1", "name": "Finance Access Switch", "device_type": "Switch", "processing_capacity_mbps": 4000, "status": "active", "location": "Floor-2", "cost": 800, "x": 640, "y": 120},
+    {"node_id": "AS2", "name": "R&D Access Switch", "device_type": "Switch", "processing_capacity_mbps": 4000, "status": "active", "location": "Annex-2", "cost": 800, "x": 640, "y": 400},
+    {"node_id": "APP1", "name": "ERP App Server", "device_type": "Server", "processing_capacity_mbps": 8000, "status": "active", "location": "Server-Room", "cost": 2200, "x": 640, "y": 240},
+    {"node_id": "DB1", "name": "Primary SQL Cluster", "device_type": "Server", "processing_capacity_mbps": 8000, "status": "active", "location": "Server-Room", "cost": 2600, "x": 820, "y": 280},
+    {"node_id": "AUTH1", "name": "Identity / SSO Server", "device_type": "Host", "processing_capacity_mbps": 4000, "status": "active", "location": "Server-Room", "cost": 1200, "x": 820, "y": 140}
+  ],
+  "links": [
+    {"link_id": "E1", "source": "GW1", "target": "CR1", "bandwidth_mbps": 1000, "latency_ms": 2.0, "cost": 700, "reliability": 0.999, "status": "active"},
+    {"link_id": "E2", "source": "GW2", "target": "CR2", "bandwidth_mbps": 1000, "latency_ms": 2.5, "cost": 710, "reliability": 0.999, "status": "active"},
+    {"link_id": "E3", "source": "CR1", "target": "CR2", "bandwidth_mbps": 2500, "latency_ms": 1.5, "cost": 1450, "reliability": 0.9995, "status": "active"},
+    {"link_id": "E4", "source": "CR1", "target": "DS1", "bandwidth_mbps": 1000, "latency_ms": 3.0, "cost": 740, "reliability": 0.998, "status": "active"},
+    {"link_id": "E5", "source": "CR1", "target": "DS2", "bandwidth_mbps": 1000, "latency_ms": 3.5, "cost": 750, "reliability": 0.998, "status": "active"},
+    {"link_id": "E6", "source": "CR2", "target": "DS2", "bandwidth_mbps": 1000, "latency_ms": 3.0, "cost": 740, "reliability": 0.998, "status": "active"},
+    {"link_id": "E7", "source": "CR2", "target": "DS3", "bandwidth_mbps": 500, "latency_ms": 5.0, "cost": 500, "reliability": 0.996, "status": "active"},
+    {"link_id": "E8", "source": "DS1", "target": "AS1", "bandwidth_mbps": 500, "latency_ms": 2.5, "cost": 440, "reliability": 0.997, "status": "active"},
+    {"link_id": "E9", "source": "DS3", "target": "AS2", "bandwidth_mbps": 500, "latency_ms": 4.0, "cost": 480, "reliability": 0.996, "status": "active"},
+    {"link_id": "E10", "source": "DS2", "target": "APP1", "bandwidth_mbps": 1000, "latency_ms": 2.0, "cost": 710, "reliability": 0.999, "status": "active"},
+    {"link_id": "E11", "source": "APP1", "target": "DB1", "bandwidth_mbps": 1000, "latency_ms": 1.8, "cost": 700, "reliability": 0.999, "status": "active"},
+    {"link_id": "E12", "source": "DS1", "target": "AUTH1", "bandwidth_mbps": 500, "latency_ms": 3.0, "cost": 450, "reliability": 0.998, "status": "active"},
+    {"link_id": "E13", "source": "APP1", "target": "AUTH1", "bandwidth_mbps": 500, "latency_ms": 2.2, "cost": 430, "reliability": 0.998, "status": "active"}
+  ],
+  "demands": [
+    {"demand_id": "ED1", "source": "AS1", "destination": "GW1", "bandwidth_mbps": 350, "priority": "high", "packet_size_bytes": 1500, "volume_gb": 50.0},
+    {"demand_id": "ED2", "source": "AS1", "destination": "DB1", "bandwidth_mbps": 400, "priority": "high", "packet_size_bytes": 1400, "volume_gb": 65.0},
+    {"demand_id": "ED3", "source": "AS2", "destination": "APP1", "bandwidth_mbps": 380, "priority": "high", "packet_size_bytes": 1500, "volume_gb": 55.0},
+    {"demand_id": "ED4", "source": "AS2", "destination": "GW2", "bandwidth_mbps": 300, "priority": "medium", "packet_size_bytes": 1300, "volume_gb": 25.0},
+    {"demand_id": "ED5", "source": "DS2", "destination": "DB1", "bandwidth_mbps": 450, "priority": "medium", "packet_size_bytes": 1500, "volume_gb": 70.0},
+    {"demand_id": "ED6", "source": "AS2", "destination": "AUTH1", "bandwidth_mbps": 200, "priority": "low", "packet_size_bytes": 1024, "volume_gb": 12.0}
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "ent_cr2_fail",
+      "name": "Core Router CR2 Outage",
+      "scenario_type": "single_node",
+      "config_json": {"failed_nodes": ["CR2"]}
+    },
+    {
+      "scenario_id": "ent_e7_fail",
+      "name": "Annex Uplink E7 Cut",
+      "scenario_type": "single_link",
+      "config_json": {"failed_links": ["E7"]}
+    },
+    {
+      "scenario_id": "ent_bw_drop",
+      "name": "WAN/Core 50% Bandwidth Degradation",
+      "scenario_type": "bandwidth_reduction",
+      "config_json": {"affected_links": ["E3", "E7", "E10"], "bandwidth_factor": 0.5}
+    }
+  ]
+}

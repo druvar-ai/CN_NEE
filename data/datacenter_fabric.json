@@ -1,0 +1,70 @@
+{
+  "name": "Data-Center Spine-Leaf Fabric (Synthetic)",
+  "description": "Synthetic 14-node partial-mesh spine-leaf data-center topology with edge gateways, 3 spine routers, 4 leaf switches, and compute/storage servers.",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "category": "datacenter",
+    "data_origin": "synthetic_benchmark"
+  },
+  "nodes": [
+    {"node_id": "EDGE1", "name": "Border Gateway 1", "device_type": "Gateway", "processing_capacity_mbps": 25000, "status": "active", "location": "Row-0", "cost": 3800, "x": 240, "y": 40},
+    {"node_id": "EDGE2", "name": "Border Gateway 2", "device_type": "Gateway", "processing_capacity_mbps": 25000, "status": "active", "location": "Row-0", "cost": 3800, "x": 560, "y": 40},
+    {"node_id": "SP1", "name": "Spine Switch 1", "device_type": "Router", "processing_capacity_mbps": 40000, "status": "active", "location": "Spine-Rack-1", "cost": 4500, "x": 160, "y": 170},
+    {"node_id": "SP2", "name": "Spine Switch 2", "device_type": "Router", "processing_capacity_mbps": 40000, "status": "active", "location": "Spine-Rack-2", "cost": 4500, "x": 400, "y": 170},
+    {"node_id": "SP3", "name": "Spine Switch 3", "device_type": "Router", "processing_capacity_mbps": 40000, "status": "active", "location": "Spine-Rack-3", "cost": 4500, "x": 640, "y": 170},
+    {"node_id": "LF1", "name": "Leaf ToR 1", "device_type": "Switch", "processing_capacity_mbps": 20000, "status": "active", "location": "Pod-A", "cost": 1800, "x": 100, "y": 310},
+    {"node_id": "LF2", "name": "Leaf ToR 2", "device_type": "Switch", "processing_capacity_mbps": 20000, "status": "active", "location": "Pod-A", "cost": 1800, "x": 300, "y": 310},
+    {"node_id": "LF3", "name": "Leaf ToR 3", "device_type": "Switch", "processing_capacity_mbps": 20000, "status": "active", "location": "Pod-B", "cost": 1800, "x": 500, "y": 310},
+    {"node_id": "LF4", "name": "Leaf ToR 4", "device_type": "Switch", "processing_capacity_mbps": 20000, "status": "active", "location": "Pod-B", "cost": 1800, "x": 700, "y": 310},
+    {"node_id": "CMP1", "name": "Compute Node 1", "device_type": "Server", "processing_capacity_mbps": 10000, "status": "active", "location": "Pod-A", "cost": 2400, "x": 80, "y": 440},
+    {"node_id": "CMP2", "name": "Compute Node 2", "device_type": "Server", "processing_capacity_mbps": 10000, "status": "active", "location": "Pod-A", "cost": 2400, "x": 240, "y": 440},
+    {"node_id": "CMP3", "name": "Compute Node 3", "device_type": "Server", "processing_capacity_mbps": 10000, "status": "active", "location": "Pod-B", "cost": 2400, "x": 420, "y": 440},
+    {"node_id": "STR1", "name": "NVMe Storage 1", "device_type": "Server", "processing_capacity_mbps": 15000, "status": "active", "location": "Pod-B", "cost": 3000, "x": 580, "y": 440},
+    {"node_id": "STR2", "name": "Object Storage 2", "device_type": "Server", "processing_capacity_mbps": 15000, "status": "active", "location": "Pod-B", "cost": 3000, "x": 740, "y": 440}
+  ],
+  "links": [
+    {"link_id": "DC1", "source": "EDGE1", "target": "SP1", "bandwidth_mbps": 5000, "latency_ms": 1.2, "cost": 2900, "reliability": 0.9995, "status": "active"},
+    {"link_id": "DC2", "source": "EDGE1", "target": "SP2", "bandwidth_mbps": 2500, "latency_ms": 1.5, "cost": 1550, "reliability": 0.999, "status": "active"},
+    {"link_id": "DC3", "source": "EDGE2", "target": "SP2", "bandwidth_mbps": 2500, "latency_ms": 1.5, "cost": 1550, "reliability": 0.999, "status": "active"},
+    {"link_id": "DC4", "source": "EDGE2", "target": "SP3", "bandwidth_mbps": 5000, "latency_ms": 1.2, "cost": 2900, "reliability": 0.9995, "status": "active"},
+    {"link_id": "DC5", "source": "SP1", "target": "LF1", "bandwidth_mbps": 2500, "latency_ms": 1.0, "cost": 1540, "reliability": 0.999, "status": "active"},
+    {"link_id": "DC6", "source": "SP1", "target": "LF2", "bandwidth_mbps": 2500, "latency_ms": 1.2, "cost": 1545, "reliability": 0.999, "status": "active"},
+    {"link_id": "DC7", "source": "SP2", "target": "LF2", "bandwidth_mbps": 2500, "latency_ms": 1.0, "cost": 1540, "reliability": 0.999, "status": "active"},
+    {"link_id": "DC8", "source": "SP2", "target": "LF3", "bandwidth_mbps": 2500, "latency_ms": 1.0, "cost": 1540, "reliability": 0.999, "status": "active"},
+    {"link_id": "DC9", "source": "SP3", "target": "LF3", "bandwidth_mbps": 2500, "latency_ms": 1.2, "cost": 1545, "reliability": 0.999, "status": "active"},
+    {"link_id": "DC10", "source": "SP3", "target": "LF4", "bandwidth_mbps": 2500, "latency_ms": 1.0, "cost": 1540, "reliability": 0.999, "status": "active"},
+    {"link_id": "DC11", "source": "LF1", "target": "CMP1", "bandwidth_mbps": 2500, "latency_ms": 0.6, "cost": 1510, "reliability": 0.999, "status": "active"},
+    {"link_id": "DC12", "source": "LF2", "target": "CMP2", "bandwidth_mbps": 2500, "latency_ms": 0.6, "cost": 1510, "reliability": 0.999, "status": "active"},
+    {"link_id": "DC13", "source": "LF3", "target": "CMP3", "bandwidth_mbps": 2500, "latency_ms": 0.6, "cost": 1510, "reliability": 0.999, "status": "active"},
+    {"link_id": "DC14", "source": "LF3", "target": "STR1", "bandwidth_mbps": 2500, "latency_ms": 0.8, "cost": 1520, "reliability": 0.999, "status": "active"},
+    {"link_id": "DC15", "source": "LF4", "target": "STR2", "bandwidth_mbps": 2500, "latency_ms": 0.8, "cost": 1520, "reliability": 0.999, "status": "active"}
+  ],
+  "demands": [
+    {"demand_id": "DD1", "source": "CMP1", "destination": "STR1", "bandwidth_mbps": 1800, "priority": "high", "packet_size_bytes": 9000, "volume_gb": 500.0},
+    {"demand_id": "DD2", "source": "CMP2", "destination": "STR2", "bandwidth_mbps": 1600, "priority": "high", "packet_size_bytes": 9000, "volume_gb": 420.0},
+    {"demand_id": "DD3", "source": "CMP3", "destination": "EDGE1", "bandwidth_mbps": 1200, "priority": "medium", "packet_size_bytes": 1500, "volume_gb": 200.0},
+    {"demand_id": "DD4", "source": "CMP1", "destination": "EDGE2", "bandwidth_mbps": 1400, "priority": "medium", "packet_size_bytes": 1500, "volume_gb": 250.0},
+    {"demand_id": "DD5", "source": "STR1", "destination": "STR2", "bandwidth_mbps": 1500, "priority": "high", "packet_size_bytes": 9000, "volume_gb": 600.0}
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "dc_sp2_fail",
+      "name": "Spine Switch SP2 Failure",
+      "scenario_type": "single_node",
+      "config_json": {"failed_nodes": ["SP2"]}
+    },
+    {
+      "scenario_id": "dc_lf1_fail",
+      "name": "Leaf Link DC5 Failure",
+      "scenario_type": "single_link",
+      "config_json": {"failed_links": ["DC5"]}
+    },
+    {
+      "scenario_id": "dc_east_west_surge",
+      "name": "Checkpoint Sync 1.6x Surge + Latency Spike",
+      "scenario_type": "combined",
+      "config_json": {"traffic_multiplier": 1.6, "added_latency_ms": 2.0}
+    }
+  ]
+}

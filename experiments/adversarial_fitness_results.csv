@@ -1,0 +1,13 @@
+case,feasible,weighted_fitness,delta_vs_baseline,performance,resilience,reliability,bandwidth_eff,cost_eff,total_cost,delivery_ratio,violations
+0_baseline,False,0.1487,0.0,0.6992,0.6393,0.7197,0.0,0.5938,19970.0,0.8621,Traffic delivery ratio 0.862 < required 0.900
+0b_feasible_base_for_dummy_test,True,0.5859,0.4372,0.7586,0.6585,0.7197,0.0,0.5844,20430.0,0.908,
+1_add_unused_dummy_link_vs_0b,True,0.6166,0.0307,0.753,0.7107,0.8273,0.0,0.5681,21230.0,0.908,
+2_add_useful_redundant_link,True,0.6539,0.5052,0.8198,0.7806,0.8345,0.0,0.5791,20690.0,0.931,
+3_upgrade_congested_link_L6,True,0.5843,0.4356,0.7589,0.6585,0.7197,0.0,0.5732,20980.0,0.908,
+4_upgrade_uncongested_link_L1,False,0.1435,-0.0052,0.7,0.6393,0.7197,0.0,0.4945,24850.0,0.8621,Traffic delivery ratio 0.862 < required 0.900
+5_remove_redundant_link_L5,False,0.1399,-0.0088,0.6988,0.5797,0.6629,0.0,0.6031,19510.0,0.8621,Traffic delivery ratio 0.862 < required 0.900
+6_remove_critical_bridge_L6,False,0.0,-0.1487,0.5775,0.3168,0.1944,0.0,0.6037,19480.0,0.5747,Demand D3 (SW3->SRV2) disconnected; Demand D4 (SW3->GW1) disconnected; Topology is not fully connected (2 component(s)); Traffic delivery ratio 0.575 < required 0.900
+7_disconnect_components,False,0.0,-0.1487,0.641,0.2424,0.1474,0.0879,0.6184,18760.0,0.4253,Demand D1 (SW1->GW1) disconnected; Demand D3 (SW3->SRV2) disconnected; Demand D4 (SW3->GW1) disconnected; Topology is not fully connected (3 component(s)); Traffic delivery ratio 0.425 < required 0.900
+8_cost_beyond_budget,False,0.1636,0.0149,0.8204,0.7806,0.8345,0.0,0.2886,34970.0,0.931,Total cost 34970 exceeds budget 31952
+9_traffic_demand_surge_2.5x,False,0.0981,-0.0506,0.4113,0.3498,0.7197,0.0,0.5938,19970.0,0.3448,Traffic delivery ratio 0.345 < required 0.900
+10_multi_simultaneous_failures,False,0.0,-0.1487,0.4182,0.1171,0.1022,0.0,0.5938,19970.0,0.2874,Demand D3 (SW3->SRV2) disconnected; Demand D4 (SW3->GW1) disconnected; Demand D5 (SRV1->SRV2) disconnected; Topology is not fully connected (3 component(s)); Traffic delivery ratio 0.287 < required 0.900

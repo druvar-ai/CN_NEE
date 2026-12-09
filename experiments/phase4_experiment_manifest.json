@@ -1,0 +1,86 @@
+{
+  "generated_at_utc": "2026-12-09T16:28:23.124238+00:00",
+  "git_revision": "uncommitted_or_no_git_head",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.14",
+  "package_versions": {
+    "fastapi": "0.115.6",
+    "networkx": "3.4.2",
+    "numpy": "2.2.1",
+    "pandas": "2.2.3",
+    "pydantic": "2.10.4",
+    "sqlalchemy": "2.0.36"
+  },
+  "benchmark_parameters": {
+    "topologies_count": 30,
+    "categories": {
+      "campus": 10,
+      "enterprise": 10,
+      "datacenter": 10
+    },
+    "topology_generator_seeds": {
+      "campus": "1000..1009",
+      "enterprise": "2000..2009",
+      "datacenter": "3000..3009"
+    },
+    "algorithm_seeds": [
+      201,
+      202,
+      203,
+      204,
+      205
+    ],
+    "evaluation_budget": 100,
+    "checkpoints": [
+      10,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "max_failure_scenarios": 12,
+    "routing_strategy": "capacity_aware",
+    "ga_config": {
+      "population_size": 10,
+      "generations": 25,
+      "mutation_rate": 0.65,
+      "crossover_rate": 0.25,
+      "elite_count": 2,
+      "tournament_size": 3
+    },
+    "weights": {
+      "performance": 0.25,
+      "resilience": 0.25,
+      "reliability": 0.2,
+      "bandwidth_efficiency": 0.15,
+      "cost_efficiency": 0.15
+    },
+    "constraints": {
+      "max_budget": null,
+      "budget_multiplier": 1.6,
+      "min_link_bandwidth_mbps": 100.0,
+      "min_delivery_ratio": 0.9,
+      "require_full_connectivity": true,
+      "max_articulation_points": null,
+      "require_two_edge_connected": false
+    },
+    "cluster_bootstrap_resamples": 10000,
+    "cluster_bootstrap_seed": 20261209
+  },
+  "artifact_sha256": {
+    "phase3_topologies_manifest.csv": "e7ef163f220dc701487d1ea4d37ccd206d6e3cc6b825b5ae0f037f3d210a42e5",
+    "phase3_final_runs.csv": "47413067d615c6c645b77ab88b274d210177e83d628c8ab3e99e0956e38b1690",
+    "phase3_checkpoint_runs.csv": "d1b47fd628fb84cdb24e21f069e774b4ae1a69e0a99f505218bce44ea5e64a47",
+    "phase4_topology_level_aggregates.csv": "f875edfded258bac5a5a6d9a44b319da1051cc79c16b0596e6d731bfbeef4684",
+    "phase4_cluster_summary.csv": "1c73b92fadb808b2caff6dced778e35bd6896a99be2a6e3843a400e66a39bee3",
+    "phase4_topology_paired_stats.csv": "85b6c4692546f11f0ccc9d5541c38d40c309605bdcdc9abd9608b4a72f20ccd6"
+  },
+  "integrity_verification": {
+    "topologies": 30,
+    "final_runs": 450,
+    "checkpoint_rows": 2700,
+    "topology_seed_pairs": 150,
+    "all_integrity_checks_passed": true
+  }
+}

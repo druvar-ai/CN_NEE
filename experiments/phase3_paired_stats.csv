@@ -1,0 +1,13 @@
+category,method_a,method_b,pairs_n,wins_a,wins_b,ties,mean_diff_a_minus_b,ci95_low,ci95_high,cohen_dz,t_stat,p_ttest,wilcoxon_w,wilcoxon_z,rank_biserial_r,p_wilcoxon,p_wilcoxon_holm,p_wilcoxon_bonferroni,significant_holm_0_05
+campus,genetic_algorithm,greedy,50,17,33,0,-0.0154,-0.0243,-0.0066,-0.494,-3.493,0.000477558,325.0,-3.0119,-0.4902,0.00259639,0.00259639,0.00778917,True
+campus,genetic_algorithm,random_search,50,50,0,0,0.1088,0.0967,0.1209,2.5593,18.0967,3.38323e-73,0,6.1491,1.0,7.79049e-10,2.33662e-09,2.33715e-09,True
+campus,greedy,random_search,50,50,0,0,0.1242,0.1137,0.1348,3.3474,23.6695,7.43049e-124,0,6.1492,1.0,7.78873e-10,2.33662e-09,2.33662e-09,True
+enterprise,genetic_algorithm,greedy,50,11,39,0,-0.0223,-0.0318,-0.0128,-0.6667,-4.7141,2.42785e-06,219.0,-4.0351,-0.6565,5.45859e-05,5.45859e-05,0.000163758,True
+enterprise,genetic_algorithm,random_search,50,50,0,0,0.1875,0.1542,0.2209,1.5984,11.3022,1.27952e-29,0,6.1491,1.0,7.79049e-10,2.33609e-09,2.33715e-09,True
+enterprise,greedy,random_search,50,50,0,0,0.2098,0.1767,0.243,1.8002,12.7296,4.04879e-37,0,6.1492,1.0,7.78698e-10,2.33609e-09,2.33609e-09,True
+datacenter,genetic_algorithm,greedy,50,14,35,1,-0.0462,-0.0879,-0.0045,-0.3145,-2.2242,0.0261356,249.5,-3.6059,-0.5927,0.000311026,0.000311026,0.000933078,True
+datacenter,genetic_algorithm,random_search,50,50,0,0,0.3559,0.287,0.4248,1.4682,10.3817,3.00321e-25,0,6.1491,1.0,7.79049e-10,2.33715e-09,2.33715e-09,True
+datacenter,greedy,random_search,50,50,0,0,0.4021,0.3363,0.4679,1.7362,12.2765,1.21127e-34,0,6.1491,1.0,7.79049e-10,2.33715e-09,2.33715e-09,True
+overall,genetic_algorithm,greedy,150,42,107,1,-0.028,-0.0424,-0.0136,-0.3136,-3.841,0.000122511,2292.5,-6.2434,-0.5897,4.28087e-10,4.28087e-10,1.28426e-09,True
+overall,genetic_algorithm,random_search,150,150,0,0,0.2174,0.1872,0.2477,1.1598,14.2045,8.58666e-46,0,10.6233,1.0,2.32272e-26,6.96729e-26,6.96816e-26,True
+overall,greedy,random_search,150,150,0,0,0.2454,0.2147,0.2761,1.2906,15.8064,2.81195e-56,0,10.6233,1.0,2.32243e-26,6.96729e-26,6.96729e-26,True
