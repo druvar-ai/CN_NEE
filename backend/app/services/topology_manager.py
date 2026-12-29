@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 import networkx as nx
@@ -135,9 +137,8 @@ class InMemoryTopology:
         )
 
     def total_cost(self) -> float:
-        node_cost = sum(n.cost for n in self.nodes.values())
-        link_cost = sum(l.cost for l in self.links.values())
-        return float(node_cost + link_cost)
+        # Sum decimal inputs before converting back to the API's numeric representation.
+        return float(sum(Decimal(str(item.cost)) for items in (self.nodes, self.links) for item in items.values()))
 
     def edge_key(self, u: str, v: str) -> Tuple[str, str]:
         if self.is_directed:

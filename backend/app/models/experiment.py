@@ -144,3 +144,26 @@ class ExperimentMetricModel(Base):
     delta: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
 
     experiment = relationship("ExperimentModel", back_populates="metrics")
+
+
+class ComparisonJobModel(Base):
+    """Tracks a non-blocking multi-method benchmark comparison run."""
+
+    __tablename__ = "comparison_jobs"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: str(uuid4()))
+    topology_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("topologies.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    status: Mapped[str] = mapped_column(String(24), default="pending", nullable=False)
+    progress: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    completed_steps: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    total_steps: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    status_message: Mapped[str] = mapped_column(String(240), default="", nullable=False)
+    config_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    result_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    cancel_requested: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

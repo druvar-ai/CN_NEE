@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-12-29T15:51:22.879296+00:00",
+  "git_revision": "8716289749ec890dac0eded4067ed70e2b651af7",
+  "evaluation_budget": 60,
+  "seed": 201,
+  "topologies": [
+    "campus_01",
+    "datacenter_02",
+    "enterprise_05"
+  ],
+  "total_rows": 12,
+  "note": "Smoke evaluation only; not final statistical proof of superiority.",
+  "csv_sha256": "a07cdce6ac4afb2db2f1268aa2a4bfb0efdee634592ccd314b54b61371c00b90"
+}

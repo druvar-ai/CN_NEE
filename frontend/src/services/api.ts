@@ -1,5 +1,13 @@
 import type {
+  AgentAttempt,
+  AgentGoalPreset,
+  AgentGoalPresetInfo,
+  AgentResult,
+  AgentRun,
+  AgentRunSummary,
+  AgentStep,
   BenchmarkComparisonReport,
+  ComparisonJob,
   Experiment,
   FailureLabReport,
   FailureScenarioSpec,
@@ -171,6 +179,24 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
+  startComparisonJob: (payload: {
+    topology_id: string;
+    evaluation_budget: number;
+    repeats: number;
+    base_seed: number;
+    routing_strategy: RoutingStrategy;
+    weights: ObjectiveWeights;
+    constraints: OptimizationConstraints;
+  }) =>
+    request<ComparisonJob>('/optimization/compare/jobs', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  listComparisonJobs: () => request<ComparisonJob[]>('/optimization/compare/jobs'),
+  getComparisonJob: (jobId: string) => request<ComparisonJob>(`/optimization/compare/jobs/${jobId}`),
+  cancelComparisonJob: (jobId: string) =>
+    request<ComparisonJob>(`/optimization/compare/jobs/${jobId}/cancel`, { method: 'POST' }),
+
   listExperiments: () => request<Experiment[]>('/experiments'),
   saveExperiment: (payload: { name: string; description: string; job_id: string }) =>
     request<Experiment>('/experiments', {
@@ -178,4 +204,35 @@ export const api = {
       body: JSON.stringify(payload),
     }),
   deleteExperiment: (id: string) => request<void>(`/experiments/${id}`, { method: 'DELETE' }),
+
+  listAgentPresets: () => request<AgentGoalPresetInfo[]>('/agent/presets'),
+  startAgentRun: (payload: {
+    topology_id: string;
+    goal_preset: AgentGoalPreset;
+    weights?: ObjectiveWeights;
+    constraints?: OptimizationConstraints;
+    routing_strategy?: RoutingStrategy;
+    evaluation_budget?: number;
+    max_attempts?: number;
+    random_seed?: number;
+    time_limit_seconds?: number;
+    auto_select_strategy?: boolean;
+    use_history?: boolean;
+    history_run_ids?: string[];
+    preferred_method?: 'genetic_algorithm' | 'greedy' | 'random_search';
+  }) =>
+    request<AgentRun>('/agent/runs', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  listAgentRuns: (limit = 20, offset = 0) =>
+    request<AgentRunSummary[]>(`/agent/runs?limit=${limit}&offset=${offset}`),
+  getAgentRun: (runId: string) => request<AgentRun>(`/agent/runs/${runId}`),
+  getAgentSteps: (runId: string) => request<AgentStep[]>(`/agent/runs/${runId}/steps`),
+  getAgentAttempts: (runId: string) => request<AgentAttempt[]>(`/agent/runs/${runId}/attempts`),
+  cancelAgentRun: (runId: string) =>
+    request<AgentRun>(`/agent/runs/${runId}/cancel`, { method: 'POST' }),
+  getAgentResult: (runId: string) => request<AgentResult>(`/agent/runs/${runId}/result`),
+  getAgentReportJson: (runId: string) => request<Record<string, unknown>>(`/agent/runs/${runId}/report?format=json`),
+  getAgentReportMarkdownUrl: (runId: string) => `${API_BASE}/agent/runs/${runId}/report?format=markdown`,
 };

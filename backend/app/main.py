@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api import (
+    agent_routes,
     analysis_routes,
     experiment_routes,
     optimization_routes,
@@ -16,6 +17,7 @@ from app.api import (
 )
 from app.config import get_settings
 from app.database import SessionLocal, init_db
+from app.services.job_executor import get_job_executor, recover_interrupted_jobs
 from app.services.sample_data import seed_sample_topologies
 from app.utils.logging_config import setup_logging
 
@@ -28,13 +30,18 @@ logger = logging.getLogger(__name__)
 async def lifespan(_app: FastAPI):
     logger.info("Initializing Network Evolution Engine database and synthetic samples...")
     init_db()
+    executor = get_job_executor()
+    executor.reset_for_accepting_jobs()
     db = SessionLocal()
     try:
+        recover_interrupted_jobs(db)
         seed_sample_topologies(db, force=False)
     finally:
         db.close()
     yield
-    logger.info("Shutting down Network Evolution Engine.")
+    logger.info("Shutting down Network Evolution Engine and cancelling active jobs...")
+    executor.shutdown(timeout_seconds=settings.job_shutdown_timeout_seconds)
+    logger.info("Shutdown complete.")
 
 
 app = FastAPI(
@@ -69,6 +76,7 @@ app.include_router(analysis_routes.router, prefix="/api")
 app.include_router(simulation_routes.router, prefix="/api")
 app.include_router(optimization_routes.router, prefix="/api")
 app.include_router(experiment_routes.router, prefix="/api")
+app.include_router(agent_routes.router, prefix="/api")
 
 
 @app.get("/api/health", tags=["Health"])

@@ -1,0 +1,17 @@
+# NEE 2.0 Phase 3 — Source Evidence
+
+- **Agent ORM Models**: `backend/app/models/agent.py` (`agent_runs`, `agent_steps`, `agent_attempts`, `agent_results`)
+- **Agent Schemas & Goal Presets**: `backend/app/schemas/agent.py` (17 `AgentState` values, 7 `GOAL_PRESETS`)
+- **State Machine & Tracer**: `backend/app/services/agent/decision_trace.py` (`ALLOWED_TRANSITIONS`, `validate_transition`, `DecisionTracer`)
+- **Global Budget Tracker**: `backend/app/services/agent/budget_tracker.py` (`AgentBudgetTracker`)
+- **Tool Registry**: `backend/app/services/agent/tool_registry.py` (`AgentToolRegistry`)
+- **Diagnosis**: `backend/app/services/agent/diagnosis.py` (`NetworkDiagnoser`, `DiagnosisThresholds`)
+- **Strategy Selector**: `backend/app/services/agent/strategy_selector.py` (`StrategySelector`, `derive_deterministic_seed`)
+- **Planner**: `backend/app/services/agent/planner.py` (`AgentPlanner`)
+- **Adaptive Controller**: `backend/app/services/agent/adaptive_controller.py` (`AdaptiveController`)
+- **Independent Validator**: `backend/app/services/agent/result_validator.py` (`ResultValidator`, `snapshot_fingerprint`)
+- **Report Generator**: `backend/app/services/agent/report_generator.py` (`ReportGenerator`)
+- **Orchestrator**: `backend/app/services/agent/orchestrator.py` (`AgentOrchestrator` — frozen `max_budget` and original `(baseline_cost, baseline_lat)` re-scoring on warm-start attempts)
+- **REST API**: `backend/app/api/agent_routes.py` (9 endpoints under `/api/agent/*`)
+- **Executor Recovery**: `backend/app/services/job_executor.py` (`recover_interrupted_jobs` recovers `agent_runs`)
+- **Frontend Copilot**: `frontend/src/pages/CopilotPage.tsx` (10th lazy-loaded view)

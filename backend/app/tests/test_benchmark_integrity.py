@@ -61,17 +61,52 @@ def test_cluster_summaries_reproduce_from_raw_runs():
             assert abs(statistics.mean(m_means) - float(row["cluster_mean_fitness"])) < 5e-4
 
 
-def test_reproducibility_manifest_and_single_run_replay():
+def test_reproducibility_manifest_and_corrected_determinism():
+    """Verify historical manifest integrity separately from corrected-weight determinism.
+
+    Phase 2 fixed ``TopologyMutator.mutate_random`` where ``rng.shuffle(ops)`` previously
+    decoupled mutation operators from their intended weights. Therefore:
+    - Historical CSVs remain untouched and verified via SHA-256 / cluster summaries.
+    - Greedy (which does not use ``mutate_random``) still matches historical output bit-for-bit.
+    - GA and Random Search are verified for exact deterministic replay under corrected weights.
+    """
+    from app.schemas.optimization import OptimizationMethod, OptimizationRequest
+    from app.schemas.simulation import RoutingStrategy
+    from app.services.evolution_engine import EvolutionEngine
+    from scripts.phase3_benchmark import CONSTRAINTS, EVAL_BUDGET, MAX_FAILURE_SCENARIOS, WEIGHTS
+    from scripts.topology_generators import generate_all_30_topologies
+
     manifest_json = json.loads((EXP_DIR / "phase4_experiment_manifest.json").read_text(encoding="utf-8"))
     assert manifest_json["benchmark_parameters"]["topologies_count"] == 30
     assert manifest_json["benchmark_parameters"]["evaluation_budget"] == 100
     assert manifest_json["integrity_verification"]["all_integrity_checks_passed"] is True
 
-    # Replay 3 distinct runs across categories and methods to prove exact deterministic reproducibility
-    for tid, method, seed in [
+    # 1. Greedy does not call mutate_random -> still matches historical artifact exactly
+    greedy_replay = reproduce_run("enterprise_05", "greedy", 203)
+    assert greedy_replay["exact_match"] is True
+
+    # 2. GA & Random Search under corrected mutation weights must be 100% deterministic across runs
+    topos = {t.topology_id: t for _, t in generate_all_30_topologies()}
+    for tid, method_name, seed in [
         ("campus_01", "genetic_algorithm", 201),
-        ("enterprise_05", "greedy", 203),
         ("datacenter_02", "random_search", 205),
     ]:
-        out = reproduce_run(tid, method, seed)
-        assert out["exact_match"] is True
+        topo = topos[tid]
+        method = OptimizationMethod(method_name)
+        req = OptimizationRequest(
+            topology_id=tid,
+            method=method,
+            population_size=10,
+            generations=25 if method == OptimizationMethod.GENETIC_ALGORITHM else 10,
+            stagnation_limit=25,
+            random_seed=seed,
+            routing_strategy=RoutingStrategy.CAPACITY_AWARE,
+            weights=WEIGHTS,
+            constraints=CONSTRAINTS,
+            max_failure_scenarios=MAX_FAILURE_SCENARIOS,
+        )
+        run1 = EvolutionEngine.run_optimization(topo, req, max_evaluations=EVAL_BUDGET)
+        run2 = EvolutionEngine.run_optimization(topo, req, max_evaluations=EVAL_BUDGET)
+        assert run1["best_eval"].scores.weighted_fitness == run2["best_eval"].scores.weighted_fitness
+        assert run1["evaluated_candidates"] == run2["evaluated_candidates"]
+        assert run1["cache_hits"] == run2["cache_hits"]

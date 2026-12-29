@@ -53,8 +53,10 @@ class SimulationEngine:
         ordered_demands = sort_demands_deterministically(topo.demands)
         flow_results: List[FlowSimulationResult] = []
 
+        requested_total = delivered_total = 0.0
         for demand in ordered_demands:
             requested = float(demand.bandwidth_mbps) * float(req.traffic_scale)
+            requested_total += requested
             src, dst = demand.source, demand.destination
 
             if src not in g or dst not in g or requested <= 0:
@@ -92,6 +94,7 @@ class SimulationEngine:
                 node_used=node_used,
             )
 
+            delivered_total += min(delivered, requested)
             unmet = max(0.0, requested - delivered)
             ratio = delivered / requested if requested > 0 else 1.0
             if delivered <= 1e-6:
@@ -215,6 +218,7 @@ class SimulationEngine:
             total_requested_mbps=round(total_req, 3),
             total_delivered_mbps=round(total_del, 3),
             total_unmet_mbps=round(total_unmet, 3),
+            unrounded_delivery_ratio=delivered_total / requested_total if requested_total else 1.0,
             delivery_ratio=round(total_del / total_req, 4) if total_req > 0 else 1.0,
             average_base_latency_ms=round(sum(base_lats) / len(base_lats), 3) if base_lats else None,
             average_congestion_delay_ms=round(sum(cong_lats) / len(cong_lats), 3) if cong_lats else None,

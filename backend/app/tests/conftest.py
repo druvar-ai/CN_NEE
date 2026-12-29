@@ -41,7 +41,12 @@ def db_session(tmp_path):
 
 
 @pytest.fixture()
-def client(db_session):
+def client(db_session, tmp_path, monkeypatch):
+    # Dependency overrides alone do not isolate startup recovery or sample seeding.
+    startup_engine = create_engine(f"sqlite:///{(tmp_path / 'startup.db').as_posix()}")
+    monkeypatch.setattr("app.main.SessionLocal", sessionmaker(bind=startup_engine))
+    monkeypatch.setattr("app.main.init_db", lambda: Base.metadata.create_all(startup_engine))
+
     def _override_get_db():
         try:
             yield db_session
@@ -49,6 +54,9 @@ def client(db_session):
             pass
 
     app.dependency_overrides[get_db] = _override_get_db
-    with TestClient(app) as tc:
-        yield tc
-    app.dependency_overrides.clear()
+    try:
+        with TestClient(app) as tc:
+            yield tc
+    finally:
+        app.dependency_overrides.clear()
+        startup_engine.dispose()

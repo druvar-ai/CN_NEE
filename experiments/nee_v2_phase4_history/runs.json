@@ -1,0 +1,3152 @@
+[
+  {
+    "allocation": [
+      88
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 1,
+        "evals_used": 88,
+        "feasible": true,
+        "final_fitness": 0.8606,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 1757864267
+      }
+    ],
+    "calls": 90,
+    "fitness": 0.8606,
+    "history": {
+      "adjusted_scores": {
+        "greedy": 1.0
+      },
+      "budget_shift": 0,
+      "cases": [],
+      "confidence": "insufficient",
+      "context_key": "a7769ea598265177c621471c10dbd9a93cc51f8eb316d84acdbc74d191a71c06",
+      "default_allocations": [
+        88
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "793dba164b888b92a20076a4ecf6ddb0369b8186b0dbfdfe917deda057207c4f",
+      "explanation": "Automatic history adjustments bypassed for manual selection.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "greedy",
+      "heuristic_scores": {
+        "greedy": 1.0
+      },
+      "method_stats": {},
+      "mode": "manual",
+      "pair_count": 0,
+      "paired_wins": {},
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "locked",
+    "opening": "greedy",
+    "request": {
+      "auto_select_strategy": false,
+      "evaluation_budget": 90,
+      "max_attempts": 1,
+      "preferred_method": "greedy",
+      "random_seed": 41,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "a3a6a056-686b-464e-bf23-75f2e74f1137",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 23883.51,
+        "worst_case_failure_delivery": 1.0
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.8606,
+      "reported_fitness": 0.8606,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      88
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 1,
+        "evals_used": 88,
+        "feasible": true,
+        "final_fitness": 0.8299,
+        "initial_fitness": 0.1487,
+        "method": "genetic_algorithm",
+        "seed": 662377958
+      }
+    ],
+    "calls": 90,
+    "fitness": 0.8299,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 1.0
+      },
+      "budget_shift": 0,
+      "cases": [],
+      "confidence": "insufficient",
+      "context_key": "a7769ea598265177c621471c10dbd9a93cc51f8eb316d84acdbc74d191a71c06",
+      "default_allocations": [
+        88
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "793dba164b888b92a20076a4ecf6ddb0369b8186b0dbfdfe917deda057207c4f",
+      "explanation": "Automatic history adjustments bypassed for manual selection.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "genetic_algorithm",
+      "heuristic_scores": {
+        "genetic_algorithm": 1.0
+      },
+      "method_stats": {},
+      "mode": "manual",
+      "pair_count": 0,
+      "paired_wins": {},
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "genetic_algorithm",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "locked",
+    "opening": "genetic_algorithm",
+    "request": {
+      "auto_select_strategy": false,
+      "evaluation_budget": 90,
+      "max_attempts": 1,
+      "preferred_method": "genetic_algorithm",
+      "random_seed": 41,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "1faa9714-d327-44d2-a6af-54886eccbecd",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 22826.55,
+        "worst_case_failure_delivery": 1.0
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.8299,
+      "reported_fitness": 0.8299,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      88
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 1,
+        "evals_used": 88,
+        "feasible": true,
+        "final_fitness": 0.8201,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 178416654
+      }
+    ],
+    "calls": 90,
+    "fitness": 0.8201,
+    "history": {
+      "adjusted_scores": {
+        "greedy": 1.0
+      },
+      "budget_shift": 0,
+      "cases": [],
+      "confidence": "insufficient",
+      "context_key": "a7769ea598265177c621471c10dbd9a93cc51f8eb316d84acdbc74d191a71c06",
+      "default_allocations": [
+        88
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "793dba164b888b92a20076a4ecf6ddb0369b8186b0dbfdfe917deda057207c4f",
+      "explanation": "Automatic history adjustments bypassed for manual selection.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "greedy",
+      "heuristic_scores": {
+        "greedy": 1.0
+      },
+      "method_stats": {},
+      "mode": "manual",
+      "pair_count": 0,
+      "paired_wins": {},
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "locked",
+    "opening": "greedy",
+    "request": {
+      "auto_select_strategy": false,
+      "evaluation_budget": 90,
+      "max_attempts": 1,
+      "preferred_method": "greedy",
+      "random_seed": 42,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "b06a4729-d485-43bd-aa7b-e3b7fa572b0f",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 23796.03,
+        "worst_case_failure_delivery": 1.0
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.8201,
+      "reported_fitness": 0.8201,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      88
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 1,
+        "evals_used": 88,
+        "feasible": true,
+        "final_fitness": 0.796,
+        "initial_fitness": 0.1487,
+        "method": "genetic_algorithm",
+        "seed": 485589262
+      }
+    ],
+    "calls": 90,
+    "fitness": 0.796,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 1.0
+      },
+      "budget_shift": 0,
+      "cases": [],
+      "confidence": "insufficient",
+      "context_key": "a7769ea598265177c621471c10dbd9a93cc51f8eb316d84acdbc74d191a71c06",
+      "default_allocations": [
+        88
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "793dba164b888b92a20076a4ecf6ddb0369b8186b0dbfdfe917deda057207c4f",
+      "explanation": "Automatic history adjustments bypassed for manual selection.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "genetic_algorithm",
+      "heuristic_scores": {
+        "genetic_algorithm": 1.0
+      },
+      "method_stats": {},
+      "mode": "manual",
+      "pair_count": 0,
+      "paired_wins": {},
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "genetic_algorithm",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "locked",
+    "opening": "genetic_algorithm",
+    "request": {
+      "auto_select_strategy": false,
+      "evaluation_budget": 90,
+      "max_attempts": 1,
+      "preferred_method": "genetic_algorithm",
+      "random_seed": 42,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "a9dbf8fc-ff70-4957-8638-99658f5e9240",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 22158.65,
+        "worst_case_failure_delivery": 0.8621
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.796,
+      "reported_fitness": 0.796,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      31,
+      13,
+      14
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 1,
+        "evals_used": 31,
+        "feasible": true,
+        "final_fitness": 0.7537,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 1757864267
+      },
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 2,
+        "evals_used": 13,
+        "feasible": true,
+        "final_fitness": 0.8047,
+        "initial_fitness": 0.7537,
+        "method": "greedy",
+        "seed": 1613852451
+      },
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 3,
+        "evals_used": 14,
+        "feasible": true,
+        "final_fitness": 0.8151,
+        "initial_fitness": 0.8047,
+        "method": "greedy",
+        "seed": 572447188
+      }
+    ],
+    "calls": 60,
+    "fitness": 0.8151,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [],
+      "confidence": "insufficient",
+      "context_key": "276faf6a3d308cf12a37856ae291c1a560f9773c275e03b7be647b40862e9245",
+      "default_allocations": [
+        31,
+        13,
+        14
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "86e23888783e91baae956e868fe4f541a65258d7364cf20b651d0ddb3573d6ce",
+      "explanation": "No compatible validated runs. Using the original heuristic and allocation.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "greedy",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "method_stats": {},
+      "mode": "fallback",
+      "pair_count": 0,
+      "paired_wins": {},
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "automatic",
+    "opening": "greedy",
+    "request": {
+      "evaluation_budget": 60,
+      "max_attempts": 3,
+      "random_seed": 41,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "5b4a6c8b-a059-4a01-8fd7-c230c7bbc9e4",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 22517.0,
+        "worst_case_failure_delivery": 0.908
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.8151,
+      "reported_fitness": 0.8151,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      31,
+      13,
+      14
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 1,
+        "evals_used": 31,
+        "feasible": true,
+        "final_fitness": 0.7099,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 178416654
+      },
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 2,
+        "evals_used": 13,
+        "feasible": true,
+        "final_fitness": 0.7374,
+        "initial_fitness": 0.7099,
+        "method": "greedy",
+        "seed": 1961602999
+      },
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 3,
+        "evals_used": 14,
+        "feasible": true,
+        "final_fitness": 0.7999,
+        "initial_fitness": 0.7374,
+        "method": "greedy",
+        "seed": 87401235
+      }
+    ],
+    "calls": 60,
+    "fitness": 0.7999,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [
+        {
+          "attempts": 3,
+          "budget_shift": 0,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.605,
+          "gain": 0.6664,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "5b4a6c8b-a059-4a01-8fd7-c230c7bbc9e4",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        }
+      ],
+      "confidence": "insufficient",
+      "context_key": "276faf6a3d308cf12a37856ae291c1a560f9773c275e03b7be647b40862e9245",
+      "default_allocations": [
+        31,
+        13,
+        14
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "edccd212fe1a659e1e76744b24e465db992972aa9e1f2db96a8b2fc97231453a",
+      "explanation": "Need two matched topology/seed pairs to adjust method scores. Opening method: greedy.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "greedy",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "method_stats": {
+        "genetic_algorithm": {
+          "feasible": 0,
+          "mean_feasible_gain": null,
+          "runs": 0
+        },
+        "greedy": {
+          "feasible": 1,
+          "mean_feasible_gain": 0.6664,
+          "runs": 1
+        }
+      },
+      "mode": "fallback",
+      "pair_count": 0,
+      "paired_wins": {
+        "genetic_algorithm": 0,
+        "greedy": 0
+      },
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 1,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 1
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "automatic",
+    "opening": "greedy",
+    "request": {
+      "evaluation_budget": 60,
+      "max_attempts": 3,
+      "random_seed": 42,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "e579f39e-5b70-4cbc-8e4a-39036b25a212",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 23035.13,
+        "worst_case_failure_delivery": 0.908
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.7999,
+      "reported_fitness": 0.7999,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      88
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 1,
+        "evals_used": 88,
+        "feasible": true,
+        "final_fitness": 0.8058,
+        "initial_fitness": 0.1487,
+        "method": "genetic_algorithm",
+        "seed": 1676155160
+      }
+    ],
+    "calls": 90,
+    "fitness": 0.8058,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [],
+      "confidence": "insufficient",
+      "context_key": "a7769ea598265177c621471c10dbd9a93cc51f8eb316d84acdbc74d191a71c06",
+      "default_allocations": [
+        88
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "793dba164b888b92a20076a4ecf6ddb0369b8186b0dbfdfe917deda057207c4f",
+      "explanation": "History disabled. Using the original heuristic and allocation.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "genetic_algorithm",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "method_stats": {},
+      "mode": "disabled",
+      "pair_count": 0,
+      "paired_wins": {},
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "genetic_algorithm",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "disabled",
+    "opening": "genetic_algorithm",
+    "request": {
+      "evaluation_budget": 90,
+      "max_attempts": 1,
+      "random_seed": 43,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8",
+      "use_history": false
+    },
+    "run_id": "a55797f4-cad7-425a-868b-ab5a45e7868d",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 22447.71,
+        "worst_case_failure_delivery": 0.931
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.8058,
+      "reported_fitness": 0.8058,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      88
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 1,
+        "evals_used": 88,
+        "feasible": true,
+        "final_fitness": 0.8238,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 1385112017
+      }
+    ],
+    "calls": 90,
+    "fitness": 0.8238,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6812,
+          "gain": 0.6812,
+          "locked": true,
+          "method": "genetic_algorithm",
+          "run_id": "1faa9714-d327-44d2-a6af-54886eccbecd",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.7119,
+          "gain": 0.7119,
+          "locked": true,
+          "method": "greedy",
+          "run_id": "a3a6a056-686b-464e-bf23-75f2e74f1137",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6473,
+          "gain": 0.6473,
+          "locked": true,
+          "method": "genetic_algorithm",
+          "run_id": "a9dbf8fc-ff70-4957-8638-99658f5e9240",
+          "seed": 42,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6714,
+          "gain": 0.6714,
+          "locked": true,
+          "method": "greedy",
+          "run_id": "b06a4729-d485-43bd-aa7b-e3b7fa572b0f",
+          "seed": 42,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        }
+      ],
+      "confidence": "moderate",
+      "context_key": "a7769ea598265177c621471c10dbd9a93cc51f8eb316d84acdbc74d191a71c06",
+      "default_allocations": [
+        88
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "e5b429079acc7288880e00c11e045569b49cd5a40125f8e200aacce2b39011b8",
+      "explanation": "greedy won 2/2 matched pairs. Added 0.25 to its heuristic score. Opening method: greedy.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "genetic_algorithm",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "method_stats": {
+        "genetic_algorithm": {
+          "feasible": 2,
+          "mean_feasible_gain": 0.66425,
+          "runs": 2
+        },
+        "greedy": {
+          "feasible": 2,
+          "mean_feasible_gain": 0.69165,
+          "runs": 2
+        }
+      },
+      "mode": "adapted",
+      "pair_count": 2,
+      "paired_wins": {
+        "genetic_algorithm": 0,
+        "greedy": 2
+      },
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "enabled",
+    "opening": "greedy",
+    "request": {
+      "evaluation_budget": 90,
+      "history_run_ids": [
+        "a3a6a056-686b-464e-bf23-75f2e74f1137",
+        "1faa9714-d327-44d2-a6af-54886eccbecd",
+        "b06a4729-d485-43bd-aa7b-e3b7fa572b0f",
+        "a9dbf8fc-ff70-4957-8638-99658f5e9240"
+      ],
+      "max_attempts": 1,
+      "random_seed": 43,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "aa7eb60d-e562-4184-acba-f165622bbd1f",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 23045.99,
+        "worst_case_failure_delivery": 1.0
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.8238,
+      "reported_fitness": 0.8238,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      88
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 1,
+        "evals_used": 88,
+        "feasible": true,
+        "final_fitness": 0.8212,
+        "initial_fitness": 0.1487,
+        "method": "genetic_algorithm",
+        "seed": 1290084611
+      }
+    ],
+    "calls": 90,
+    "fitness": 0.8212,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [],
+      "confidence": "insufficient",
+      "context_key": "a7769ea598265177c621471c10dbd9a93cc51f8eb316d84acdbc74d191a71c06",
+      "default_allocations": [
+        88
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "793dba164b888b92a20076a4ecf6ddb0369b8186b0dbfdfe917deda057207c4f",
+      "explanation": "History disabled. Using the original heuristic and allocation.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "genetic_algorithm",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "method_stats": {},
+      "mode": "disabled",
+      "pair_count": 0,
+      "paired_wins": {},
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "genetic_algorithm",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "disabled",
+    "opening": "genetic_algorithm",
+    "request": {
+      "evaluation_budget": 90,
+      "max_attempts": 1,
+      "random_seed": 44,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8",
+      "use_history": false
+    },
+    "run_id": "bb9ca294-f19a-4e34-aea8-5ec68b9e3972",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 22469.3,
+        "worst_case_failure_delivery": 0.931
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.8212,
+      "reported_fitness": 0.8212,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      88
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 1,
+        "evals_used": 88,
+        "feasible": true,
+        "final_fitness": 0.7654,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 1018942623
+      }
+    ],
+    "calls": 90,
+    "fitness": 0.7654,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6812,
+          "gain": 0.6812,
+          "locked": true,
+          "method": "genetic_algorithm",
+          "run_id": "1faa9714-d327-44d2-a6af-54886eccbecd",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.7119,
+          "gain": 0.7119,
+          "locked": true,
+          "method": "greedy",
+          "run_id": "a3a6a056-686b-464e-bf23-75f2e74f1137",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6473,
+          "gain": 0.6473,
+          "locked": true,
+          "method": "genetic_algorithm",
+          "run_id": "a9dbf8fc-ff70-4957-8638-99658f5e9240",
+          "seed": 42,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6714,
+          "gain": 0.6714,
+          "locked": true,
+          "method": "greedy",
+          "run_id": "b06a4729-d485-43bd-aa7b-e3b7fa572b0f",
+          "seed": 42,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        }
+      ],
+      "confidence": "moderate",
+      "context_key": "a7769ea598265177c621471c10dbd9a93cc51f8eb316d84acdbc74d191a71c06",
+      "default_allocations": [
+        88
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "e5b429079acc7288880e00c11e045569b49cd5a40125f8e200aacce2b39011b8",
+      "explanation": "greedy won 2/2 matched pairs. Added 0.25 to its heuristic score. Opening method: greedy.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "genetic_algorithm",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "method_stats": {
+        "genetic_algorithm": {
+          "feasible": 2,
+          "mean_feasible_gain": 0.66425,
+          "runs": 2
+        },
+        "greedy": {
+          "feasible": 2,
+          "mean_feasible_gain": 0.69165,
+          "runs": 2
+        }
+      },
+      "mode": "adapted",
+      "pair_count": 2,
+      "paired_wins": {
+        "genetic_algorithm": 0,
+        "greedy": 2
+      },
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "enabled",
+    "opening": "greedy",
+    "request": {
+      "evaluation_budget": 90,
+      "history_run_ids": [
+        "a3a6a056-686b-464e-bf23-75f2e74f1137",
+        "1faa9714-d327-44d2-a6af-54886eccbecd",
+        "b06a4729-d485-43bd-aa7b-e3b7fa572b0f",
+        "a9dbf8fc-ff70-4957-8638-99658f5e9240"
+      ],
+      "max_attempts": 1,
+      "random_seed": 44,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "e3fa3ef0-7302-4265-b8cd-af35c765d86b",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 23543.88,
+        "worst_case_failure_delivery": 1.0
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.7654,
+      "reported_fitness": 0.7654,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      88
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 1,
+        "evals_used": 88,
+        "feasible": true,
+        "final_fitness": 0.8405,
+        "initial_fitness": 0.1487,
+        "method": "genetic_algorithm",
+        "seed": 1149384130
+      }
+    ],
+    "calls": 90,
+    "fitness": 0.8405,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [],
+      "confidence": "insufficient",
+      "context_key": "a7769ea598265177c621471c10dbd9a93cc51f8eb316d84acdbc74d191a71c06",
+      "default_allocations": [
+        88
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "793dba164b888b92a20076a4ecf6ddb0369b8186b0dbfdfe917deda057207c4f",
+      "explanation": "History disabled. Using the original heuristic and allocation.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "genetic_algorithm",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "method_stats": {},
+      "mode": "disabled",
+      "pair_count": 0,
+      "paired_wins": {},
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "genetic_algorithm",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "disabled",
+    "opening": "genetic_algorithm",
+    "request": {
+      "evaluation_budget": 90,
+      "max_attempts": 1,
+      "random_seed": 45,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8",
+      "use_history": false
+    },
+    "run_id": "fa38ae47-f755-4d52-aabc-8b383728f724",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 23674.65,
+        "worst_case_failure_delivery": 1.0
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.8405,
+      "reported_fitness": 0.8405,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      88
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 1,
+        "evals_used": 88,
+        "feasible": true,
+        "final_fitness": 0.8144,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 1920188188
+      }
+    ],
+    "calls": 90,
+    "fitness": 0.8144,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6812,
+          "gain": 0.6812,
+          "locked": true,
+          "method": "genetic_algorithm",
+          "run_id": "1faa9714-d327-44d2-a6af-54886eccbecd",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.7119,
+          "gain": 0.7119,
+          "locked": true,
+          "method": "greedy",
+          "run_id": "a3a6a056-686b-464e-bf23-75f2e74f1137",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6473,
+          "gain": 0.6473,
+          "locked": true,
+          "method": "genetic_algorithm",
+          "run_id": "a9dbf8fc-ff70-4957-8638-99658f5e9240",
+          "seed": 42,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6714,
+          "gain": 0.6714,
+          "locked": true,
+          "method": "greedy",
+          "run_id": "b06a4729-d485-43bd-aa7b-e3b7fa572b0f",
+          "seed": 42,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        }
+      ],
+      "confidence": "moderate",
+      "context_key": "a7769ea598265177c621471c10dbd9a93cc51f8eb316d84acdbc74d191a71c06",
+      "default_allocations": [
+        88
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "e5b429079acc7288880e00c11e045569b49cd5a40125f8e200aacce2b39011b8",
+      "explanation": "greedy won 2/2 matched pairs. Added 0.25 to its heuristic score. Opening method: greedy.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "genetic_algorithm",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "method_stats": {
+        "genetic_algorithm": {
+          "feasible": 2,
+          "mean_feasible_gain": 0.66425,
+          "runs": 2
+        },
+        "greedy": {
+          "feasible": 2,
+          "mean_feasible_gain": 0.69165,
+          "runs": 2
+        }
+      },
+      "mode": "adapted",
+      "pair_count": 2,
+      "paired_wins": {
+        "genetic_algorithm": 0,
+        "greedy": 2
+      },
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "enabled",
+    "opening": "greedy",
+    "request": {
+      "evaluation_budget": 90,
+      "history_run_ids": [
+        "a3a6a056-686b-464e-bf23-75f2e74f1137",
+        "1faa9714-d327-44d2-a6af-54886eccbecd",
+        "b06a4729-d485-43bd-aa7b-e3b7fa572b0f",
+        "a9dbf8fc-ff70-4957-8638-99658f5e9240"
+      ],
+      "max_attempts": 1,
+      "random_seed": 45,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "da81dcbf-475b-4f81-b2c0-21a72ee235e1",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 23258.15,
+        "worst_case_failure_delivery": 0.908
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.8144,
+      "reported_fitness": 0.8144,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      31,
+      13,
+      14
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 1,
+        "evals_used": 31,
+        "feasible": true,
+        "final_fitness": 0.6963,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 1385112017
+      },
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 2,
+        "evals_used": 13,
+        "feasible": true,
+        "final_fitness": 0.7212,
+        "initial_fitness": 0.6963,
+        "method": "greedy",
+        "seed": 987616028
+      },
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 3,
+        "evals_used": 14,
+        "feasible": true,
+        "final_fitness": 0.7631,
+        "initial_fitness": 0.7212,
+        "method": "greedy",
+        "seed": 790684988
+      }
+    ],
+    "calls": 60,
+    "fitness": 0.7631,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [],
+      "confidence": "insufficient",
+      "context_key": "276faf6a3d308cf12a37856ae291c1a560f9773c275e03b7be647b40862e9245",
+      "default_allocations": [
+        31,
+        13,
+        14
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "86e23888783e91baae956e868fe4f541a65258d7364cf20b651d0ddb3573d6ce",
+      "explanation": "History disabled. Using the original heuristic and allocation.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "greedy",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "method_stats": {},
+      "mode": "disabled",
+      "pair_count": 0,
+      "paired_wins": {},
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "disabled",
+    "opening": "greedy",
+    "request": {
+      "evaluation_budget": 60,
+      "max_attempts": 3,
+      "random_seed": 43,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8",
+      "use_history": false
+    },
+    "run_id": "d902d5be-7dee-4590-8fd1-962dafb68a23",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 23528.3,
+        "worst_case_failure_delivery": 1.0
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.7631,
+      "reported_fitness": 0.7631,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      26,
+      16,
+      16
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 1,
+        "evals_used": 26,
+        "feasible": true,
+        "final_fitness": 0.6963,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 1385112017
+      },
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 2,
+        "evals_used": 16,
+        "feasible": true,
+        "final_fitness": 0.7363,
+        "initial_fitness": 0.6963,
+        "method": "greedy",
+        "seed": 987616028
+      },
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 3,
+        "evals_used": 16,
+        "feasible": true,
+        "final_fitness": 0.7633,
+        "initial_fitness": 0.7363,
+        "method": "greedy",
+        "seed": 790684988
+      }
+    ],
+    "calls": 60,
+    "fitness": 0.7633,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "budget_shift": -5,
+      "cases": [
+        {
+          "attempts": 3,
+          "budget_shift": 0,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.605,
+          "gain": 0.6664,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "5b4a6c8b-a059-4a01-8fd7-c230c7bbc9e4",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 3,
+          "budget_shift": 0,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.5612,
+          "gain": 0.6512,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "e579f39e-5b70-4cbc-8e4a-39036b25a212",
+          "seed": 42,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        }
+      ],
+      "confidence": "insufficient",
+      "context_key": "276faf6a3d308cf12a37856ae291c1a560f9773c275e03b7be647b40862e9245",
+      "default_allocations": [
+        31,
+        13,
+        14
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "811906c223e9ac439232fa33efa52e90d9d5f943e3aaf7321c863c77b7d0c3a1",
+      "explanation": "Need two matched topology/seed pairs to adjust method scores. Retries helped in 2/2 comparable runs. First allocation changed by -5 calls within the same cap. Opening method: greedy.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "greedy",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "method_stats": {
+        "genetic_algorithm": {
+          "feasible": 0,
+          "mean_feasible_gain": null,
+          "runs": 0
+        },
+        "greedy": {
+          "feasible": 2,
+          "mean_feasible_gain": 0.6588,
+          "runs": 2
+        }
+      },
+      "mode": "adapted",
+      "pair_count": 0,
+      "paired_wins": {
+        "genetic_algorithm": 0,
+        "greedy": 0
+      },
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 2,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 2
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "enabled",
+    "opening": "greedy",
+    "request": {
+      "evaluation_budget": 60,
+      "history_run_ids": [
+        "5b4a6c8b-a059-4a01-8fd7-c230c7bbc9e4",
+        "e579f39e-5b70-4cbc-8e4a-39036b25a212"
+      ],
+      "max_attempts": 3,
+      "random_seed": 43,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "fdc7912f-c110-4545-ab87-58c94e901beb",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 22884.0,
+        "worst_case_failure_delivery": 0.9885
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.7633,
+      "reported_fitness": 0.7633,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      31,
+      13,
+      14
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 1,
+        "evals_used": 31,
+        "feasible": true,
+        "final_fitness": 0.6991,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 1018942623
+      },
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 2,
+        "evals_used": 13,
+        "feasible": true,
+        "final_fitness": 0.7316,
+        "initial_fitness": 0.6991,
+        "method": "greedy",
+        "seed": 1307529457
+      },
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 3,
+        "evals_used": 14,
+        "feasible": true,
+        "final_fitness": 0.7566,
+        "initial_fitness": 0.7316,
+        "method": "greedy",
+        "seed": 1197372066
+      }
+    ],
+    "calls": 60,
+    "fitness": 0.7566,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [],
+      "confidence": "insufficient",
+      "context_key": "276faf6a3d308cf12a37856ae291c1a560f9773c275e03b7be647b40862e9245",
+      "default_allocations": [
+        31,
+        13,
+        14
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "86e23888783e91baae956e868fe4f541a65258d7364cf20b651d0ddb3573d6ce",
+      "explanation": "History disabled. Using the original heuristic and allocation.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "greedy",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "method_stats": {},
+      "mode": "disabled",
+      "pair_count": 0,
+      "paired_wins": {},
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "disabled",
+    "opening": "greedy",
+    "request": {
+      "evaluation_budget": 60,
+      "max_attempts": 3,
+      "random_seed": 44,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8",
+      "use_history": false
+    },
+    "run_id": "25c4c232-0f2a-4cd6-9820-b96f78f785aa",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 22577.1,
+        "worst_case_failure_delivery": 0.9655
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.7566,
+      "reported_fitness": 0.7566,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      26,
+      16,
+      16
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 1,
+        "evals_used": 26,
+        "feasible": true,
+        "final_fitness": 0.6991,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 1018942623
+      },
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 2,
+        "evals_used": 16,
+        "feasible": true,
+        "final_fitness": 0.7316,
+        "initial_fitness": 0.6991,
+        "method": "greedy",
+        "seed": 1307529457
+      },
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 3,
+        "evals_used": 16,
+        "feasible": true,
+        "final_fitness": 0.757,
+        "initial_fitness": 0.7316,
+        "method": "greedy",
+        "seed": 1197372066
+      }
+    ],
+    "calls": 60,
+    "fitness": 0.757,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "budget_shift": -5,
+      "cases": [
+        {
+          "attempts": 3,
+          "budget_shift": 0,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.605,
+          "gain": 0.6664,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "5b4a6c8b-a059-4a01-8fd7-c230c7bbc9e4",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 3,
+          "budget_shift": 0,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.5612,
+          "gain": 0.6512,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "e579f39e-5b70-4cbc-8e4a-39036b25a212",
+          "seed": 42,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        }
+      ],
+      "confidence": "insufficient",
+      "context_key": "276faf6a3d308cf12a37856ae291c1a560f9773c275e03b7be647b40862e9245",
+      "default_allocations": [
+        31,
+        13,
+        14
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "811906c223e9ac439232fa33efa52e90d9d5f943e3aaf7321c863c77b7d0c3a1",
+      "explanation": "Need two matched topology/seed pairs to adjust method scores. Retries helped in 2/2 comparable runs. First allocation changed by -5 calls within the same cap. Opening method: greedy.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "greedy",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "method_stats": {
+        "genetic_algorithm": {
+          "feasible": 0,
+          "mean_feasible_gain": null,
+          "runs": 0
+        },
+        "greedy": {
+          "feasible": 2,
+          "mean_feasible_gain": 0.6588,
+          "runs": 2
+        }
+      },
+      "mode": "adapted",
+      "pair_count": 0,
+      "paired_wins": {
+        "genetic_algorithm": 0,
+        "greedy": 0
+      },
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 2,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 2
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "enabled",
+    "opening": "greedy",
+    "request": {
+      "evaluation_budget": 60,
+      "history_run_ids": [
+        "5b4a6c8b-a059-4a01-8fd7-c230c7bbc9e4",
+        "e579f39e-5b70-4cbc-8e4a-39036b25a212"
+      ],
+      "max_attempts": 3,
+      "random_seed": 44,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "06c87be6-d662-4004-9b7c-29f2fee5c362",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 22734.48,
+        "worst_case_failure_delivery": 0.9655
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.757,
+      "reported_fitness": 0.757,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      31,
+      13,
+      14
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 1,
+        "evals_used": 31,
+        "feasible": true,
+        "final_fitness": 0.7026,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 1920188188
+      },
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 2,
+        "evals_used": 13,
+        "feasible": true,
+        "final_fitness": 0.7339,
+        "initial_fitness": 0.7026,
+        "method": "greedy",
+        "seed": 588881887
+      },
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 3,
+        "evals_used": 14,
+        "feasible": true,
+        "final_fitness": 0.7636,
+        "initial_fitness": 0.7339,
+        "method": "greedy",
+        "seed": 1716414576
+      }
+    ],
+    "calls": 60,
+    "fitness": 0.7636,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [],
+      "confidence": "insufficient",
+      "context_key": "276faf6a3d308cf12a37856ae291c1a560f9773c275e03b7be647b40862e9245",
+      "default_allocations": [
+        31,
+        13,
+        14
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "86e23888783e91baae956e868fe4f541a65258d7364cf20b651d0ddb3573d6ce",
+      "explanation": "History disabled. Using the original heuristic and allocation.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "greedy",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "method_stats": {},
+      "mode": "disabled",
+      "pair_count": 0,
+      "paired_wins": {},
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "disabled",
+    "opening": "greedy",
+    "request": {
+      "evaluation_budget": 60,
+      "max_attempts": 3,
+      "random_seed": 45,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8",
+      "use_history": false
+    },
+    "run_id": "bdf7ee84-638f-439b-843b-d78eedf08ed4",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 22899.35,
+        "worst_case_failure_delivery": 1.0
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.7636,
+      "reported_fitness": 0.7636,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      26,
+      16,
+      16
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 1,
+        "evals_used": 26,
+        "feasible": true,
+        "final_fitness": 0.7026,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 1920188188
+      },
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 2,
+        "evals_used": 16,
+        "feasible": true,
+        "final_fitness": 0.7518,
+        "initial_fitness": 0.7026,
+        "method": "greedy",
+        "seed": 588881887
+      },
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 3,
+        "evals_used": 16,
+        "feasible": true,
+        "final_fitness": 0.7625,
+        "initial_fitness": 0.7518,
+        "method": "greedy",
+        "seed": 1716414576
+      }
+    ],
+    "calls": 60,
+    "fitness": 0.7625,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "budget_shift": -5,
+      "cases": [
+        {
+          "attempts": 3,
+          "budget_shift": 0,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.605,
+          "gain": 0.6664,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "5b4a6c8b-a059-4a01-8fd7-c230c7bbc9e4",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 3,
+          "budget_shift": 0,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.5612,
+          "gain": 0.6512,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "e579f39e-5b70-4cbc-8e4a-39036b25a212",
+          "seed": 42,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        }
+      ],
+      "confidence": "insufficient",
+      "context_key": "276faf6a3d308cf12a37856ae291c1a560f9773c275e03b7be647b40862e9245",
+      "default_allocations": [
+        31,
+        13,
+        14
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "811906c223e9ac439232fa33efa52e90d9d5f943e3aaf7321c863c77b7d0c3a1",
+      "explanation": "Need two matched topology/seed pairs to adjust method scores. Retries helped in 2/2 comparable runs. First allocation changed by -5 calls within the same cap. Opening method: greedy.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "greedy",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "method_stats": {
+        "genetic_algorithm": {
+          "feasible": 0,
+          "mean_feasible_gain": null,
+          "runs": 0
+        },
+        "greedy": {
+          "feasible": 2,
+          "mean_feasible_gain": 0.6588,
+          "runs": 2
+        }
+      },
+      "mode": "adapted",
+      "pair_count": 0,
+      "paired_wins": {
+        "genetic_algorithm": 0,
+        "greedy": 0
+      },
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 2,
+      "selected_method": "greedy",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 2
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "enabled",
+    "opening": "greedy",
+    "request": {
+      "evaluation_budget": 60,
+      "history_run_ids": [
+        "5b4a6c8b-a059-4a01-8fd7-c230c7bbc9e4",
+        "e579f39e-5b70-4cbc-8e4a-39036b25a212"
+      ],
+      "max_attempts": 3,
+      "random_seed": 45,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "eb8a3630-2e99-4d87-ba46-aba738bc59aa",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 23286.0,
+        "worst_case_failure_delivery": 1.0
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.7625,
+      "reported_fitness": 0.7625,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      88
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 1,
+        "evals_used": 88,
+        "feasible": true,
+        "final_fitness": 0.8246,
+        "initial_fitness": 0.1487,
+        "method": "genetic_algorithm",
+        "seed": 1641038813
+      }
+    ],
+    "calls": 90,
+    "fitness": 0.8246,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6812,
+          "gain": 0.6812,
+          "locked": true,
+          "method": "genetic_algorithm",
+          "run_id": "1faa9714-d327-44d2-a6af-54886eccbecd",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.7119,
+          "gain": 0.7119,
+          "locked": true,
+          "method": "greedy",
+          "run_id": "a3a6a056-686b-464e-bf23-75f2e74f1137",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6473,
+          "gain": 0.6473,
+          "locked": true,
+          "method": "genetic_algorithm",
+          "run_id": "a9dbf8fc-ff70-4957-8638-99658f5e9240",
+          "seed": 42,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6714,
+          "gain": 0.6714,
+          "locked": true,
+          "method": "greedy",
+          "run_id": "b06a4729-d485-43bd-aa7b-e3b7fa572b0f",
+          "seed": 42,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6571,
+          "gain": 0.6571,
+          "locked": false,
+          "method": "genetic_algorithm",
+          "run_id": "a55797f4-cad7-425a-868b-ab5a45e7868d",
+          "seed": 43,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6751,
+          "gain": 0.6751,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "aa7eb60d-e562-4184-acba-f165622bbd1f",
+          "seed": 43,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6725,
+          "gain": 0.6725,
+          "locked": false,
+          "method": "genetic_algorithm",
+          "run_id": "bb9ca294-f19a-4e34-aea8-5ec68b9e3972",
+          "seed": 44,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6167,
+          "gain": 0.6167,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "e3fa3ef0-7302-4265-b8cd-af35c765d86b",
+          "seed": 44,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6918,
+          "gain": 0.6918,
+          "locked": false,
+          "method": "genetic_algorithm",
+          "run_id": "fa38ae47-f755-4d52-aabc-8b383728f724",
+          "seed": 45,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 1,
+          "budget_shift": 0,
+          "evaluations": 90,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.6657,
+          "gain": 0.6657,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "da81dcbf-475b-4f81-b2c0-21a72ee235e1",
+          "seed": 45,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        }
+      ],
+      "confidence": "conflicting",
+      "context_key": "a7769ea598265177c621471c10dbd9a93cc51f8eb316d84acdbc74d191a71c06",
+      "default_allocations": [
+        88
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "a91c376645976be98ac0a0d284b1880e48b93065bc739e00e6882b7be300f4c8",
+      "explanation": "No method won at least 75% of matched pairs. Kept heuristic scores. Opening method: genetic_algorithm.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "genetic_algorithm",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.75,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "method_stats": {
+        "genetic_algorithm": {
+          "feasible": 5,
+          "mean_feasible_gain": 0.66998,
+          "runs": 5
+        },
+        "greedy": {
+          "feasible": 5,
+          "mean_feasible_gain": 0.66816,
+          "runs": 5
+        }
+      },
+      "mode": "fallback",
+      "pair_count": 5,
+      "paired_wins": {
+        "genetic_algorithm": 2,
+        "greedy": 3
+      },
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "genetic_algorithm",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "feedback",
+    "opening": "genetic_algorithm",
+    "request": {
+      "evaluation_budget": 90,
+      "max_attempts": 1,
+      "random_seed": 46,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "c046003d-6bff-4680-8291-61baddc02b6e",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 22928.4,
+        "worst_case_failure_delivery": 1.0
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.8246,
+      "reported_fitness": 0.8246,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      31,
+      13,
+      14
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 1,
+        "evals_used": 31,
+        "feasible": true,
+        "final_fitness": 0.7258,
+        "initial_fitness": 0.1487,
+        "method": "greedy",
+        "seed": 1947187970
+      },
+      {
+        "adaptive_decision": "RESTART_NEW_SEED",
+        "attempt_number": 2,
+        "evals_used": 13,
+        "feasible": true,
+        "final_fitness": 0.7791,
+        "initial_fitness": 0.7258,
+        "method": "greedy",
+        "seed": 1867009074
+      },
+      {
+        "adaptive_decision": "STOP_MAX_ATTEMPTS",
+        "attempt_number": 3,
+        "evals_used": 14,
+        "feasible": true,
+        "final_fitness": 0.7984,
+        "initial_fitness": 0.7791,
+        "method": "greedy",
+        "seed": 631106482
+      }
+    ],
+    "calls": 60,
+    "fitness": 0.7984,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [
+        {
+          "attempts": 3,
+          "budget_shift": 0,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.605,
+          "gain": 0.6664,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "5b4a6c8b-a059-4a01-8fd7-c230c7bbc9e4",
+          "seed": 41,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 3,
+          "budget_shift": 0,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.5612,
+          "gain": 0.6512,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "e579f39e-5b70-4cbc-8e4a-39036b25a212",
+          "seed": 42,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 3,
+          "budget_shift": -5,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.5476,
+          "gain": 0.6146,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "fdc7912f-c110-4545-ab87-58c94e901beb",
+          "seed": 43,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 3,
+          "budget_shift": 0,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.5476,
+          "gain": 0.6144,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "d902d5be-7dee-4590-8fd1-962dafb68a23",
+          "seed": 43,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 3,
+          "budget_shift": -5,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.5504,
+          "gain": 0.6083,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "06c87be6-d662-4004-9b7c-29f2fee5c362",
+          "seed": 44,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 3,
+          "budget_shift": 0,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.5504,
+          "gain": 0.6079,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "25c4c232-0f2a-4cd6-9820-b96f78f785aa",
+          "seed": 44,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 3,
+          "budget_shift": -5,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.5539,
+          "gain": 0.6138,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "eb8a3630-2e99-4d87-ba46-aba738bc59aa",
+          "seed": 45,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        },
+        {
+          "attempts": 3,
+          "budget_shift": 0,
+          "evaluations": 60,
+          "feasible": true,
+          "first_feasible": true,
+          "first_gain": 0.5539,
+          "gain": 0.6149,
+          "locked": false,
+          "method": "greedy",
+          "run_id": "bdf7ee84-638f-439b-843b-d78eedf08ed4",
+          "seed": 45,
+          "similarity": 1.0,
+          "topology_fingerprint": "f308ec75488af6b100dd4cb66b2d38afe59e4f0601eae0c19f2fcda1122ed2e1"
+        }
+      ],
+      "confidence": "insufficient",
+      "context_key": "276faf6a3d308cf12a37856ae291c1a560f9773c275e03b7be647b40862e9245",
+      "default_allocations": [
+        31,
+        13,
+        14
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "a5ce6e270acbe3760205641d22d811407a292a728a62f70cc29ce88b6620765e",
+      "explanation": "Need two matched topology/seed pairs to adjust method scores. Retries helped in 5/5 comparable runs. The adjusted split helped in only 0/3 matched runs. Retained the default split. Opening method: greedy.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.1487,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "greedy",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.6,
+        "greedy": 0.87,
+        "random_search": 0.1
+      },
+      "method_stats": {
+        "genetic_algorithm": {
+          "feasible": 0,
+          "mean_feasible_gain": null,
+          "runs": 0
+        },
+        "greedy": {
+          "feasible": 5,
+          "mean_feasible_gain": 0.63096,
+          "runs": 5
+        }
+      },
+      "mode": "fallback",
+      "pair_count": 0,
+      "paired_wins": {
+        "genetic_algorithm": 0,
+        "greedy": 0
+      },
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 5,
+      "selected_method": "greedy",
+      "split_pairs": 3,
+      "split_wins": 0,
+      "useful_retries": 5
+    },
+    "initial_fitness": 0.1487,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "feedback",
+    "opening": "greedy",
+    "request": {
+      "evaluation_budget": 60,
+      "max_attempts": 3,
+      "random_seed": 46,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "a8129539-2896-48b6-a2d8-6e3020e36cb7",
+    "status": "COMPLETED",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 31952.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 23589.61,
+        "worst_case_failure_delivery": 1.0
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": true,
+      "cost_within_budget": true,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": true,
+      "recomputed_fitness": 0.7984,
+      "reported_fitness": 0.7984,
+      "structure_valid": true,
+      "violations": []
+    }
+  },
+  {
+    "allocation": [
+      88
+    ],
+    "attempts": [
+      {
+        "adaptive_decision": "STOP_NO_FEASIBLE",
+        "attempt_number": 1,
+        "evals_used": 88,
+        "feasible": false,
+        "final_fitness": 0.2102,
+        "initial_fitness": 0.0688,
+        "method": "genetic_algorithm",
+        "seed": 1290084611
+      }
+    ],
+    "calls": 90,
+    "fitness": 0.2102,
+    "history": {
+      "adjusted_scores": {
+        "genetic_algorithm": 0.95,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "budget_shift": 0,
+      "cases": [],
+      "confidence": "insufficient",
+      "context_key": "c52f1434197068f364a6f969d87ba3fe62547dee0697d49eac97be573af94169",
+      "default_allocations": [
+        88
+      ],
+      "engine_version": "fitness_calls_v35",
+      "evidence_digest": "e692568f72b11454ce540e604522106807f105d4ae487d4c6e794dd21f56ffb0",
+      "explanation": "No compatible validated runs. Using the original heuristic and allocation.",
+      "feature_version": "network_v1",
+      "features": {
+        "articulation_share": 0.25,
+        "bridge_share": 0.3333333333333333,
+        "connected": 1.0,
+        "cost": 19970.0,
+        "delivery": 0.8620689655172413,
+        "demand_mbps": 1740.0,
+        "demands": 5.0,
+        "density": 0.3214,
+        "initial_feasible": 0.0,
+        "initial_fitness": 0.0688,
+        "links": 9.0,
+        "nodes": 8.0,
+        "overload_share": 0.4444444444444444,
+        "peak_utilization": 1.0,
+        "worst_delivery": 0.5287
+      },
+      "heuristic_method": "genetic_algorithm",
+      "heuristic_scores": {
+        "genetic_algorithm": 0.95,
+        "greedy": 0.62,
+        "random_search": 0.1
+      },
+      "method_stats": {},
+      "mode": "fallback",
+      "pair_count": 0,
+      "paired_wins": {},
+      "policy_version": "paired_cases_v1",
+      "retry_samples": 0,
+      "selected_method": "genetic_algorithm",
+      "split_pairs": 0,
+      "split_wins": 0,
+      "useful_retries": 0
+    },
+    "initial_fitness": 0.0688,
+    "input_fingerprint": "bf98d8e100209ca192dc9e28a38f116e801de6d996a1f6808a9ee95c429297e2",
+    "label": "zero_ceiling",
+    "opening": "genetic_algorithm",
+    "request": {
+      "constraints": {
+        "max_budget": 0
+      },
+      "evaluation_budget": 90,
+      "history_run_ids": [
+        "a3a6a056-686b-464e-bf23-75f2e74f1137",
+        "1faa9714-d327-44d2-a6af-54886eccbecd",
+        "b06a4729-d485-43bd-aa7b-e3b7fa572b0f",
+        "a9dbf8fc-ff70-4957-8638-99658f5e9240"
+      ],
+      "max_attempts": 1,
+      "random_seed": 44,
+      "topology_id": "e79ae5ce-7d9a-4ca0-a05e-3ea45655f5a8"
+    },
+    "run_id": "c78c7607-78a4-4bb1-aa0b-57d5b5cabbb6",
+    "status": "NO_FEASIBLE_SOLUTION_FOUND",
+    "validation": {
+      "checks": {
+        "articulation_points": 0,
+        "bridge_links": 0,
+        "delivery_ratio": 1.0,
+        "is_connected": true,
+        "max_budget": 0.0,
+        "min_delivery_ratio": 0.95,
+        "total_cost": 22671.85,
+        "worst_case_failure_delivery": 0.931
+      },
+      "connectivity_satisfied": true,
+      "constraints_satisfied": false,
+      "cost_within_budget": false,
+      "delivery_meets_minimum": true,
+      "metrics_consistent": true,
+      "original_snapshot_unchanged": true,
+      "passed": false,
+      "recomputed_fitness": 0.2102,
+      "reported_fitness": 0.2102,
+      "structure_valid": true,
+      "violations": [
+        "Total cost 22671.85 exceeds budget 0.0"
+      ]
+    }
+  }
+]

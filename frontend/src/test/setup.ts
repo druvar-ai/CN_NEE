@@ -1,4 +1,8 @@
 import '@testing-library/jest-dom';
+import { configure } from '@testing-library/react';
+
+// Lazy view imports can exceed one second on a cold Vite cache.
+configure({ asyncUtilTimeout: 5000 });
 
 class ResizeObserverMock {
   observe() {}

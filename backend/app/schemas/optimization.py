@@ -1,6 +1,7 @@
 """Pydantic schemas for fitness, evolutionary optimization, comparison, and experiments."""
 
 from datetime import datetime
+from decimal import Decimal
 from enum import Enum
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field, model_validator
@@ -53,7 +54,7 @@ class ObjectiveWeights(BaseModel):
 
 
 class OptimizationConstraints(BaseModel):
-    max_budget: Optional[float] = Field(default=None, gt=0.0)
+    max_budget: Optional[float] = Field(default=None, ge=0.0, allow_inf_nan=False)
     budget_multiplier: float = Field(default=1.6, ge=1.0, le=10.0)
     min_link_bandwidth_mbps: float = Field(default=100.0, gt=0.0)
     min_delivery_ratio: float = Field(default=0.95, ge=0.0, le=1.0)
@@ -61,8 +62,24 @@ class OptimizationConstraints(BaseModel):
     max_articulation_points: Optional[int] = Field(default=None, ge=0)
     require_two_edge_connected: bool = False
 
+    def ceiling(self, original_cost: float) -> float:
+        if self.max_budget is not None:
+            return self.max_budget
+        return float(Decimal(str(original_cost)) * Decimal(str(self.budget_multiplier)))
 
-class OptimizationRequest(BaseModel):
+
+class FailureSuiteOptions(BaseModel):
+    failure_scenarios: List[FailureScenarioSpec] = Field(default_factory=list)
+    max_failure_scenarios: int = Field(default=12, ge=1, le=50)
+
+    @model_validator(mode="after")
+    def check_suite_size(self):
+        if len(self.failure_scenarios) > self.max_failure_scenarios:
+            raise ValueError("Explicit failure suite exceeds max_failure_scenarios")
+        return self
+
+
+class OptimizationRequest(FailureSuiteOptions):
     topology_id: str
     method: OptimizationMethod = OptimizationMethod.GENETIC_ALGORITHM
     population_size: int = Field(default=24, ge=6, le=200)
@@ -77,8 +94,6 @@ class OptimizationRequest(BaseModel):
     routing_strategy: RoutingStrategy = RoutingStrategy.CAPACITY_AWARE
     weights: ObjectiveWeights = Field(default_factory=ObjectiveWeights)
     constraints: OptimizationConstraints = Field(default_factory=OptimizationConstraints)
-    failure_scenarios: List[FailureScenarioSpec] = Field(default_factory=list)
-    max_failure_scenarios: int = Field(default=12, ge=1, le=50)
     apply_to_new_topology: bool = False
 
 
@@ -160,7 +175,7 @@ class OptimizationJobRead(BaseModel):
     result: Optional[OptimizationResultRead] = None
 
 
-class BenchmarkComparisonRequest(BaseModel):
+class BenchmarkComparisonRequest(FailureSuiteOptions):
     topology_id: str
     evaluation_budget: int = Field(default=160, ge=24, le=1500)
     repeats: int = Field(default=3, ge=1, le=10)
@@ -185,6 +200,7 @@ class MethodBenchmarkSummary(BaseModel):
     worst_case_delivery_ratio: float
     final_cost: float
     trial_scores: List[float]
+    trial_evaluations: List[int] = Field(default_factory=list)
 
 
 class BenchmarkComparisonReport(BaseModel):
@@ -196,6 +212,22 @@ class BenchmarkComparisonReport(BaseModel):
     winner_method: str
     methods: List[MethodBenchmarkSummary]
     notes: str
+
+
+class ComparisonJobRead(BaseModel):
+    id: str
+    topology_id: str
+    status: str  # pending, running, completed, cancelled, failed
+    progress: float
+    completed_steps: int
+    total_steps: int
+    status_message: str = ""
+    config: Dict[str, Any] = Field(default_factory=dict)
+    error_message: Optional[str] = None
+    created_at: datetime
+    started_at: Optional[datetime] = None
+    completed_at: Optional[datetime] = None
+    result: Optional[BenchmarkComparisonReport] = None
 
 
 class ExperimentCreate(BaseModel):

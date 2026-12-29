@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Callable, List, Optional
 import networkx as nx
 
 from app.schemas.simulation import (
@@ -170,6 +170,7 @@ class FailureEngine:
         cls,
         topo: InMemoryTopology,
         request: Optional[FailureTestRequest] = None,
+        check_deadline: Optional[Callable[[], None]] = None,
     ) -> FailureLabReport:
         req = request or FailureTestRequest()
         baseline_sim = SimulationEngine.run(
@@ -187,6 +188,8 @@ class FailureEngine:
 
         results: List[FailureScenarioResult] = []
         for idx, spec in enumerate(scenarios):
+            if check_deadline:
+                check_deadline()
             if not spec.scenario_id:
                 spec.scenario_id = f"scenario_{idx + 1}"
             res = cls.evaluate_scenario(

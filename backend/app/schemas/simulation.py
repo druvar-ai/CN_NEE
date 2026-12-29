@@ -66,6 +66,13 @@ class SimulationResult(BaseModel):
     total_delivered_mbps: float
     total_unmet_mbps: float
     delivery_ratio: float
+    # Keep the existing rounded API value for charts and historical soft scoring.
+    unrounded_delivery_ratio: Optional[float] = None
+
+    @property
+    def constraint_delivery_ratio(self) -> float:
+        return self.delivery_ratio if self.unrounded_delivery_ratio is None else self.unrounded_delivery_ratio
+
     average_base_latency_ms: Optional[float]
     average_congestion_delay_ms: Optional[float]
     average_end_to_end_latency_ms: Optional[float]

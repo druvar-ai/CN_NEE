@@ -1,5 +1,6 @@
 import {
   Activity,
+  Bot,
   Cpu,
   Dna,
   GitCompare,
@@ -23,6 +24,7 @@ interface SidebarProps {
 
 const NAV_ITEMS: { id: NavPage; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'copilot', label: 'AI Optimization Copilot', icon: Bot },
   { id: 'designer', label: 'Topology Designer', icon: Share2 },
   { id: 'analysis', label: 'Network Analysis', icon: Network },
   { id: 'simulation', label: 'Traffic Simulation', icon: Activity },

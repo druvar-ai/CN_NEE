@@ -1,0 +1,13 @@
+category,topology_id,runner,final_fitness,feasible,evals_used,runtime_seconds,attempts,strategies_used,termination_reason
+campus,campus_01,greedy,0.7821,True,60,0.3314,1,greedy,budget_or_convergence
+campus,campus_01,genetic_algorithm,0.7659,True,60,0.359,1,genetic_algorithm,budget_or_convergence
+campus,campus_01,random_search,0.6529,True,60,0.359,1,random_search,budget_or_convergence
+campus,campus_01,autonomous_agent,0.7647,True,60,0.5778,3,greedy -> greedy -> greedy,Maximum attempts (3) reached; retaining best feasible candidate (0.7647).
+enterprise,enterprise_05,greedy,0.7447,True,60,0.5509,1,greedy,budget_or_convergence
+enterprise,enterprise_05,genetic_algorithm,0.811,True,60,0.5613,1,genetic_algorithm,budget_or_convergence
+enterprise,enterprise_05,random_search,0.6237,True,60,0.4992,1,random_search,budget_or_convergence
+enterprise,enterprise_05,autonomous_agent,0.8087,True,60,0.7768,3,greedy -> greedy -> greedy,Maximum attempts (3) reached; retaining best feasible candidate (0.8087).
+datacenter,datacenter_02,greedy,0.6801,True,60,0.7991,1,greedy,budget_or_convergence
+datacenter,datacenter_02,genetic_algorithm,0.6873,True,60,0.6975,1,genetic_algorithm,budget_or_convergence
+datacenter,datacenter_02,random_search,0.1548,False,60,0.7004,1,random_search,budget_or_convergence
+datacenter,datacenter_02,autonomous_agent,0.7085,True,60,1.2027,3,greedy -> greedy -> greedy,Maximum attempts (3) reached; retaining best feasible candidate (0.7085).

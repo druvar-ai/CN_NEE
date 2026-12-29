@@ -35,6 +35,13 @@ class Settings(BaseSettings):
     max_optimization_evaluations: int = 10000
     max_failure_scenarios: int = 100
 
+    # Bounded single-process job execution limits
+    max_concurrent_jobs: int = 2
+    max_queued_jobs: int = 8
+    job_shutdown_timeout_seconds: float = 5.0
+    max_sync_compare_budget: int = 120
+    max_sync_compare_repeats: int = 3
+
     @property
     def cors_origins_list(self) -> List[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]

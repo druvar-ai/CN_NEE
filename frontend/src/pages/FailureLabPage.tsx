@@ -64,28 +64,13 @@ export function FailureLabPage({ topology }: FailureLabPageProps) {
         addedLatency > 0;
 
       if (hasCustom) {
-        let sType: FailureScenarioSpec['scenario_type'] = 'combined';
-        if (
-          selectedFailedNodes.length === 1 &&
-          selectedFailedLinks.length === 0 &&
-          bwFactor === 1 &&
-          trafficMult === 1 &&
-          addedLatency === 0
-        ) {
-          sType = 'single_node';
-        } else if (
-          selectedFailedLinks.length === 1 &&
-          selectedFailedNodes.length === 0 &&
-          bwFactor === 1 &&
-          trafficMult === 1 &&
-          addedLatency === 0
-        ) {
-          sType = 'single_link';
-        } else if (selectedFailedNodes.length > 1 && selectedFailedLinks.length === 0) {
-          sType = 'multi_node';
-        } else if (selectedFailedLinks.length > 1 && selectedFailedNodes.length === 0) {
-          sType = 'multi_link';
-        }
+        const kinds: FailureScenarioSpec['scenario_type'][] = [];
+        if (selectedFailedNodes.length) kinds.push(selectedFailedNodes.length === 1 ? 'single_node' : 'multi_node');
+        if (selectedFailedLinks.length) kinds.push(selectedFailedLinks.length === 1 ? 'single_link' : 'multi_link');
+        if (bwFactor < 1) kinds.push('bandwidth_reduction');
+        if (trafficMult > 1) kinds.push('traffic_surge');
+        if (addedLatency > 0) kinds.push('latency_increase');
+        const sType = kinds.length === 1 ? kinds[0] : 'combined';
         customScenarios.push({
           scenario_id: 'custom_lab_scenario',
           name: `Custom Injection (${selectedFailedNodes.length}N/${selectedFailedLinks.length}L, ${trafficMult}x load)`,

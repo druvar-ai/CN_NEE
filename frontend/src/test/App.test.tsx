@@ -296,11 +296,12 @@ const mockCompletedJob: OptimizationJob = {
   },
 };
 
-function installMockFetch(failAddNode = false) {
+function installMockFetch(failAddNode = false, job = mockCompletedJob) {
   globalThis.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
     const method = init?.method || 'GET';
 
+    if (url.includes('/agent/')) return new Response('[]', { status: 200 });
     if (url.endsWith('/health')) {
       return new Response(
         JSON.stringify({
@@ -394,7 +395,7 @@ function installMockFetch(failAddNode = false) {
       return new Response(JSON.stringify(mockSimulation), { status: 200 });
     }
     if (url.endsWith('/optimization') && method === 'GET') {
-      return new Response(JSON.stringify([mockCompletedJob]), { status: 200 });
+      return new Response(JSON.stringify([job]), { status: 200 });
     }
     if (url.endsWith('/experiments') && method === 'GET') {
       return new Response(
@@ -433,7 +434,23 @@ describe('Network Evolution Engine Frontend', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders overview metrics, sidebar navigation, and all 9 views', async () => {
+  it('withholds legacy recommendations on infeasible jobs', async () => {
+    installMockFetch(false, {
+      ...mockCompletedJob,
+      result: {
+        ...mockCompletedJob.result!,
+        feasible: false,
+        constraint_violations: ['Test budget exceeded'],
+      },
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: mockTopology.name });
+    fireEvent.click(screen.getByRole('button', { name: 'Evolution Engine' }));
+    expect(await screen.findByText(/No feasible recommendation.*Test budget exceeded/)).toBeInTheDocument();
+    expect(screen.queryByText(/RECOMMENDATION: ADD LINK/i)).not.toBeInTheDocument();
+  });
+
+  it('renders overview metrics, sidebar navigation, and all 10 views', async () => {
     installMockFetch();
     render(<App />);
 
@@ -444,6 +461,11 @@ describe('Network Evolution Engine Frontend', () => {
     });
     expect(screen.getAllByText('Connected').length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('0.8400')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /AI Optimization Copilot/i }));
+    expect(await screen.findByRole('button', { name: /Run AI Optimization/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Topology Designer/i }));
+    expect(await screen.findByRole('heading', { name: /Interactive Topology Designer/i })).toBeInTheDocument();
 
     // Navigate to Network Analysis and verify findings
     fireEvent.click(screen.getByRole('button', { name: /Network Analysis/i }));
@@ -473,7 +495,7 @@ describe('Network Evolution Engine Frontend', () => {
     });
 
     // Navigate to Evolution Engine and verify progress + recommendation display
-    fireEvent.click(screen.getByRole('button', { name: /Evolution Engine/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Evolution Engine' }));
     await waitFor(() => {
       expect(screen.getByText(/RECOMMENDATION: ADD LINK GW1–R1/i)).toBeInTheDocument();
     });

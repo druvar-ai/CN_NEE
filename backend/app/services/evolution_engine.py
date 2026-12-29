@@ -196,6 +196,22 @@ class TopologyMutator:
         lk.cost = round(max(50.0, fixed_base + unit_bw_cost * new_bw), 2)
         return cloned
 
+    MUTATION_OPERATORS: Tuple[Tuple[str, float], ...] = (
+        ("add_link", 0.22),
+        ("add_redundancy", 0.25),
+        ("increase_capacity", 0.22),
+        ("decrease_capacity", 0.11),
+        ("rewire_link", 0.12),
+        ("remove_link", 0.08),
+    )
+
+    @classmethod
+    def select_mutation_order(cls, rng: random.Random, k: int = 4) -> List[str]:
+        """Select ``k`` mutation operators while preserving exact operator-to-weight mapping."""
+        ops = [name for name, _ in cls.MUTATION_OPERATORS]
+        weights = [w for _, w in cls.MUTATION_OPERATORS]
+        return rng.choices(ops, weights=weights, k=k)
+
     @classmethod
     def mutate_random(
         cls,
@@ -204,10 +220,7 @@ class TopologyMutator:
         constraints: OptimizationConstraints,
         preferred_upgrade_links: Optional[List[str]] = None,
     ) -> InMemoryTopology:
-        ops = ["add_link", "add_redundancy", "increase_capacity", "decrease_capacity", "rewire_link", "remove_link"]
-        weights = [0.22, 0.25, 0.22, 0.11, 0.12, 0.08]
-        rng.shuffle(ops)
-        for op in rng.choices(ops, weights=weights, k=4):
+        for op in cls.select_mutation_order(rng, k=4):
             cand: Optional[InMemoryTopology] = None
             if op == "add_link":
                 cand = cls.mutate_add_link(topo, rng, prefer_redundancy=False, min_bw=constraints.min_link_bandwidth_mbps)
@@ -302,8 +315,12 @@ class EvolutionEngine:
             sorted(
                 (
                     topo.edge_key(l.source, l.target),
-                    round(l.bandwidth_mbps, 2),
-                    round(l.latency_ms, 2),
+                    # Failure scenarios address link IDs, and cost is a hard constraint.
+                    l.link_id,
+                    l.bandwidth_mbps,
+                    l.latency_ms,
+                    l.cost,
+                    l.reliability,
                     l.status,
                 )
                 for l in topo.links.values()
@@ -316,7 +333,7 @@ class EvolutionEngine:
         cls, topo: InMemoryTopology, req: OptimizationRequest
     ) -> List[FailureScenarioSpec]:
         if req.failure_scenarios:
-            return list(req.failure_scenarios[: req.max_failure_scenarios])
+            return list(req.failure_scenarios)
         return FailureEngine.build_systematic_single_link_scenarios(topo, req.max_failure_scenarios)
 
     @classmethod
@@ -328,40 +345,47 @@ class EvolutionEngine:
         cancel_check: Optional[Callable[[], bool]] = None,
         max_evaluations: Optional[int] = None,
         checkpoint_targets: Optional[List[int]] = None,
+        reference: Optional[Tuple[float, float]] = None,
+        check_deadline: Optional[Callable[[], None]] = None,
+        on_evaluation: Optional[Callable[[], None]] = None,
     ) -> dict:
         start_time = time.perf_counter()
         failure_suite = cls._prepare_failure_suite(initial_topo, req)
-        baseline_cost = max(initial_topo.total_cost(), 1.0)
+        if max_evaluations is not None and max_evaluations < 1:
+            raise ValueError("Evaluation budget must be positive")
+        # Reference latency is taken from the first simulation when no external
+        # reference is supplied. Warm starts retain the original cost and latency.
+        baseline_cost, baseline_lat = reference or (initial_topo.total_cost(), None)
+        eval_counter = {"count": 0, "cache_hits": 0}
+        limit = max_evaluations if max_evaluations is not None else req.population_size * req.generations
 
-        # Evaluate initial topology first to establish reference latency & score
-        init_raw = FitnessEngine.evaluate(
-            topo=initial_topo.clone(),
-            baseline_cost=baseline_cost,
-            baseline_latency_ms=10.0,
-            weights=req.weights,
-            constraints=req.constraints,
-            failure_scenarios=failure_suite,
-            routing_strategy=req.routing_strategy,
-            random_seed=req.random_seed,
-        )
-        baseline_lat = init_raw.simulation.average_end_to_end_latency_ms or 10.0
+        def evaluate(cand: InMemoryTopology) -> EvaluationOutcome:
+            if check_deadline:
+                check_deadline()
+            if eval_counter["count"] >= limit:
+                raise RuntimeError("Fitness evaluation limit reached")
+            if on_evaluation:
+                on_evaluation()
+            eval_counter["count"] += 1
+            return FitnessEngine.evaluate(
+                topo=cand,
+                baseline_cost=baseline_cost,
+                baseline_latency_ms=baseline_lat,
+                weights=req.weights,
+                constraints=req.constraints,
+                failure_scenarios=failure_suite,
+                routing_strategy=req.routing_strategy,
+                random_seed=req.random_seed,
+                check_deadline=check_deadline,
+            )
 
-        # Re-evaluate initial topology using its own baseline_lat so latency_score starts at 0.5
-        initial_eval = FitnessEngine.evaluate(
-            topo=initial_topo.clone(),
-            baseline_cost=baseline_cost,
-            baseline_latency_ms=baseline_lat,
-            weights=req.weights,
-            constraints=req.constraints,
-            failure_scenarios=failure_suite,
-            routing_strategy=req.routing_strategy,
-            random_seed=req.random_seed,
-        )
+        initial_eval = evaluate(initial_topo.clone())
+        if baseline_lat is None:
+            baseline_lat = initial_eval.simulation.average_end_to_end_latency_ms or 10.0
 
         cache: Dict[Tuple, EvaluationOutcome] = {
             cls._topology_signature(initial_topo): initial_eval
         }
-        eval_counter = {"count": 1, "cache_hits": 0}
         targets = sorted(set(checkpoint_targets or []))
         checkpoint_records: Dict[int, dict] = {}
         best_tracker: Dict[str, Optional[EvaluationOutcome]] = {
@@ -395,21 +419,13 @@ class EvolutionEngine:
                 _snapshot_checkpoint(cp)
 
         def evaluate_cached(cand: InMemoryTopology) -> EvaluationOutcome:
+            if check_deadline:
+                check_deadline()
             sig = cls._topology_signature(cand)
             if sig in cache:
                 eval_counter["cache_hits"] += 1
                 return cache[sig]
-            eval_counter["count"] += 1
-            out = FitnessEngine.evaluate(
-                topo=cand,
-                baseline_cost=baseline_cost,
-                baseline_latency_ms=baseline_lat,
-                weights=req.weights,
-                constraints=req.constraints,
-                failure_scenarios=failure_suite,
-                routing_strategy=req.routing_strategy,
-                random_seed=req.random_seed,
-            )
+            out = evaluate(cand)
             cache[sig] = out
             if cls._rank_key(out) > cls._rank_key(best_tracker["overall"]):  # type: ignore[arg-type]
                 best_tracker["overall"] = out
@@ -474,10 +490,11 @@ class EvolutionEngine:
             if cp not in checkpoint_records:
                 _snapshot_checkpoint(cp)
 
-        runtime_seconds = round(time.perf_counter() - start_time, 4)
+        if check_deadline:
+            check_deadline()
         initial_eval.analysis = NetworkAnalyzer.analyze(initial_eval.topology, include_heavy_metrics=True)
         best_eval.analysis = NetworkAnalyzer.analyze(best_eval.topology, include_heavy_metrics=True)
-        recommendations = RecommendationEngine.generate(initial_eval, best_eval)
+        recommendations = RecommendationEngine.generate(initial_eval, best_eval) if best_eval.scores.feasible else []
 
         return {
             "initial_eval": initial_eval,
@@ -488,7 +505,7 @@ class EvolutionEngine:
             "cache_hits": eval_counter["cache_hits"],
             "diversity_stats": diversity_stats,
             "checkpoints": [checkpoint_records[cp] for cp in targets],
-            "runtime_seconds": runtime_seconds,
+            "runtime_seconds": round(time.perf_counter() - start_time, 4),
         }
 
     @classmethod
@@ -511,6 +528,7 @@ class EvolutionEngine:
         diversity_stats: Optional[Dict[str, float]] = None,
     ) -> Tuple[EvaluationOutcome, List[GenerationHistoryPoint]]:
         pop_size = req.population_size
+        evaluation_limit = max_evaluations if max_evaluations is not None else pop_size * req.generations
         population: List[EvaluationOutcome] = [initial_eval]
         preferred_links = list(initial_eval.simulation.overloaded_links) + list(
             initial_eval.simulation.elevated_links
@@ -518,7 +536,7 @@ class EvolutionEngine:
 
         # Initialize diverse population
         for idx in range(pop_size - 1):
-            if max_evaluations is not None and eval_counter["count"] >= max_evaluations:
+            if eval_counter["count"] >= evaluation_limit:
                 break
             if cancel_check and cancel_check():
                 raise OptimizationCancelledError("Optimization cancelled during initialization.")
@@ -535,7 +553,7 @@ class EvolutionEngine:
 
         max_gens = max(req.generations, max_evaluations or 0) if max_evaluations is not None else req.generations
         for gen in range(1, max_gens + 1):
-            if max_evaluations is not None and eval_counter["count"] >= max_evaluations:
+            if eval_counter["count"] >= evaluation_limit:
                 break
             if cancel_check and cancel_check():
                 raise OptimizationCancelledError(f"Optimization cancelled at generation {gen}.")
@@ -548,7 +566,7 @@ class EvolutionEngine:
 
             while len(next_pop) < pop_size and attempts < max_gen_attempts:
                 attempts += 1
-                if max_evaluations is not None and eval_counter["count"] >= max_evaluations:
+                if eval_counter["count"] >= evaluation_limit:
                     break
                 if cancel_check and cancel_check():
                     raise OptimizationCancelledError(f"Optimization cancelled at generation {gen}.")
@@ -595,7 +613,8 @@ class EvolutionEngine:
             )
             history.append(point)
             if progress_cb:
-                progress_cb(gen, req.generations, history)
+                effective_total = max(req.generations, gen) if max_evaluations is not None else req.generations
+                progress_cb(gen, effective_total, history)
 
             # Termination checks (when max_evaluations is not forcing full budget consumption)
             if (
@@ -781,6 +800,8 @@ class EvolutionEngine:
         cls,
         initial_topo: InMemoryTopology,
         req: BenchmarkComparisonRequest,
+        progress_cb: Optional[Callable[[int, int, str], None]] = None,
+        cancel_check: Optional[Callable[[], bool]] = None,
     ) -> BenchmarkComparisonReport:
         """Compare Random Search, Greedy Optimization, and Genetic Algorithm on equal budgets."""
         # Choose balanced pop_size & generations matching evaluation_budget
@@ -793,27 +814,42 @@ class EvolutionEngine:
             OptimizationMethod.GENETIC_ALGORITHM,
         ]
         summaries: List[MethodBenchmarkSummary] = []
+        eligible: Dict[str, Tuple[float, float]] = {}
         initial_score = 0.0
+        total_trials = len(methods_order) * req.repeats
+        completed_trials = 0
 
         for method in methods_order:
             trial_scores: List[float] = []
+            feasible_scores: List[float] = []
             trial_runtimes: List[float] = []
             trial_evals: List[int] = []
             feasible_runs = 0
             best_trial_outcome: Optional[EvaluationOutcome] = None
 
             for r in range(req.repeats):
+                if cancel_check and cancel_check():
+                    raise OptimizationCancelledError(
+                        f"Benchmark comparison cancelled before {method.value} trial {r + 1}."
+                    )
                 opt_req = OptimizationRequest(
                     topology_id=req.topology_id,
                     method=method,
                     population_size=pop_size,
                     generations=gens,
-                    random_seed=req.base_seed + r * 101,
+                    random_seed=(req.base_seed + r * 101) % (2**31),
+                    failure_scenarios=req.failure_scenarios,
+                    max_failure_scenarios=req.max_failure_scenarios,
                     routing_strategy=req.routing_strategy,
                     weights=req.weights,
                     constraints=req.constraints,
                 )
-                out = cls.run_optimization(initial_topo, opt_req)
+                out = cls.run_optimization(
+                    initial_topo,
+                    opt_req,
+                    cancel_check=cancel_check,
+                    max_evaluations=req.evaluation_budget,
+                )
                 initial_score = out["initial_eval"].scores.weighted_fitness
                 best_ev: EvaluationOutcome = out["best_eval"]
                 trial_scores.append(best_ev.scores.weighted_fitness)
@@ -821,10 +857,20 @@ class EvolutionEngine:
                 trial_evals.append(out["evaluated_candidates"])
                 if best_ev.scores.feasible:
                     feasible_runs += 1
+                    feasible_scores.append(best_ev.scores.weighted_fitness)
                 if best_trial_outcome is None or cls._rank_key(best_ev) > cls._rank_key(best_trial_outcome):
                     best_trial_outcome = best_ev
+                completed_trials += 1
+                if progress_cb:
+                    progress_cb(
+                        completed_trials,
+                        total_trials,
+                        f"Completed {method.value} run {r + 1}/{req.repeats}",
+                    )
 
             assert best_trial_outcome is not None
+            if feasible_scores:
+                eligible[method.value] = (statistics.median(feasible_scores), max(feasible_scores))
             summaries.append(
                 MethodBenchmarkSummary(
                     method=method.value,
@@ -840,23 +886,23 @@ class EvolutionEngine:
                     normal_avg_latency_ms=best_trial_outcome.simulation.average_end_to_end_latency_ms,
                     worst_case_delivery_ratio=best_trial_outcome.worst_case_delivery_ratio,
                     final_cost=best_trial_outcome.total_cost,
+                    trial_evaluations=trial_evals,
                     trial_scores=[round(s, 4) for s in trial_scores],
                 )
             )
 
-        # Winner determined strictly by experimental median_score, tie-broken by best_score
-        winner = max(summaries, key=lambda m: (m.feasible_runs > 0, m.median_score, m.best_score)).method
+        winner = max(eligible, key=eligible.__getitem__) if eligible else "NO_FEASIBLE_METHOD_FOUND"
 
         return BenchmarkComparisonReport(
             topology_id=initial_topo.topology_id,
             topology_name=initial_topo.name,
-            evaluation_budget=pop_size * gens,
+            evaluation_budget=req.evaluation_budget,
             repeats=req.repeats,
             initial_score=round(initial_score, 4),
             winner_method=winner,
             methods=summaries,
             notes=(
-                f"All methods evaluated under identical constraints, failure scenarios, and ~{pop_size * gens} "
-                f"candidate budget across {req.repeats} seeded run(s). Winner determined strictly by observed median/best feasible score."
+                f"All methods evaluated under identical constraints, failure scenarios, and {req.evaluation_budget} "
+                f"fitness calls maximum per run across {req.repeats} seed(s). Summary scores include all trials. Ranking uses feasible median then best feasible score."
             ),
         )

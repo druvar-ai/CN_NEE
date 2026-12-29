@@ -1,0 +1,19 @@
+category,topology_id,method,seed,initial_fitness,final_fitness,feasible,constraint_violations,evaluated_candidates,cache_hits,runtime_seconds,termination_reason
+campus,campus_01,genetic_algorithm,201,0.1099,0.7659,True,,60,4,0.2757,budget_or_convergence
+campus,campus_01,genetic_algorithm,202,0.1099,0.7362,True,,60,2,0.2574,budget_or_convergence
+campus,campus_01,greedy,201,0.1099,0.7821,True,,60,0,0.2568,budget_or_convergence
+campus,campus_01,greedy,202,0.1099,0.79,True,,60,3,0.2705,budget_or_convergence
+campus,campus_01,random_search,201,0.1099,0.6529,True,,60,6,0.2478,budget_or_convergence
+campus,campus_01,random_search,202,0.1099,0.6778,True,,60,3,0.2591,budget_or_convergence
+enterprise,enterprise_05,genetic_algorithm,201,0.1162,0.811,True,,60,2,0.4534,budget_or_convergence
+enterprise,enterprise_05,genetic_algorithm,202,0.1162,0.7739,True,,60,5,0.4376,budget_or_convergence
+enterprise,enterprise_05,greedy,201,0.1162,0.7447,True,,60,0,0.3855,budget_or_convergence
+enterprise,enterprise_05,greedy,202,0.1162,0.837,True,,60,0,0.4,budget_or_convergence
+enterprise,enterprise_05,random_search,201,0.1162,0.6237,True,,60,1,0.4196,budget_or_convergence
+enterprise,enterprise_05,random_search,202,0.1162,0.7416,True,,60,1,0.425,budget_or_convergence
+datacenter,datacenter_02,genetic_algorithm,201,0.1095,0.6873,True,,60,2,0.5979,budget_or_convergence
+datacenter,datacenter_02,genetic_algorithm,202,0.1095,0.6578,True,,60,1,0.5776,budget_or_convergence
+datacenter,datacenter_02,greedy,201,0.1095,0.6801,True,,60,1,0.5826,budget_or_convergence
+datacenter,datacenter_02,greedy,202,0.1095,0.6389,True,,60,0,0.5307,budget_or_convergence
+datacenter,datacenter_02,random_search,201,0.1095,0.1548,False,Traffic delivery ratio 0.875 < required 0.900,60,2,0.5403,budget_or_convergence
+datacenter,datacenter_02,random_search,202,0.1095,0.1472,False,Traffic delivery ratio 0.861 < required 0.900,60,0,0.5369,budget_or_convergence

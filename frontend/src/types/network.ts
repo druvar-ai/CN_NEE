@@ -6,6 +6,7 @@ export type OptimizationMethod = 'genetic_algorithm' | 'random_search' | 'greedy
 
 export type NavPage =
   | 'overview'
+  | 'copilot'
   | 'designer'
   | 'analysis'
   | 'simulation'
@@ -399,6 +400,7 @@ export interface MethodBenchmarkSummary {
   worst_case_delivery_ratio: number;
   final_cost: number;
   trial_scores: number[];
+  trial_evaluations?: number[];
 }
 
 export interface BenchmarkComparisonReport {
@@ -410,6 +412,218 @@ export interface BenchmarkComparisonReport {
   winner_method: string;
   methods: MethodBenchmarkSummary[];
   notes: string;
+}
+
+export interface ComparisonJob {
+  id: string;
+  topology_id: string;
+  status: 'pending' | 'running' | 'completed' | 'cancelled' | 'failed';
+  progress: number;
+  completed_steps: number;
+  total_steps: number;
+  status_message: string;
+  config: Record<string, unknown>;
+  error_message: string | null;
+  created_at: string;
+  started_at: string | null;
+  completed_at: string | null;
+  result: BenchmarkComparisonReport | null;
+}
+
+export type AgentGoalPreset =
+  | 'balanced'
+  | 'performance'
+  | 'resilience'
+  | 'reliability'
+  | 'cost_efficient'
+  | 'congestion_reduction'
+  | 'custom';
+
+export interface AgentGoalPresetInfo {
+  id: AgentGoalPreset;
+  label: string;
+  description: string;
+  weights: ObjectiveWeights;
+  default_budget_multiplier: number;
+  default_min_delivery_ratio: number;
+}
+
+export interface AgentDiagnosisItem {
+  finding_id: string;
+  category: string;
+  severity: string;
+  affected_elements: string[];
+  metrics: Record<string, unknown>;
+  threshold_used: string;
+  explanation: string;
+  priority: number;
+}
+
+export interface HistoricalDecision {
+  policy_version: string;
+  context_key: string;
+  mode: 'manual' | 'disabled' | 'fallback' | 'adapted';
+  heuristic_method: string;
+  selected_method: string;
+  heuristic_scores: Record<string, number>;
+  adjusted_scores: Record<string, number>;
+  default_allocations: number[];
+  evidence_digest: string;
+  pair_count: number;
+  confidence: string;
+  budget_shift: number;
+  retry_samples: number;
+  useful_retries: number;
+  explanation: string;
+  cases: Array<{
+    run_id: string;
+    seed: number;
+    method: string;
+    similarity: number;
+    evaluations: number;
+    locked: boolean;
+    budget_shift: number;
+    feasible: boolean;
+    gain: number | null;
+  }>;
+}
+
+export interface AgentPlan {
+  history?: HistoricalDecision | null;
+  plan_id: string;
+  goal_preset: string;
+  analysis_tools: string[];
+  simulation_strategy: string;
+  failure_suite_size: number;
+  initial_strategy: string;
+  initial_params: Record<string, unknown>;
+  total_eval_budget: number;
+  attempt_allocations: number[];
+  validation_checks: string[];
+  adaptation_rules: string[];
+  termination_conditions: string[];
+  rationale: string;
+}
+
+export interface AgentBudgetSummary {
+  total_authorized: number;
+  reserved_validation: number;
+  baseline_evals: number;
+  validation_evals?: number;
+  attempt_evals_used: number;
+  total_used: number;
+  remaining: number;
+  cache_hits: number;
+  attempts_used: number;
+  max_attempts: number;
+  elapsed_seconds: number;
+  time_limit_seconds: number | null;
+}
+
+export interface AgentRunSummary {
+  id: string;
+  topology_id: string | null;
+  topology_name: string;
+  goal_preset: string;
+  status: string;
+  outcome: string;
+  current_stage: string;
+  progress: number;
+  current_attempt: number;
+  max_attempts: number;
+  active_strategy: string | null;
+  best_feasible_fitness: number | null;
+  eval_budget_total: number;
+  evals_used: number;
+  created_at: string;
+  started_at: string | null;
+  completed_at: string | null;
+}
+
+export interface AgentRun extends AgentRunSummary {
+  cache_hits: number;
+  input_fingerprint: string;
+  effective_config: Record<string, unknown>;
+  diagnosis: AgentDiagnosisItem[];
+  plan: AgentPlan | null;
+  budget_summary: AgentBudgetSummary | null;
+  termination_reason: string | null;
+  error_message: string | null;
+}
+
+export interface AgentStep {
+  sequence: number;
+  stage: string;
+  event_type: string;
+  decision: string;
+  supporting_metrics: Record<string, unknown>;
+  policy_name: string;
+  alternative_action: string | null;
+  tool_invoked: string | null;
+  duration_ms: number;
+  outcome: string;
+  created_at: string;
+}
+
+export interface AgentAttempt {
+  attempt_number: number;
+  method: string;
+  seed: number;
+  params: Record<string, unknown>;
+  evals_allocated: number;
+  evals_used: number;
+  cache_hits: number;
+  initial_fitness: number;
+  final_fitness: number;
+  feasible: boolean;
+  violations: string[];
+  stagnated: boolean;
+  duration_ms: number;
+  adaptive_decision: string;
+  rationale: string;
+  created_at: string;
+}
+
+export interface AgentValidationEvidence {
+  passed: boolean;
+  structure_valid: boolean;
+  constraints_satisfied: boolean;
+  cost_within_budget: boolean;
+  delivery_meets_minimum: boolean;
+  connectivity_satisfied: boolean;
+  metrics_consistent: boolean;
+  original_snapshot_unchanged: boolean;
+  violations: string[];
+  recomputed_fitness: number;
+  reported_fitness: number;
+  checks: Record<string, unknown>;
+}
+
+export interface AgentResult {
+  original_topology?: AgentResult['optimized_topology'];
+  run_id: string;
+  recommended_feasible: boolean;
+  initial_score: number;
+  final_score: number;
+  initial_metrics: Record<string, unknown>;
+  final_metrics: Record<string, unknown>;
+  initial_objective_scores: ObjectiveScores;
+  final_objective_scores: ObjectiveScores;
+  optimized_topology: {
+    name: string;
+    is_directed: boolean;
+    nodes: NetworkNode[];
+    links: NetworkLink[];
+    demands: TrafficDemand[];
+  } | null;
+  best_infeasible: {
+    snapshot: Record<string, unknown>;
+    violations: string[];
+    fitness: number;
+  } | null;
+  recommendations: RecommendationItem[];
+  validation: AgentValidationEvidence;
+  termination_reason: string;
 }
 
 export interface ExperimentMetric {

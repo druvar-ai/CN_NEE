@@ -17,6 +17,8 @@ Network Evolution Engine (NEE) is a full-stack academic Computer Networks engine
 7. **Explainable Recommendations**: Generates evidence-backed modification reports citing actual computed centrality, SPOF, failure survival, latency, utilization, and cost deltas.
 8. **Persistent Experiment History**: SQLite + SQLAlchemy 2.0 persistence across application restarts.
 
+9. **Offline AI Optimization Copilot**: Select a goal and let the deterministic agent diagnose, plan, choose Greedy or GA, retry within the authorized budget and independently validate the result. Review the decision trace, original snapshot and JSON or Markdown report. No external model is required.
+
 ### Topology Optimization vs. Routing Optimization
 
 | Dimension | Routing Optimization (RIP / OSPF / ECMP) | Topology Optimization (NEE) |
@@ -33,7 +35,7 @@ Network Evolution Engine (NEE) is a full-stack academic Computer Networks engine
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
 │                  Frontend (React + TypeScript + Vite)                │
-│  9 Lazy-Loaded Views · React Flow Canvas · Recharts · Tailwind CSS   │
+│ 10 Lazy-Loaded Views · React Flow Canvas · Recharts · Tailwind CSS   │
 └───────────────────────────────┬──────────────────────────────────────┘
                                 │ REST JSON (/api/*)
 ┌───────────────────────────────▼──────────────────────────────────────┐
@@ -67,7 +69,7 @@ Network Evolution Engine (NEE) is a full-stack academic Computer Networks engine
 ## Installation & Startup (Windows 11)
 
 ### Prerequisites
-- Python 3.12+
+- Python 3.12 (the launcher checks the minor version)
 - Node.js 20+ LTS and npm
 
 ### Automated Launcher
@@ -120,7 +122,7 @@ npm run dev
 
 ### Automated Tests & Build
 ```powershell
-# Backend unit, integration, integrity, and replay tests (18 tests)
+# Backend unit, integration, integrity, and replay tests
 cd backend
 .\.venv\Scripts\python.exe -m pytest -v app\tests
 
@@ -130,7 +132,31 @@ npm run build
 npm test
 ```
 
+### Phase 4 offline experiment learning
+
+In **AI Optimization Copilot**, leave **Search method** on **Automatic** to use local history. With no compatible evidence the original heuristic and budget split apply. To create paired controls, use Greedy and Genetic algorithm with matching settings and the same seed, then repeat with a different seed. Switch back to Automatic to inspect the supporting cases. Uncheck **Use local experiment history** for the original policy. Runs are saved locally in either mode.
+
+[Phase 4 implementation, verification and limitations](docs/nee_v2_phase4/NEE_PHASE4_CHATGPT_HANDOVER.md) describes the compatibility checks and the mixed results of the [21-run behavioral check](experiments/nee_v2_phase4_history/runs.json). The check can be repeated without changing the application database or previous experiments.
+
+```powershell
+backend/.venv/Scripts/python.exe -B scripts/phase4_history_smoke.py
+```
+
+### Browser acceptance
+
+From the repository root, after the frontend build, install the optional development dependency and run the suite.
+
+```powershell
+uv pip install --python backend/.venv/Scripts/python.exe -r backend/requirements-browser.txt
+backend/.venv/Scripts/python.exe -B scripts/browser_validation.py
+```
+
+The runner uses installed Chrome on Windows or a Playwright Chromium installation. It serves the production bundle from `frontend/dist` with a temporary local API and database. See the [Phase 3.5 verification report](docs/nee_v2_phase3_5/VERIFICATION.md) for coverage, constraints and reproducibility.
+
 ### Benchmark & Experiment Replay
+
+The original experiment files record an earlier implementation. Run the legacy regeneration commands only in a separate working copy. They can overwrite historical artifacts. Corrected mutation weights, cache identity and fitness accounting can change new results.
+
 ```powershell
 # Verify integrity & cluster-level statistics of existing 450-run benchmark
 backend\.venv\Scripts\python.exe scripts\phase4_statistical_and_integrity.py

@@ -4,6 +4,9 @@ import { Sidebar } from './components/Sidebar';
 const OverviewPage = lazy(() =>
   import('./pages/OverviewPage').then((m) => ({ default: m.OverviewPage }))
 );
+const CopilotPage = lazy(() =>
+  import('./pages/CopilotPage').then((m) => ({ default: m.CopilotPage }))
+);
 const DesignerPage = lazy(() =>
   import('./pages/DesignerPage').then((m) => ({ default: m.DesignerPage }))
 );
@@ -169,6 +172,7 @@ export function App() {
                 onNavigate={setActivePage}
               />
             )}
+            {activePage === 'copilot' && <CopilotPage topology={topology} />}
             {activePage === 'designer' && (
               <DesignerPage
                 topology={topology}
@@ -210,7 +214,7 @@ export function App() {
               />
             )}
             {activePage === 'comparison' && (
-              <ComparisonPage topology={topology} latestJob={latestJob} />
+              <ComparisonPage key={topology?.id} topology={topology} latestJob={latestJob} />
             )}
             {activePage === 'history' && (
               <HistoryPage

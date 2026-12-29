@@ -1,0 +1,24 @@
+{
+  "generated_at_utc": "2026-12-28T18:58:38.604564+00:00",
+  "git_revision": "8716289749ec890dac0eded4067ed70e2b651af7",
+  "git_diff_fingerprint": "359812a2b6760327",
+  "python_version": "3.12.14",
+  "evaluation_budget": 60,
+  "topologies": [
+    "campus_01",
+    "datacenter_02",
+    "enterprise_05"
+  ],
+  "seeds": [
+    201,
+    202
+  ],
+  "methods": [
+    "genetic_algorithm",
+    "greedy",
+    "random_search"
+  ],
+  "total_runs": 18,
+  "note": "Stabilization smoke benchmark only; not a replacement for Phase 3-4 statistical benchmark.",
+  "csv_sha256": "bf91685f35bac073a696d20a079237cb184320563564cfad826d16ce50729c10"
+}

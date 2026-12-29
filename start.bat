@@ -5,12 +5,11 @@ echo ============================================================
 echo   NETWORK EVOLUTION ENGINE (NEE) - Windows 11 Launcher
 echo ============================================================
 
-where python >nul 2>nul
-if errorlevel 1 (
-    echo [ERROR] Python is not installed or not in PATH.
-    echo Please install Python 3.12+ from https://www.python.org/downloads/
-    exit /b 1
-)
+set "ROOT_DIR=%~dp0"
+if "%ROOT_DIR:~-1%"=="\" set "ROOT_DIR=%ROOT_DIR:~0,-1%"
+set "VENV_DIR=%ROOT_DIR%\backend\.venv"
+set "VENV_PY=%VENV_DIR%\Scripts\python.exe"
+set "PY312_EXE="
 
 where node >nul 2>nul
 if errorlevel 1 (
@@ -25,31 +24,91 @@ if errorlevel 1 (
     exit /b 1
 )
 
-if not exist ".env" (
-    if exist ".env.example" (
-        copy /Y ".env.example" ".env" >nul
+if not exist "%ROOT_DIR%\.env" (
+    if exist "%ROOT_DIR%\.env.example" (
+        copy /Y "%ROOT_DIR%\.env.example" "%ROOT_DIR%\.env" >nul
         echo [INFO] Created .env from .env.example
     )
 )
 
-echo [1/4] Checking Python virtual environment...
-if not exist "backend\.venv\Scripts\python.exe" (
-    echo [INFO] Creating Python virtual environment in backend\.venv...
-    py -3.12 -m venv backend\.venv 2>nul
+echo [1/4] Checking Python 3.12 virtual environment...
+if exist "%VENV_PY%" (
+    "%VENV_PY%" -c "import sys; raise SystemExit(0 if sys.version_info[:2] == (3, 12) else 1)" >nul 2>nul
     if errorlevel 1 (
-        python -m venv backend\.venv
+        echo [ERROR] Existing virtual environment "%VENV_DIR%" is incompatible or not Python 3.12.
+        "%VENV_PY%" --version 2>nul
+        echo Please remove or rename "%VENV_DIR%" manually, then re-run start.bat.
+        exit /b 1
     )
-    if errorlevel 1 (
-        echo [ERROR] Failed to create virtual environment.
+    echo [INFO] Using existing Python 3.12 virtual environment.
+    goto :check_backend_deps
+)
+
+REM Discover Python 3.12 safely without silently falling back to 3.13/3.14
+if defined NEE_PYTHON_EXE (
+    "%NEE_PYTHON_EXE%" -c "import sys; raise SystemExit(0 if sys.version_info[:2] == (3, 12) else 1)" >nul 2>nul
+    if not errorlevel 1 (
+        set "PY312_EXE=%NEE_PYTHON_EXE%"
+        echo [INFO] Using NEE_PYTHON_EXE: !PY312_EXE!
+        goto :create_venv
+    ) else (
+        echo [ERROR] NEE_PYTHON_EXE is set to "%NEE_PYTHON_EXE%" but is not Python 3.12.
         exit /b 1
     )
 )
 
+py -3.12 -c "import sys; print(sys.executable)" >nul 2>nul
+if not errorlevel 1 (
+    for /f "usebackq delims=" %%I in (`py -3.12 -c "import sys; print(sys.executable)"`) do set "PY312_EXE=%%I"
+    echo [INFO] Discovered Python 3.12 via py launcher: !PY312_EXE!
+    goto :create_venv
+)
+
+where uv >nul 2>nul
+if not errorlevel 1 (
+    for /f "usebackq delims=" %%I in (`uv python find 3.12 2^>nul`) do set "PY312_EXE=%%I"
+    if defined PY312_EXE (
+        "!PY312_EXE!" -c "import sys; raise SystemExit(0 if sys.version_info[:2] == (3, 12) else 1)" >nul 2>nul
+        if not errorlevel 1 (
+            echo [INFO] Discovered Python 3.12 via uv: !PY312_EXE!
+            goto :create_venv
+        )
+        set "PY312_EXE="
+    )
+)
+
+where python >nul 2>nul
+if not errorlevel 1 (
+    python -c "import sys; raise SystemExit(0 if sys.version_info[:2] == (3, 12) else 1)" >nul 2>nul
+    if not errorlevel 1 (
+        for /f "usebackq delims=" %%I in (`python -c "import sys; print(sys.executable)"`) do set "PY312_EXE=%%I"
+        echo [INFO] Discovered Python 3.12 on PATH: !PY312_EXE!
+        goto :create_venv
+    )
+)
+
+echo [ERROR] Python 3.12 could not be found.
+echo NEE pins backend dependencies tested on Python 3.12 and will not silently fall back to Python 3.13/3.14.
+echo Fix options:
+echo   1. Install Python 3.12 from https://www.python.org/downloads/
+echo   2. Install Python 3.12 with uv: uv python install 3.12
+echo   3. Set NEE_PYTHON_EXE to your python.exe (3.12) path before running start.bat
+exit /b 1
+
+:create_venv
+echo [INFO] Creating Python 3.12 virtual environment in "%VENV_DIR%"...
+"!PY312_EXE!" -m venv "%VENV_DIR%"
+if errorlevel 1 (
+    echo [ERROR] Failed to create virtual environment using "!PY312_EXE!".
+    exit /b 1
+)
+
+:check_backend_deps
 echo [2/4] Verifying backend Python dependencies...
-backend\.venv\Scripts\python.exe -c "import fastapi, networkx, numpy, pandas, sqlalchemy, pydantic" 2>nul
+"%VENV_PY%" -c "import fastapi, uvicorn, networkx, numpy, pandas, sqlalchemy, pydantic, pydantic_settings, dotenv, pytest, httpx" >nul 2>nul
 if errorlevel 1 (
     echo [INFO] Installing backend requirements...
-    backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+    "%VENV_PY%" -m pip install -r "%ROOT_DIR%\backend\requirements.txt"
     if errorlevel 1 (
         echo [ERROR] Failed to install backend dependencies.
         exit /b 1
@@ -57,10 +116,10 @@ if errorlevel 1 (
 )
 
 echo [3/4] Verifying frontend Node dependencies...
-if not exist "frontend\node_modules" (
-    echo [INFO] Installing frontend npm dependencies...
-    pushd frontend
-    call npm install
+if not exist "%ROOT_DIR%\frontend\node_modules" (
+    echo [INFO] Installing frontend npm dependencies via npm ci...
+    pushd "%ROOT_DIR%\frontend"
+    call npm ci
     if errorlevel 1 (
         popd
         echo [ERROR] Failed to install frontend dependencies.
@@ -69,13 +128,13 @@ if not exist "frontend\node_modules" (
     popd
 )
 
-for /f "usebackq delims=" %%P in (`backend\.venv\Scripts\python.exe -c "import socket; ports=range(8000,8020); p=next((x for x in ports if socket.socket().connect_ex(('127.0.0.1',x))!=0), 8000); print(p)"`) do set NEE_BACKEND_PORT=%%P
-if "%NEE_BACKEND_PORT%"=="" set NEE_BACKEND_PORT=8000
+for /f "usebackq delims=" %%P in (`"%VENV_PY%" -c "import socket; ports=range(8000,8020); p=next((x for x in ports if socket.socket().connect_ex(('127.0.0.1',x))!=0), 8000); print(p)"`) do set "NEE_BACKEND_PORT=%%P"
+if "%NEE_BACKEND_PORT%"=="" set "NEE_BACKEND_PORT=8000"
 
 echo [4/4] Starting Backend (http://127.0.0.1:%NEE_BACKEND_PORT%) and Frontend (http://localhost:5173)...
-start "NEE Backend (FastAPI)" cmd /k "cd /d %~dp0backend && .venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port %NEE_BACKEND_PORT%"
+start "NEE Backend (FastAPI)" cmd /k "cd /d ""%ROOT_DIR%\backend"" && "".venv\Scripts\python.exe"" -m uvicorn app.main:app --host 127.0.0.1 --port %NEE_BACKEND_PORT%"
 timeout /t 3 /nobreak >nul
-start "NEE Frontend (Vite)" cmd /k "cd /d %~dp0frontend && set VITE_PROXY_TARGET=http://127.0.0.1:%NEE_BACKEND_PORT% && npm run dev"
+start "NEE Frontend (Vite)" cmd /k "cd /d ""%ROOT_DIR%\frontend"" && set VITE_PROXY_TARGET=http://127.0.0.1:%NEE_BACKEND_PORT% && npm run dev"
 
 echo.
 echo [READY] NEE Backend API:  http://127.0.0.1:%NEE_BACKEND_PORT%/docs

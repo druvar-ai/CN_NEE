@@ -5,32 +5,54 @@ __pycache__/
 *.so
 .Python
 backend/.venv/
+backend/.venv-*/
 .venv/
 venv/
 *.egg-info/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 
 # Environment & Local DB
 .env
+.env.*
+!.env.example
+!backend/.env.example
 backend/.env
 frontend/.env
-data/*.db
-data/*.db-wal
-data/*.db-shm
-data/*.sqlite
-data/*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
 
 # Node / Frontend
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+frontend/.vitest/
+frontend/coverage/
 frontend/tsconfig.tsbuildinfo
 npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Browser / QA Artifacts
+test-results/
+playwright-report/
+.playwright/
+ms-playwright/
+
+# Logs & Temp Files
+*.log
+*.tmp
+*.bak
 
 # IDE / OS
 .vscode/
 .idea/
 Thumbs.db
+Desktop.ini
 .DS_Store

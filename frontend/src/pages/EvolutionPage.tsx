@@ -67,15 +67,24 @@ export function EvolutionPage({
     if (!activeJob || (activeJob.status !== 'pending' && activeJob.status !== 'running')) {
       return;
     }
+    let stopped = false;
+    let pending = false;
     const timer = window.setInterval(async () => {
+      if (pending) return;
+      pending = true;
       try {
         const updated = await api.getOptimizationJob(activeJob.id);
-        onJobUpdated(updated);
+        if (!stopped) {
+          setError(null);
+          onJobUpdated(updated);
+        }
       } catch {
-        // transient polling failure ignored
+        if (!stopped) setError('Optimization status unavailable. Retrying...');
+      } finally {
+        pending = false;
       }
     }, 600);
-    return () => window.clearInterval(timer);
+    return () => { stopped = true; window.clearInterval(timer); };
   }, [activeJob, onJobUpdated]);
 
   if (!topology) return null;
@@ -363,7 +372,8 @@ export function EvolutionPage({
                 </span>
                 {activeJob && (
                   <span className="ml-3 text-slate-400">
-                    Generation {activeJob.current_generation} / {activeJob.total_generations}
+                    Generation {activeJob.current_generation} / {activeJob.total_generations} ·{' '}
+                    {Math.round(Math.max(0, Math.min(1, activeJob.progress || 0)) * 100)}%
                   </span>
                 )}
               </div>
@@ -378,7 +388,7 @@ export function EvolutionPage({
             <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-navy-950">
               <div
                 className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all"
-                style={{ width: `${Math.round((activeJob?.progress || 0) * 100)}%` }}
+                style={{ width: `${Math.round(Math.max(0, Math.min(1, activeJob?.progress || 0)) * 100)}%` }}
               />
             </div>
           </div>
@@ -457,9 +467,13 @@ export function EvolutionPage({
                 <h3 className="mb-3 text-sm font-semibold text-slate-200">
                   Explainable Topology Recommendations ({activeJob.result.recommendations.length})
                 </h3>
-                {activeJob.result.recommendations.length === 0 ? (
+                {!activeJob.result.feasible ? (
+                  <p className="text-xs text-amber-300">
+                    No feasible recommendation. {activeJob.result.constraint_violations.join('; ')}
+                  </p>
+                ) : activeJob.result.recommendations.length === 0 ? (
                   <p className="text-xs text-slate-400">
-                    Current topology already meets objectives within constraints; no modifications required.
+                    No topology changes recommended.
                   </p>
                 ) : (
                   <div className="space-y-3">

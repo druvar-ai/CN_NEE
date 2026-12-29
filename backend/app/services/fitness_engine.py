@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 import math
 import networkx as nx
 
@@ -44,20 +44,17 @@ class FitnessEngine:
         cls,
         topo: InMemoryTopology,
         baseline_cost: float,
-        baseline_latency_ms: float,
+        baseline_latency_ms: Optional[float],
         weights: ObjectiveWeights,
         constraints: OptimizationConstraints,
         failure_scenarios: List[FailureScenarioSpec],
         routing_strategy: RoutingStrategy = RoutingStrategy.CAPACITY_AWARE,
         random_seed: int = 42,
+        check_deadline: Optional[Callable[[], None]] = None,
     ) -> EvaluationOutcome:
         w = weights.normalized()
         total_cost = topo.total_cost()
-        max_budget = (
-            constraints.max_budget
-            if constraints.max_budget is not None
-            else max(baseline_cost * constraints.budget_multiplier, 1.0)
-        )
+        max_budget = constraints.ceiling(baseline_cost)
 
         # 1. Structural & graph analysis (fast structural pass; heavy centralities skipped inside fitness loop)
         analysis = NetworkAnalyzer.analyze(topo, include_heavy_metrics=False)
@@ -74,6 +71,8 @@ class FitnessEngine:
         # 3. Failure resilience evaluation across failure scenarios
         failure_results: List[FailureScenarioResult] = []
         for spec in failure_scenarios:
+            if check_deadline:
+                check_deadline()
             f_res = FailureEngine.evaluate_scenario(
                 topo=topo,
                 spec=spec,
@@ -113,12 +112,12 @@ class FitnessEngine:
                 f"Topology is not fully connected ({analysis.connected_components} component(s))"
             )
 
-        if total_cost > max_budget + 1e-6:
-            violations.append(f"Total cost {total_cost:.0f} exceeds budget {max_budget:.0f}")
+        if total_cost > max_budget:
+            violations.append(f"Total cost {total_cost} exceeds budget {max_budget}")
 
-        if sim.delivery_ratio + 1e-6 < constraints.min_delivery_ratio:
+        if sim.constraint_delivery_ratio < constraints.min_delivery_ratio:
             violations.append(
-                f"Traffic delivery ratio {sim.delivery_ratio:.3f} < required {constraints.min_delivery_ratio:.3f}"
+                f"Traffic delivery ratio {sim.constraint_delivery_ratio} < required {constraints.min_delivery_ratio}"
             )
 
         if (
@@ -140,7 +139,7 @@ class FitnessEngine:
         if e2e_lat is None or e2e_lat <= 0:
             latency_score = 0.0 if topo.demands else 0.5
         else:
-            ref_lat = max(baseline_latency_ms, 1.0)
+            ref_lat = max(e2e_lat if baseline_latency_ms is None else baseline_latency_ms, 1.0)
             latency_score = ref_lat / (ref_lat + e2e_lat)
         performance_score = _clamp01(0.55 * sim.delivery_ratio + 0.45 * latency_score)
 
@@ -218,7 +217,7 @@ class FitnessEngine:
             simulation=sim,
             failure_results=failure_results,
             scores=scores,
-            total_cost=round(total_cost, 2),
+            total_cost=total_cost,
             worst_case_delivery_ratio=round(worst_fail_del, 4),
             mean_failure_delivery_ratio=round(mean_fail_del, 4),
         )
