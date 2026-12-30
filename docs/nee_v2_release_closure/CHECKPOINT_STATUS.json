@@ -1,0 +1,16 @@
+{
+  "checkpoints": {
+    "A_ci_baseline": "blocked_external_gh_cli_absent_static_ci_verified",
+    "B_budget_policy_eval": "done",
+    "C_security": "done",
+    "D_deps": "done",
+    "E_migrations": "done",
+    "F_clean_install": "done",
+    "G_docker": "blocked_external_docker_daemon_offline",
+    "H_nl_e2e": "done",
+    "I_regression": "done",
+    "J_acceptance_matrix": "done",
+    "K_scorecard": "done",
+    "LM_docs_release": "done"
+  }
+}

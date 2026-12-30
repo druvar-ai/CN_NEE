@@ -50,7 +50,7 @@ SQLite (SQLAlchemy 2.0 ORM · WAL · FK ON · 16 Tables + schema_versions)
 
 ### Prerequisites
 - Python **3.12** (strictly verified by `start.bat`; will not silently fall back to 3.13/3.14)
-- Node.js **20+ LTS** and npm
+- Node.js **22+ LTS** and npm (required by `jsdom@31` in frontend tests)
 
 ### Automated Launcher
 ```bat
@@ -121,9 +121,11 @@ cd ..
 uv pip install --python backend/.venv/Scripts/python.exe -r backend/requirements-browser.txt
 backend\.venv\Scripts\python.exe -B scripts/browser_validation.py
 
-# Production runtime dependency audit (0 vulnerabilities)
+# Dependency security audits (0 known vulnerabilities)
+backend\.venv\Scripts\python.exe -m pip_audit -r backend\requirements.txt
 cd frontend
 npm audit --omit=dev
+npm audit
 ```
 
 ### Final 750-Run Held-Out Scientific Benchmark (`experiments/nee_v2_final/`)
@@ -143,6 +145,7 @@ Evaluated **30 held-out topologies** (10 Campus, 10 Enterprise, 10 Data-Center) 
 
 ## Documentation & Presentation
 
+- [Final Release Verification Report](docs/nee_v2_release_closure/NEE_FINAL_RELEASE_VERIFICATION.md)
 - [Final Release ChatGPT Handover](docs/nee_v2_final_release/NEE_FINAL_CHATGPT_HANDOVER.md)
 - [Final Master Implementation Report](docs/nee_v2_final_release/NEE_FINAL_MASTER_IMPLEMENTATION_REPORT.md)
 - [Phase 7 Scientific Benchmark Report](docs/nee_v2_final_release/NEE_PHASE7_SCIENTIFIC_BENCHMARK_REPORT.md)
@@ -158,5 +161,5 @@ Evaluated **30 held-out topologies** (10 Campus, 10 Enterprise, 10 Data-Center) 
 - **Graph Flow Simulation vs. Packet Emulation**: Steady-state capacity-enforced flow model with M/M/1-inspired queuing delay estimates; does not simulate packet-level TCP dynamics or BGP/OSPF convergence timers.
 - **Synthetic Benchmarks**: Topology costs, reliabilities, and traffic demands are synthetic datasets.
 - **Single-Process Executor**: `BoundedJobExecutor` holds queue state in-memory (single Uvicorn worker required).
-- **Tight-Budget Multi-Attempt Trade-off**: Splitting a `100`-call budget across 3 agent attempts reduces feasibility on hard Data-Center topologies compared to single-shot `greedy`.
-- **DevDependency Advisories**: `npm audit --omit=dev` reports **0** production vulnerabilities; 8 advisories remain in dev-only test dependencies (`vitest`, `jsdom`).
+- **Tight-Budget Multi-Attempt Trade-off**: Splitting a `100`-call budget across 3 agent attempts (`split_v1`, active default) reduces feasibility on hard Data-Center topologies compared to single-shot `greedy`. Experimental candidate `budget_aware_v2` is retained for evaluation.
+- **Optional Presentation Tooling**: `pillow 13.0.0` (only installed for optional `python-pptx` slide generation, not in `backend/requirements.txt`) has an unpatched upstream advisory (`CVE-2026-137940`).

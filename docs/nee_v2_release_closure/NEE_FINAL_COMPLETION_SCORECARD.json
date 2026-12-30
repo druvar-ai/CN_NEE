@@ -1,0 +1,86 @@
+{
+  "schema_version": "nee-v2-release-closure-scorecard/1.0",
+  "repository_revision": "5eabeb22a17995998a5d1db4bc8f77aaa717008c",
+  "weight_sum_pct": 100.0,
+  "overall_weighted_completion_pct": 93.78,
+  "remaining_pct": 6.22,
+  "previous_release_audit": {
+    "reported_completion_pct": 95.1,
+    "actual_sum_of_previous_categories_pct": 94.31,
+    "discrepancy_pct": 0.79
+  },
+  "categories": {
+    "core_networking_and_topology": {
+      "weight_pct": 12.0,
+      "weight": 0.12,
+      "score": 0.98,
+      "weighted_pct": 11.76
+    },
+    "traffic_and_failure_simulation": {
+      "weight_pct": 10.0,
+      "weight": 0.1,
+      "score": 0.92,
+      "weighted_pct": 9.2
+    },
+    "evolutionary_optimization_and_fitness": {
+      "weight_pct": 12.0,
+      "weight": 0.12,
+      "score": 0.95,
+      "weighted_pct": 11.4
+    },
+    "autonomous_ai_orchestration": {
+      "weight_pct": 15.0,
+      "weight": 0.15,
+      "score": 0.95,
+      "weighted_pct": 14.25
+    },
+    "historical_intelligence": {
+      "weight_pct": 10.0,
+      "weight": 0.1,
+      "score": 0.9,
+      "weighted_pct": 9.0
+    },
+    "natural_language_and_optional_llm": {
+      "weight_pct": 8.0,
+      "weight": 0.08,
+      "score": 0.92,
+      "weighted_pct": 7.36
+    },
+    "frontend_usability_and_integration": {
+      "weight_pct": 8.0,
+      "weight": 0.08,
+      "score": 0.95,
+      "weighted_pct": 7.6
+    },
+    "security_and_operational_reliability": {
+      "weight_pct": 8.0,
+      "weight": 0.08,
+      "score": 0.85,
+      "weighted_pct": 6.8
+    },
+    "automated_testing_and_browser_e2e": {
+      "weight_pct": 7.0,
+      "weight": 0.07,
+      "score": 0.97,
+      "weighted_pct": 6.79
+    },
+    "scientific_benchmarking_and_reproducibility": {
+      "weight_pct": 6.0,
+      "weight": 0.06,
+      "score": 0.97,
+      "weighted_pct": 5.82
+    },
+    "documentation_and_release_readiness": {
+      "weight_pct": 4.0,
+      "weight": 0.04,
+      "score": 0.95,
+      "weighted_pct": 3.8
+    }
+  },
+  "score_adjustments_rationale": {
+    "autonomous_ai_orchestration": "0.96 -> 0.95 (budget fragmentation quantified on 30 fresh topologies; candidate budget_aware_v2 improves feasibility but Data-Center gap vs Greedy/GA remains).",
+    "historical_intelligence": "0.92 -> 0.90 (limited lift under fresh 100-call runs; abstention documented honestly).",
+    "security_and_operational_reliability": "0.88 -> 0.85 (live pip-audit reported 18 advisories across python-dotenv 1.0.1, pytest 8.3.4, starlette 0.41.3; Docker runtime check blocked).",
+    "scientific_benchmarking_and_reproducibility": "0.96 -> 0.97 (fresh 30-topology 360-run held-out evaluation added alongside preserved 750-run historical benchmark)."
+  }
+}

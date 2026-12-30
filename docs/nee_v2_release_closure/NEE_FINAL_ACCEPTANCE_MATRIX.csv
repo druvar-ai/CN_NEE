@@ -1,0 +1,44 @@
+ID,Requirement,Scope,Status,Evidence,Limitation
+1,Existing core networking features remain functional,Academic,PASS,pytest 65/65 + Chrome E2E 10/10,Graph-flow model (non-packet)
+2,Existing autonomous agent remains functional,Academic,PASS,pytest 65/65 + Chrome E2E 10/10,None
+3,Historical intelligence remains functional,Academic,PASS,test_phase4_history.py + 750-run ablation,Rule-based paired_cases_v1 (no trained ML)
+4,Natural-language interface works offline,Academic,PASS,test_phase5_nl_interface.py + NL E2E,Deterministic grammar parser
+5,Optional LLM provider interface implemented safely,Academic,PASS,backend/app/services/nl_interface.py,Admin-configured endpoints only
+6,LLM failures do not break offline operation,Academic,PASS,test_phase5_nl_interface.py,Graceful fallback to offline parser
+7,Hard constraints remain enforced,Academic,PASS,test_phase35_correctness.py + ResultValidator,None
+8,Infrastructure budgets remain enforced,Academic,PASS,Frozen original max_budget verified,None
+9,Computational budgets remain enforced,Academic,PASS,Exact FitnessEngine.evaluate call accounting,None
+10,No infeasible result is misrepresented,Academic,PASS,test_infeasibility_gate_all_exports,None
+11,Authentication works in authenticated mode,Deployment,PASS,test_phase6_security.py (Argon2id + opaque sessions),Single-instance workspace
+12,Authorization is enforced server-side,Deployment,PASS,test_phase6_security.py + global middleware,No multi-tenant isolation
+13,Remote deployment fails closed without config,Deployment,PASS,test_authenticated_mode_fails_closed_without_admin,None
+14,Rate limiting and resource protection work,Deployment,PASS,SlidingWindowRateLimiter + 413 body limit,In-memory single process
+15,Database migrations preserve existing records,Deployment,PASS,WAL-consistent sqlite3.backup() + schema_versions,Additive only
+16,Cancellation and restart recovery work,Academic,PASS,pytest + Chrome E2E restart recovery,In-process queue
+17,All mandatory backend tests pass,Academic,PASS,65 passed 0 failed 1 warning,Starlette deprecation warning
+18,All mandatory frontend tests pass,Academic,PASS,Vitest 2 files 5 passed 0 failed,Recharts jsdom stderr warning
+19,TypeScript checks pass,Academic,PASS,npx tsc --noEmit exit 0,None
+20,Production build passes,Academic,PASS,npm run build exit 0,None
+21,All registered views pass browser verification,Academic,PASS,scripts/browser_validation.py 10/10 views,Chrome on Windows only
+22,No unexpected browser exceptions remain,Academic,PASS,0 console errors 0 page errors 0 HTTP 5xx,None
+23,Clean installation passes,Academic,PASS,Isolated 'clean copy test' 40 pkgs 3.62s,Backend verified
+24,Windows startup passes,Academic,PASS,start.bat strict Python 3.12 discovery,Not re-spawned interactively
+25,Historical benchmark artifacts remain unchanged,Research,PASS,6/6 Phase 3-4 SHA-256 hashes MATCH,None
+26,Final benchmark accounts for 750 original runs,Research,PASS,experiments/nee_v2_final/ 750/750 accounted,None
+27,Historical evidence isolated from held-out eval,Research,PASS,Zero fingerprint overlap corpus manifest,None
+28,Scientific statistics are defensible,Research,PASS,Cluster bootstrap CIs N=30 topologies,Synthetic topologies
+29,Final results are reproducible,Research,PASS,Manifests + SHA-256 hashes + seeds,None
+30,Security findings remediated or assessed,Deployment,PASS,0 prod npm vulns; pip-audit documented,starlette/dotenv upgrades deferred pre-public
+31,Docker deployment configuration complete,Deployment,PASS,compose config exit 0 + Dockerfiles,Daemon offline for runtime build
+32,CI workflow configuration complete,Deployment,PASS,.github/workflows/ci.yml YAML valid,gh CLI absent for hosted status
+33,Documentation complete,Academic,PASS,README + final_release + release_closure,None
+34,Faculty demonstration reproducible,Academic,PASS,FACULTY_DEMONSTRATION.md,None
+35,Final presentation content complete,Academic,PASS,NEE_Final_Project_Presentation.pptx (9 slides),None
+36,Zero known unresolved critical correctness defects,Academic,PASS,65/65 pytest + 10/10 Chrome E2E,None
+37,All mandatory acceptance results backed by evidence,Academic,PASS,All reports + screenshots + hashes,None
+38,Actual Docker runtime verification,Deployment,BLOCKED,dockerDesktopLinuxEngine pipe not running,Start Docker Desktop
+39,Actual hosted GitHub Actions verification,Deployment,BLOCKED,gh CLI not installed in environment,Check GitHub UI after push
+40,Fresh AI budget-policy eval & adoption decision,Research,PASS,experiments/nee_v2_release_closure/ 360 runs,+13.3% DC feas; candidate retained
+41,Python dependency vulnerability audit,Deployment,PASS,pip-audit ran (18 advisories in 3 pkgs),Upgrade before public deploy
+42,Complete natural-language browser execution,Academic,PASS,verify_nl_full_e2e.py + 3 screenshots,Offline parser verified
+43,Completion score arithmetic verification,Academic,PASS,Assert-verified Python script,None

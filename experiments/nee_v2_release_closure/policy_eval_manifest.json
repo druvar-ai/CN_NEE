@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-12-30T17:24:00.613669+00:00",
+  "total_runs": 360,
+  "topologies": 30,
+  "seeds": [
+    501,
+    502,
+    503
+  ],
+  "configs": [
+    "greedy",
+    "genetic_algorithm",
+    "agent_split_v1",
+    "agent_budget_aware_v2"
+  ],
+  "budget": 100,
+  "runs_sha256": "b80b7759c7227189e5ce9af29e0fcdefec6fd4cefd65732c7b97cb8d00b97440",
+  "summary_sha256": "ef2289602f2f179cf6d4f451bac61c6276ceb85a36d146f745ba9c3c92281733"
+}

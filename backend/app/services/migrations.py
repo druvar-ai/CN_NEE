@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
-import shutil
+import sqlite3
 from sqlalchemy import inspect, text
 
 from app.database import Base
@@ -33,10 +33,17 @@ EXPECTED_TABLES = {
 
 
 def backup_sqlite_file(db_path: Path) -> Path:
-    """Create a timestamped backup copy of an existing SQLite database file."""
+    """Create a WAL-consistent timestamped backup copy using SQLite's online backup API."""
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     backup = db_path.with_suffix(f".backup-{ts}.db")
-    shutil.copy2(db_path, backup)
+    src = sqlite3.connect(str(db_path))
+    dst = sqlite3.connect(str(backup))
+    try:
+        src.backup(dst)
+        dst.commit()
+    finally:
+        dst.close()
+        src.close()
     return backup
 
 

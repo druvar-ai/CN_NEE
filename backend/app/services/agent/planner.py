@@ -28,6 +28,29 @@ class AgentPlanner:
         allocs[0] += total_for_attempts - sum(allocs)
         return allocs
 
+    @staticmethod
+    def budget_aware_allocations(total_for_attempts: int, max_attempts: int) -> List[int]:
+        """Versioned candidate policy (``budget_aware_v2``): avoid fragmenting tight budgets.
+
+        - Under tight budgets (<= 110 attempt calls), allocate the entire allowance to
+          a single uninterrupted search so hard-to-repair topologies (e.g., Data-Center
+          spine-leaf fabrics) reach feasibility instead of being chopped into ~32-call runs.
+        - Under larger budgets (> 110), front-load 70% into attempt 1 and reserve 30% for
+          adaptive diversification/retries.
+        """
+        if total_for_attempts <= 0:
+            return []
+        if max_attempts <= 1 or total_for_attempts <= 110:
+            return [total_for_attempts]
+        first = max(80, int(total_for_attempts * 0.70))
+        rem = total_for_attempts - first
+        if rem < 16:
+            return [total_for_attempts]
+        rest_count = max_attempts - 1
+        share, extra = divmod(rem, rest_count)
+        allocs = [first] + [share + int(i < extra) for i in range(rest_count)]
+        return [a for a in allocs if a > 0]
+
     def create_plan(
         self,
         goal_preset: AgentGoalPreset,

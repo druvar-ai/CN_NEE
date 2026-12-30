@@ -1,0 +1,17 @@
+category,config,topologies,mean_fitness,median_fitness,boot_ci95_low,boot_ci95_high,feasibility_rate
+campus,greedy,10,0.8037,0.7992,0.7881,0.8205,1.0
+campus,genetic_algorithm,10,0.7953,0.7934,0.7823,0.8095,1.0
+campus,agent_split_v1,10,0.8027,0.8018,0.7877,0.8175,1.0
+campus,agent_budget_aware_v2,10,0.7663,0.7636,0.7464,0.7879,1.0
+enterprise,greedy,10,0.7815,0.7645,0.7558,0.8128,1.0
+enterprise,genetic_algorithm,10,0.7807,0.7746,0.7599,0.8041,1.0
+enterprise,agent_split_v1,10,0.7426,0.7882,0.6696,0.8029,0.9333
+enterprise,agent_budget_aware_v2,10,0.7192,0.7331,0.6619,0.764,0.9667
+datacenter,greedy,10,0.6473,0.7223,0.558,0.7153,0.8667
+datacenter,genetic_algorithm,10,0.6663,0.7217,0.6044,0.7224,0.9
+datacenter,agent_split_v1,10,0.3516,0.1664,0.2122,0.5259,0.3333
+datacenter,agent_budget_aware_v2,10,0.4145,0.3507,0.2582,0.575,0.4667
+overall,greedy,30,0.7442,0.7645,0.7032,0.7777,0.9556
+overall,genetic_algorithm,30,0.7474,0.7686,0.7157,0.7745,0.9667
+overall,agent_split_v1,30,0.6323,0.7676,0.534,0.7198,0.7556
+overall,agent_budget_aware_v2,30,0.6333,0.7271,0.5491,0.706,0.8111

@@ -1,0 +1,361 @@
+category,topology_id,seed,config,initial_fitness,final_fitness,feasible,evals_used,runtime_seconds,attempts,allocations
+campus,rc_campus_01,501,greedy,0.1091,0.802,True,100,0.4876,1,[99]
+campus,rc_campus_01,501,genetic_algorithm,0.1091,0.8027,True,100,0.5868,1,[99]
+campus,rc_campus_01,501,agent_split_v1,0.1091,0.7948,True,100,0.8319,3,"[34, 32, 32]"
+campus,rc_campus_01,501,agent_budget_aware_v2,0.1091,0.7676,True,100,0.7212,1,[98]
+campus,rc_campus_01,502,greedy,0.1091,0.7734,True,100,0.6168,1,[99]
+campus,rc_campus_01,502,genetic_algorithm,0.1091,0.7956,True,100,0.5975,1,[99]
+campus,rc_campus_01,502,agent_split_v1,0.1091,0.8564,True,100,0.814,3,"[34, 32, 32]"
+campus,rc_campus_01,502,agent_budget_aware_v2,0.1091,0.7881,True,100,0.7465,1,[98]
+campus,rc_campus_01,503,greedy,0.1091,0.854,True,100,0.5055,1,[99]
+campus,rc_campus_01,503,genetic_algorithm,0.1091,0.8136,True,100,0.5915,1,[99]
+campus,rc_campus_01,503,agent_split_v1,0.1091,0.8065,True,100,0.8395,3,"[34, 32, 32]"
+campus,rc_campus_01,503,agent_budget_aware_v2,0.1091,0.7831,True,100,0.7723,1,[98]
+campus,rc_campus_02,501,greedy,0.5386,0.8296,True,100,0.7718,1,[99]
+campus,rc_campus_02,501,genetic_algorithm,0.5386,0.8175,True,100,0.9067,1,[99]
+campus,rc_campus_02,501,agent_split_v1,0.5386,0.8171,True,100,1.0539,3,"[34, 32, 32]"
+campus,rc_campus_02,501,agent_budget_aware_v2,0.5386,0.802,True,100,0.9527,1,[98]
+campus,rc_campus_02,502,greedy,0.5386,0.8295,True,100,0.8411,1,[99]
+campus,rc_campus_02,502,genetic_algorithm,0.5386,0.8427,True,100,0.7683,1,[99]
+campus,rc_campus_02,502,agent_split_v1,0.5386,0.8361,True,100,0.8912,3,"[34, 32, 32]"
+campus,rc_campus_02,502,agent_budget_aware_v2,0.5386,0.7666,True,100,0.8519,1,[98]
+campus,rc_campus_02,503,greedy,0.5386,0.8402,True,100,0.7061,1,[99]
+campus,rc_campus_02,503,genetic_algorithm,0.5386,0.8186,True,100,0.739,1,[99]
+campus,rc_campus_02,503,agent_split_v1,0.5386,0.8162,True,100,0.9424,3,"[34, 32, 32]"
+campus,rc_campus_02,503,agent_budget_aware_v2,0.5386,0.8027,True,100,1.0914,1,[98]
+campus,rc_campus_03,501,greedy,0.1318,0.78,True,100,1.2401,1,[99]
+campus,rc_campus_03,501,genetic_algorithm,0.1318,0.7683,True,100,1.1905,1,[99]
+campus,rc_campus_03,501,agent_split_v1,0.1318,0.7811,True,100,1.5567,3,"[34, 32, 32]"
+campus,rc_campus_03,501,agent_budget_aware_v2,0.1318,0.6942,True,100,1.4322,1,[98]
+campus,rc_campus_03,502,greedy,0.1318,0.7723,True,100,1.1137,1,[99]
+campus,rc_campus_03,502,genetic_algorithm,0.1318,0.788,True,100,1.2493,1,[99]
+campus,rc_campus_03,502,agent_split_v1,0.1318,0.7765,True,100,1.5568,3,"[34, 32, 32]"
+campus,rc_campus_03,502,agent_budget_aware_v2,0.1318,0.7299,True,100,1.4282,1,[98]
+campus,rc_campus_03,503,greedy,0.1318,0.7686,True,100,1.3105,1,[99]
+campus,rc_campus_03,503,genetic_algorithm,0.1318,0.7669,True,100,1.2056,1,[99]
+campus,rc_campus_03,503,agent_split_v1,0.1318,0.7732,True,100,1.4525,3,"[34, 32, 32]"
+campus,rc_campus_03,503,agent_budget_aware_v2,0.1318,0.7433,True,100,1.3029,1,[98]
+campus,rc_campus_04,501,greedy,0.1386,0.781,True,100,1.2011,1,[99]
+campus,rc_campus_04,501,genetic_algorithm,0.1386,0.7706,True,100,1.3951,1,[99]
+campus,rc_campus_04,501,agent_split_v1,0.1386,0.807,True,100,1.8298,3,"[34, 32, 32]"
+campus,rc_campus_04,501,agent_budget_aware_v2,0.1386,0.7172,True,100,1.4573,1,[98]
+campus,rc_campus_04,502,greedy,0.1386,0.7816,True,100,1.1995,1,[99]
+campus,rc_campus_04,502,genetic_algorithm,0.1386,0.785,True,100,1.1255,1,[99]
+campus,rc_campus_04,502,agent_split_v1,0.1386,0.8197,True,100,1.3112,3,"[34, 32, 32]"
+campus,rc_campus_04,502,agent_budget_aware_v2,0.1386,0.7651,True,100,1.2109,1,[98]
+campus,rc_campus_04,503,greedy,0.1386,0.757,True,100,1.1921,1,[99]
+campus,rc_campus_04,503,genetic_algorithm,0.1386,0.7454,True,100,1.1611,1,[99]
+campus,rc_campus_04,503,agent_split_v1,0.1386,0.7414,True,100,1.4533,3,"[34, 32, 32]"
+campus,rc_campus_04,503,agent_budget_aware_v2,0.1386,0.7153,True,100,1.3051,1,[98]
+campus,rc_campus_05,501,greedy,0.5601,0.8564,True,100,0.654,1,[99]
+campus,rc_campus_05,501,genetic_algorithm,0.5601,0.8335,True,100,0.7628,1,[99]
+campus,rc_campus_05,501,agent_split_v1,0.5601,0.8352,True,100,0.8798,3,"[34, 32, 32]"
+campus,rc_campus_05,501,agent_budget_aware_v2,0.5601,0.8162,True,100,0.9353,1,[98]
+campus,rc_campus_05,502,greedy,0.5601,0.839,True,100,0.7504,1,[99]
+campus,rc_campus_05,502,genetic_algorithm,0.5601,0.8485,True,100,0.7912,1,[99]
+campus,rc_campus_05,502,agent_split_v1,0.5601,0.8636,True,100,0.806,3,"[34, 32, 32]"
+campus,rc_campus_05,502,agent_budget_aware_v2,0.5601,0.8556,True,100,0.8218,1,[98]
+campus,rc_campus_05,503,greedy,0.5601,0.8557,True,100,0.6037,1,[99]
+campus,rc_campus_05,503,genetic_algorithm,0.5601,0.8344,True,100,0.668,1,[99]
+campus,rc_campus_05,503,agent_split_v1,0.5601,0.8446,True,100,0.8595,3,"[34, 32, 32]"
+campus,rc_campus_05,503,agent_budget_aware_v2,0.5601,0.8365,True,100,0.8028,1,[98]
+campus,rc_campus_06,501,greedy,0.1414,0.8014,True,100,0.9523,1,[99]
+campus,rc_campus_06,501,genetic_algorithm,0.1414,0.7989,True,100,0.9946,1,[99]
+campus,rc_campus_06,501,agent_split_v1,0.1414,0.8,True,100,1.2521,3,"[34, 32, 32]"
+campus,rc_campus_06,501,agent_budget_aware_v2,0.1414,0.7204,True,100,1.1268,1,[98]
+campus,rc_campus_06,502,greedy,0.1414,0.7931,True,100,0.9173,1,[99]
+campus,rc_campus_06,502,genetic_algorithm,0.1414,0.7794,True,100,0.896,1,[99]
+campus,rc_campus_06,502,agent_split_v1,0.1414,0.8143,True,100,1.3659,3,"[34, 32, 32]"
+campus,rc_campus_06,502,agent_budget_aware_v2,0.1414,0.7492,True,100,1.0808,1,[98]
+campus,rc_campus_06,503,greedy,0.1414,0.799,True,100,0.8886,1,[99]
+campus,rc_campus_06,503,genetic_algorithm,0.1414,0.8121,True,100,1.0167,1,[99]
+campus,rc_campus_06,503,agent_split_v1,0.1414,0.7936,True,100,1.2381,3,"[34, 32, 32]"
+campus,rc_campus_06,503,agent_budget_aware_v2,0.1414,0.7711,True,100,1.215,1,[98]
+campus,rc_campus_07,501,greedy,0.1625,0.8017,True,100,1.118,1,[99]
+campus,rc_campus_07,501,genetic_algorithm,0.1625,0.8039,True,100,1.2264,1,[99]
+campus,rc_campus_07,501,agent_split_v1,0.1625,0.7934,True,100,1.4388,3,"[34, 32, 32]"
+campus,rc_campus_07,501,agent_budget_aware_v2,0.1625,0.7648,True,100,1.4987,1,[98]
+campus,rc_campus_07,502,greedy,0.1625,0.7864,True,100,1.1419,1,[99]
+campus,rc_campus_07,502,genetic_algorithm,0.1625,0.7519,True,100,1.3003,1,[99]
+campus,rc_campus_07,502,agent_split_v1,0.1625,0.824,True,100,1.9825,3,"[34, 32, 32]"
+campus,rc_campus_07,502,agent_budget_aware_v2,0.1625,0.7827,True,100,1.5694,1,[98]
+campus,rc_campus_07,503,greedy,0.1625,0.8134,True,100,1.077,1,[99]
+campus,rc_campus_07,503,genetic_algorithm,0.1625,0.7953,True,100,1.1917,1,[99]
+campus,rc_campus_07,503,agent_split_v1,0.1625,0.7857,True,100,1.4427,3,"[34, 32, 32]"
+campus,rc_campus_07,503,agent_budget_aware_v2,0.1625,0.7678,True,100,1.488,1,[98]
+campus,rc_campus_08,501,greedy,0.1473,0.7933,True,100,1.4962,1,[99]
+campus,rc_campus_08,501,genetic_algorithm,0.1473,0.7552,True,100,1.5429,1,[99]
+campus,rc_campus_08,501,agent_split_v1,0.1473,0.787,True,100,1.6686,3,"[34, 32, 32]"
+campus,rc_campus_08,501,agent_budget_aware_v2,0.1473,0.7257,True,100,1.6782,1,[98]
+campus,rc_campus_08,502,greedy,0.1473,0.7512,True,100,1.4723,1,[99]
+campus,rc_campus_08,502,genetic_algorithm,0.1473,0.786,True,100,1.6092,1,[99]
+campus,rc_campus_08,502,agent_split_v1,0.1473,0.737,True,100,1.84,3,"[34, 32, 32]"
+campus,rc_campus_08,502,agent_budget_aware_v2,0.1473,0.7366,True,100,1.7352,1,[98]
+campus,rc_campus_08,503,greedy,0.1473,0.7937,True,100,1.4773,1,[99]
+campus,rc_campus_08,503,genetic_algorithm,0.1473,0.7819,True,100,1.4877,1,[99]
+campus,rc_campus_08,503,agent_split_v1,0.1473,0.7507,True,100,1.7352,3,"[34, 32, 32]"
+campus,rc_campus_08,503,agent_budget_aware_v2,0.1473,0.7357,True,100,1.9239,1,[98]
+campus,rc_campus_09,501,greedy,0.1307,0.7879,True,100,0.856,1,[99]
+campus,rc_campus_09,501,genetic_algorithm,0.1307,0.7828,True,100,1.2752,1,[99]
+campus,rc_campus_09,501,agent_split_v1,0.1307,0.7905,True,100,1.5669,3,"[34, 32, 32]"
+campus,rc_campus_09,501,agent_budget_aware_v2,0.1307,0.7559,True,100,1.2429,1,[98]
+campus,rc_campus_09,502,greedy,0.1307,0.7836,True,100,1.0498,1,[99]
+campus,rc_campus_09,502,genetic_algorithm,0.1307,0.819,True,100,0.9158,1,[99]
+campus,rc_campus_09,502,agent_split_v1,0.1307,0.8218,True,100,1.2564,3,"[34, 32, 32]"
+campus,rc_campus_09,502,agent_budget_aware_v2,0.1307,0.7636,True,100,1.1627,1,[98]
+campus,rc_campus_09,503,greedy,0.1307,0.7919,True,100,0.9835,1,[99]
+campus,rc_campus_09,503,genetic_algorithm,0.1307,0.7905,True,100,1.06,1,[99]
+campus,rc_campus_09,503,agent_split_v1,0.1307,0.7747,True,100,1.284,3,"[34, 32, 32]"
+campus,rc_campus_09,503,agent_budget_aware_v2,0.1307,0.7471,True,100,1.2681,1,[98]
+campus,rc_campus_10,501,greedy,0.6271,0.8251,True,100,0.9894,1,[99]
+campus,rc_campus_10,501,genetic_algorithm,0.6271,0.7796,True,100,1.1029,1,[99]
+campus,rc_campus_10,501,agent_split_v1,0.6271,0.8193,True,100,1.5479,3,"[34, 32, 32]"
+campus,rc_campus_10,501,agent_budget_aware_v2,0.6271,0.8077,True,100,1.3464,1,[98]
+campus,rc_campus_10,502,greedy,0.6271,0.8332,True,100,1.0017,1,[99]
+campus,rc_campus_10,502,genetic_algorithm,0.6271,0.793,True,100,0.9808,1,[99]
+campus,rc_campus_10,502,agent_split_v1,0.6271,0.8264,True,100,1.4011,3,"[34, 32, 32]"
+campus,rc_campus_10,502,agent_budget_aware_v2,0.6271,0.7799,True,100,1.1984,1,[98]
+campus,rc_campus_10,503,greedy,0.6271,0.8373,True,100,1.1008,1,[99]
+campus,rc_campus_10,503,genetic_algorithm,0.6271,0.7974,True,100,1.0405,1,[99]
+campus,rc_campus_10,503,agent_split_v1,0.6271,0.7938,True,100,1.3847,3,"[34, 32, 32]"
+campus,rc_campus_10,503,agent_budget_aware_v2,0.6271,0.796,True,100,1.236,1,[98]
+enterprise,rc_enterprise_01,501,greedy,0.1057,0.8881,True,100,0.6097,1,[99]
+enterprise,rc_enterprise_01,501,genetic_algorithm,0.1057,0.8654,True,100,0.6732,1,[99]
+enterprise,rc_enterprise_01,501,agent_split_v1,0.1057,0.8585,True,100,0.8915,3,"[34, 32, 32]"
+enterprise,rc_enterprise_01,501,agent_budget_aware_v2,0.1057,0.8091,True,100,0.7711,1,[98]
+enterprise,rc_enterprise_01,502,greedy,0.1057,0.8839,True,100,0.5696,1,[99]
+enterprise,rc_enterprise_01,502,genetic_algorithm,0.1057,0.8367,True,100,0.7021,1,[99]
+enterprise,rc_enterprise_01,502,agent_split_v1,0.1057,0.8837,True,100,0.9423,3,"[34, 32, 32]"
+enterprise,rc_enterprise_01,502,agent_budget_aware_v2,0.1057,0.8444,True,100,0.7768,1,[98]
+enterprise,rc_enterprise_01,503,greedy,0.1057,0.8641,True,100,0.5528,1,[99]
+enterprise,rc_enterprise_01,503,genetic_algorithm,0.1057,0.8662,True,100,0.5945,1,[99]
+enterprise,rc_enterprise_01,503,agent_split_v1,0.1057,0.8614,True,100,0.9623,3,"[34, 32, 32]"
+enterprise,rc_enterprise_01,503,agent_budget_aware_v2,0.1057,0.8391,True,100,0.8384,1,[98]
+enterprise,rc_enterprise_02,501,greedy,0.1026,0.7298,True,100,1.1615,1,[99]
+enterprise,rc_enterprise_02,501,genetic_algorithm,0.1026,0.7583,True,100,1.1818,1,[99]
+enterprise,rc_enterprise_02,501,agent_split_v1,0.1026,0.1702,False,100,1.2437,3,"[34, 32, 32]"
+enterprise,rc_enterprise_02,501,agent_budget_aware_v2,0.1026,0.6881,True,100,1.369,1,[98]
+enterprise,rc_enterprise_02,502,greedy,0.1026,0.7583,True,100,1.2058,1,[99]
+enterprise,rc_enterprise_02,502,genetic_algorithm,0.1026,0.759,True,100,1.1391,1,[99]
+enterprise,rc_enterprise_02,502,agent_split_v1,0.1026,0.741,True,100,1.3023,3,"[34, 32, 32]"
+enterprise,rc_enterprise_02,502,agent_budget_aware_v2,0.1026,0.6981,True,100,1.3883,1,[98]
+enterprise,rc_enterprise_02,503,greedy,0.1026,0.7754,True,100,0.9696,1,[99]
+enterprise,rc_enterprise_02,503,genetic_algorithm,0.1026,0.8198,True,100,1.0421,1,[99]
+enterprise,rc_enterprise_02,503,agent_split_v1,0.1026,0.7809,True,100,1.36,3,"[34, 32, 32]"
+enterprise,rc_enterprise_02,503,agent_budget_aware_v2,0.1026,0.7085,True,100,1.2511,1,[98]
+enterprise,rc_enterprise_03,501,greedy,0.1448,0.7168,True,100,1.6067,1,[99]
+enterprise,rc_enterprise_03,501,genetic_algorithm,0.1448,0.7262,True,100,1.7152,1,[99]
+enterprise,rc_enterprise_03,501,agent_split_v1,0.1448,0.738,True,100,1.8826,3,"[34, 32, 32]"
+enterprise,rc_enterprise_03,501,agent_budget_aware_v2,0.1448,0.6708,True,100,1.8559,1,[98]
+enterprise,rc_enterprise_03,502,greedy,0.1448,0.7313,True,100,1.4757,1,[99]
+enterprise,rc_enterprise_03,502,genetic_algorithm,0.1448,0.7391,True,100,1.7082,1,[99]
+enterprise,rc_enterprise_03,502,agent_split_v1,0.1448,0.7883,True,100,2.0215,3,"[34, 32, 32]"
+enterprise,rc_enterprise_03,502,agent_budget_aware_v2,0.1448,0.686,True,100,1.8434,1,[98]
+enterprise,rc_enterprise_03,503,greedy,0.1448,0.7531,True,100,1.5493,1,[99]
+enterprise,rc_enterprise_03,503,genetic_algorithm,0.1448,0.7349,True,100,1.6504,1,[99]
+enterprise,rc_enterprise_03,503,agent_split_v1,0.1448,0.7278,True,100,2.0784,3,"[34, 32, 32]"
+enterprise,rc_enterprise_03,503,agent_budget_aware_v2,0.1448,0.6633,True,100,1.6314,1,[98]
+enterprise,rc_enterprise_04,501,greedy,0.1228,0.7535,True,100,1.2806,1,[99]
+enterprise,rc_enterprise_04,501,genetic_algorithm,0.1228,0.7712,True,100,1.3125,1,[99]
+enterprise,rc_enterprise_04,501,agent_split_v1,0.1228,0.8009,True,100,1.7042,3,"[34, 32, 32]"
+enterprise,rc_enterprise_04,501,agent_budget_aware_v2,0.1228,0.6944,True,100,1.5309,1,[98]
+enterprise,rc_enterprise_04,502,greedy,0.1228,0.7623,True,100,1.4447,1,[99]
+enterprise,rc_enterprise_04,502,genetic_algorithm,0.1228,0.7508,True,100,1.4089,1,[99]
+enterprise,rc_enterprise_04,502,agent_split_v1,0.1228,0.7654,True,100,1.6801,3,"[34, 32, 32]"
+enterprise,rc_enterprise_04,502,agent_budget_aware_v2,0.1228,0.7441,True,100,1.6604,1,[98]
+enterprise,rc_enterprise_04,503,greedy,0.1228,0.7567,True,100,1.3641,1,[99]
+enterprise,rc_enterprise_04,503,genetic_algorithm,0.1228,0.7886,True,100,1.2663,1,[99]
+enterprise,rc_enterprise_04,503,agent_split_v1,0.1228,0.8315,True,100,1.7115,3,"[34, 32, 32]"
+enterprise,rc_enterprise_04,503,agent_budget_aware_v2,0.1228,0.7467,True,100,1.5461,1,[98]
+enterprise,rc_enterprise_05,501,greedy,0.1166,0.8372,True,100,0.8634,1,[99]
+enterprise,rc_enterprise_05,501,genetic_algorithm,0.1166,0.8261,True,100,0.9574,1,[99]
+enterprise,rc_enterprise_05,501,agent_split_v1,0.1166,0.8219,True,100,1.3407,3,"[34, 32, 32]"
+enterprise,rc_enterprise_05,501,agent_budget_aware_v2,0.1166,0.7817,True,100,1.0819,1,[98]
+enterprise,rc_enterprise_05,502,greedy,0.1166,0.8475,True,100,0.9355,1,[99]
+enterprise,rc_enterprise_05,502,genetic_algorithm,0.1166,0.8277,True,100,0.9503,1,[99]
+enterprise,rc_enterprise_05,502,agent_split_v1,0.1166,0.8279,True,100,1.2766,3,"[34, 32, 32]"
+enterprise,rc_enterprise_05,502,agent_budget_aware_v2,0.1166,0.7932,True,100,1.0589,1,[98]
+enterprise,rc_enterprise_05,503,greedy,0.1166,0.881,True,100,0.8939,1,[99]
+enterprise,rc_enterprise_05,503,genetic_algorithm,0.1166,0.83,True,100,1.0256,1,[99]
+enterprise,rc_enterprise_05,503,agent_split_v1,0.1166,0.7684,True,100,1.3324,3,"[34, 32, 32]"
+enterprise,rc_enterprise_05,503,agent_budget_aware_v2,0.1166,0.8002,True,100,1.0384,1,[98]
+enterprise,rc_enterprise_06,501,greedy,0.1074,0.8007,True,100,1.2908,1,[99]
+enterprise,rc_enterprise_06,501,genetic_algorithm,0.1074,0.7331,True,100,1.4728,1,[99]
+enterprise,rc_enterprise_06,501,agent_split_v1,0.1074,0.7948,True,100,1.66,3,"[34, 32, 32]"
+enterprise,rc_enterprise_06,501,agent_budget_aware_v2,0.1074,0.7163,True,100,1.4675,1,[98]
+enterprise,rc_enterprise_06,502,greedy,0.1074,0.7557,True,100,1.2709,1,[99]
+enterprise,rc_enterprise_06,502,genetic_algorithm,0.1074,0.7588,True,100,1.3116,1,[99]
+enterprise,rc_enterprise_06,502,agent_split_v1,0.1074,0.8159,True,100,1.6192,3,"[34, 32, 32]"
+enterprise,rc_enterprise_06,502,agent_budget_aware_v2,0.1074,0.7192,True,100,1.5662,1,[98]
+enterprise,rc_enterprise_06,503,greedy,0.1074,0.7466,True,100,1.1279,1,[99]
+enterprise,rc_enterprise_06,503,genetic_algorithm,0.1074,0.8015,True,100,1.3292,1,[99]
+enterprise,rc_enterprise_06,503,agent_split_v1,0.1074,0.7305,True,100,1.3042,3,"[34, 32, 32]"
+enterprise,rc_enterprise_06,503,agent_budget_aware_v2,0.1074,0.7421,True,100,1.2279,1,[98]
+enterprise,rc_enterprise_07,501,greedy,0.5026,0.8135,True,100,0.9665,1,[99]
+enterprise,rc_enterprise_07,501,genetic_algorithm,0.5026,0.8336,True,100,0.9565,1,[99]
+enterprise,rc_enterprise_07,501,agent_split_v1,0.5026,0.818,True,100,1.1752,3,"[34, 32, 32]"
+enterprise,rc_enterprise_07,501,agent_budget_aware_v2,0.5026,0.7932,True,100,1.0442,1,[98]
+enterprise,rc_enterprise_07,502,greedy,0.5026,0.7521,True,100,1.0709,1,[99]
+enterprise,rc_enterprise_07,502,genetic_algorithm,0.5026,0.8018,True,100,0.949,1,[99]
+enterprise,rc_enterprise_07,502,agent_split_v1,0.5026,0.7433,True,100,1.3324,3,"[34, 32, 32]"
+enterprise,rc_enterprise_07,502,agent_budget_aware_v2,0.5026,0.7714,True,100,1.1408,1,[98]
+enterprise,rc_enterprise_07,503,greedy,0.5026,0.7428,True,100,1.3333,1,[99]
+enterprise,rc_enterprise_07,503,genetic_algorithm,0.5026,0.7435,True,100,1.2275,1,[99]
+enterprise,rc_enterprise_07,503,agent_split_v1,0.5026,0.8269,True,100,1.5112,3,"[34, 32, 32]"
+enterprise,rc_enterprise_07,503,agent_budget_aware_v2,0.5026,0.7182,True,100,1.4693,1,[98]
+enterprise,rc_enterprise_08,501,greedy,0.0848,0.7159,True,100,1.7256,1,[99]
+enterprise,rc_enterprise_08,501,genetic_algorithm,0.0848,0.7581,True,100,1.5636,1,[99]
+enterprise,rc_enterprise_08,501,agent_split_v1,0.0848,0.7052,True,100,1.7573,3,"[34, 32, 32]"
+enterprise,rc_enterprise_08,501,agent_budget_aware_v2,0.0848,0.1679,False,100,1.6556,1,[98]
+enterprise,rc_enterprise_08,502,greedy,0.0848,0.7118,True,100,1.3752,1,[99]
+enterprise,rc_enterprise_08,502,genetic_algorithm,0.0848,0.7469,True,100,1.8931,1,[99]
+enterprise,rc_enterprise_08,502,agent_split_v1,0.0848,0.1656,False,100,1.9298,3,"[34, 32, 32]"
+enterprise,rc_enterprise_08,502,agent_budget_aware_v2,0.0848,0.6946,True,100,1.6493,1,[98]
+enterprise,rc_enterprise_08,503,greedy,0.0848,0.7901,True,100,1.4606,1,[99]
+enterprise,rc_enterprise_08,503,genetic_algorithm,0.0848,0.756,True,100,1.4985,1,[99]
+enterprise,rc_enterprise_08,503,agent_split_v1,0.0848,0.7105,True,100,1.724,3,"[34, 32, 32]"
+enterprise,rc_enterprise_08,503,agent_budget_aware_v2,0.0848,0.6561,True,100,1.6481,1,[98]
+enterprise,rc_enterprise_09,501,greedy,0.1161,0.7477,True,100,1.0386,1,[99]
+enterprise,rc_enterprise_09,501,genetic_algorithm,0.1161,0.7459,True,100,1.2013,1,[99]
+enterprise,rc_enterprise_09,501,agent_split_v1,0.1161,0.6917,True,100,1.2756,3,"[34, 32, 32]"
+enterprise,rc_enterprise_09,501,agent_budget_aware_v2,0.1161,0.7432,True,100,1.2303,1,[98]
+enterprise,rc_enterprise_09,502,greedy,0.1161,0.743,True,100,1.0639,1,[99]
+enterprise,rc_enterprise_09,502,genetic_algorithm,0.1161,0.7422,True,100,1.145,1,[99]
+enterprise,rc_enterprise_09,502,agent_split_v1,0.1161,0.709,True,100,1.3405,3,"[34, 32, 32]"
+enterprise,rc_enterprise_09,502,agent_budget_aware_v2,0.1161,0.7142,True,100,1.1835,1,[98]
+enterprise,rc_enterprise_09,503,greedy,0.1161,0.7935,True,100,1.0782,1,[99]
+enterprise,rc_enterprise_09,503,genetic_algorithm,0.1161,0.7415,True,100,1.1723,1,[99]
+enterprise,rc_enterprise_09,503,agent_split_v1,0.1161,0.6717,True,100,1.2373,3,"[34, 32, 32]"
+enterprise,rc_enterprise_09,503,agent_budget_aware_v2,0.1161,0.756,True,100,1.2665,1,[98]
+enterprise,rc_enterprise_10,501,greedy,0.1099,0.8174,True,100,0.9922,1,[99]
+enterprise,rc_enterprise_10,501,genetic_algorithm,0.1099,0.8334,True,100,0.9745,1,[99]
+enterprise,rc_enterprise_10,501,agent_split_v1,0.1099,0.8476,True,100,1.318,3,"[34, 32, 32]"
+enterprise,rc_enterprise_10,501,agent_budget_aware_v2,0.1099,0.7367,True,100,1.2341,1,[98]
+enterprise,rc_enterprise_10,502,greedy,0.1099,0.7747,True,100,1.0793,1,[99]
+enterprise,rc_enterprise_10,502,genetic_algorithm,0.1099,0.7542,True,100,1.1654,1,[99]
+enterprise,rc_enterprise_10,502,agent_split_v1,0.1099,0.8325,True,100,1.42,3,"[34, 32, 32]"
+enterprise,rc_enterprise_10,502,agent_budget_aware_v2,0.1099,0.7753,True,100,1.0473,1,[98]
+enterprise,rc_enterprise_10,503,greedy,0.1099,0.8018,True,100,0.7856,1,[99]
+enterprise,rc_enterprise_10,503,genetic_algorithm,0.1099,0.7699,True,100,0.8639,1,[99]
+enterprise,rc_enterprise_10,503,agent_split_v1,0.1099,0.8487,True,100,1.0612,3,"[34, 32, 32]"
+enterprise,rc_enterprise_10,503,agent_budget_aware_v2,0.1099,0.7054,True,100,1.1331,1,[98]
+datacenter,rc_datacenter_01,501,greedy,0.1134,0.7143,True,100,0.9516,1,[99]
+datacenter,rc_datacenter_01,501,genetic_algorithm,0.1134,0.7228,True,100,0.9691,1,[99]
+datacenter,rc_datacenter_01,501,agent_split_v1,0.1134,0.1695,False,100,1.1401,3,"[34, 32, 32]"
+datacenter,rc_datacenter_01,501,agent_budget_aware_v2,0.1134,0.6981,True,100,1.2466,1,[98]
+datacenter,rc_datacenter_01,502,greedy,0.1134,0.7318,True,100,0.9747,1,[99]
+datacenter,rc_datacenter_01,502,genetic_algorithm,0.1134,0.7317,True,100,0.9224,1,[99]
+datacenter,rc_datacenter_01,502,agent_split_v1,0.1134,0.18,False,100,1.0865,3,"[34, 32, 32]"
+datacenter,rc_datacenter_01,502,agent_budget_aware_v2,0.1134,0.6656,True,100,1.0884,1,[98]
+datacenter,rc_datacenter_01,503,greedy,0.1134,0.7614,True,100,0.8864,1,[99]
+datacenter,rc_datacenter_01,503,genetic_algorithm,0.1134,0.7538,True,100,0.9881,1,[99]
+datacenter,rc_datacenter_01,503,agent_split_v1,0.1134,0.6708,True,100,1.0465,3,"[34, 32, 32]"
+datacenter,rc_datacenter_01,503,agent_budget_aware_v2,0.1134,0.7387,True,100,1.0926,1,[98]
+datacenter,rc_datacenter_02,501,greedy,0.1086,0.7079,True,100,1.1849,1,[99]
+datacenter,rc_datacenter_02,501,genetic_algorithm,0.1086,0.7188,True,100,1.1244,1,[99]
+datacenter,rc_datacenter_02,501,agent_split_v1,0.1086,0.1426,False,100,1.1547,3,"[34, 32, 32]"
+datacenter,rc_datacenter_02,501,agent_budget_aware_v2,0.1086,0.176,False,100,1.1932,1,[98]
+datacenter,rc_datacenter_02,502,greedy,0.1086,0.7301,True,100,0.9908,1,[99]
+datacenter,rc_datacenter_02,502,genetic_algorithm,0.1086,0.7142,True,100,1.1941,1,[99]
+datacenter,rc_datacenter_02,502,agent_split_v1,0.1086,0.1611,False,100,1.203,3,"[34, 32, 32]"
+datacenter,rc_datacenter_02,502,agent_budget_aware_v2,0.1086,0.1764,False,100,1.1879,1,[98]
+datacenter,rc_datacenter_02,503,greedy,0.1086,0.7401,True,100,1.0148,1,[99]
+datacenter,rc_datacenter_02,503,genetic_algorithm,0.1086,0.7438,True,100,1.1366,1,[99]
+datacenter,rc_datacenter_02,503,agent_split_v1,0.1086,0.1523,False,100,1.1731,3,"[34, 32, 32]"
+datacenter,rc_datacenter_02,503,agent_budget_aware_v2,0.1086,0.1778,False,100,1.1927,1,[98]
+datacenter,rc_datacenter_03,501,greedy,0.1088,0.1857,False,100,1.3338,1,[99]
+datacenter,rc_datacenter_03,501,genetic_algorithm,0.1088,0.1701,False,100,1.328,1,[99]
+datacenter,rc_datacenter_03,501,agent_split_v1,0.1088,0.1597,False,100,1.3268,3,"[34, 32, 32]"
+datacenter,rc_datacenter_03,501,agent_budget_aware_v2,0.1088,0.1677,False,100,1.3635,1,[98]
+datacenter,rc_datacenter_03,502,greedy,0.1088,0.7143,True,100,1.3221,1,[99]
+datacenter,rc_datacenter_03,502,genetic_algorithm,0.1088,0.7298,True,100,1.3706,1,[99]
+datacenter,rc_datacenter_03,502,agent_split_v1,0.1088,0.1455,False,100,1.3094,3,"[34, 32, 32]"
+datacenter,rc_datacenter_03,502,agent_budget_aware_v2,0.1088,0.176,False,100,1.3798,1,[98]
+datacenter,rc_datacenter_03,503,greedy,0.1088,0.7364,True,100,1.1606,1,[99]
+datacenter,rc_datacenter_03,503,genetic_algorithm,0.1088,0.7338,True,100,1.1895,1,[99]
+datacenter,rc_datacenter_03,503,agent_split_v1,0.1088,0.1549,False,100,1.356,3,"[34, 32, 32]"
+datacenter,rc_datacenter_03,503,agent_budget_aware_v2,0.1088,0.1697,False,100,1.3586,1,[98]
+datacenter,rc_datacenter_04,501,greedy,0.1159,0.6604,True,100,1.4504,1,[99]
+datacenter,rc_datacenter_04,501,genetic_algorithm,0.1159,0.1661,False,100,1.4775,1,[99]
+datacenter,rc_datacenter_04,501,agent_split_v1,0.1159,0.1442,False,100,1.4672,3,"[34, 32, 32]"
+datacenter,rc_datacenter_04,501,agent_budget_aware_v2,0.1159,0.1643,False,100,1.4511,1,[98]
+datacenter,rc_datacenter_04,502,greedy,0.1159,0.1756,False,100,1.4447,1,[99]
+datacenter,rc_datacenter_04,502,genetic_algorithm,0.1159,0.6865,True,100,1.506,1,[99]
+datacenter,rc_datacenter_04,502,agent_split_v1,0.1159,0.1519,False,100,1.5079,3,"[34, 32, 32]"
+datacenter,rc_datacenter_04,502,agent_budget_aware_v2,0.1159,0.1686,False,100,1.4517,1,[98]
+datacenter,rc_datacenter_04,503,greedy,0.1159,0.1799,False,100,1.497,1,[99]
+datacenter,rc_datacenter_04,503,genetic_algorithm,0.1159,0.6528,True,100,1.4667,1,[99]
+datacenter,rc_datacenter_04,503,agent_split_v1,0.1159,0.1711,False,100,1.484,3,"[34, 32, 32]"
+datacenter,rc_datacenter_04,503,agent_budget_aware_v2,0.1159,0.1525,False,100,1.5855,1,[98]
+datacenter,rc_datacenter_05,501,greedy,0.0945,0.1697,False,100,1.3777,1,[99]
+datacenter,rc_datacenter_05,501,genetic_algorithm,0.0945,0.6897,True,100,1.4219,1,[99]
+datacenter,rc_datacenter_05,501,agent_split_v1,0.0945,0.1528,False,100,1.3385,3,"[34, 32, 32]"
+datacenter,rc_datacenter_05,501,agent_budget_aware_v2,0.0945,0.1556,False,100,1.3909,1,[98]
+datacenter,rc_datacenter_05,502,greedy,0.0945,0.732,True,100,1.3717,1,[99]
+datacenter,rc_datacenter_05,502,genetic_algorithm,0.0945,0.6956,True,100,1.4477,1,[99]
+datacenter,rc_datacenter_05,502,agent_split_v1,0.0945,0.1619,False,100,1.4091,3,"[34, 32, 32]"
+datacenter,rc_datacenter_05,502,agent_budget_aware_v2,0.0945,0.1637,False,100,1.3965,1,[98]
+datacenter,rc_datacenter_05,503,greedy,0.0945,0.7151,True,100,1.3581,1,[99]
+datacenter,rc_datacenter_05,503,genetic_algorithm,0.0945,0.1921,False,100,1.4566,1,[99]
+datacenter,rc_datacenter_05,503,agent_split_v1,0.0945,0.1495,False,100,1.4056,3,"[34, 32, 32]"
+datacenter,rc_datacenter_05,503,agent_budget_aware_v2,0.0945,0.1624,False,100,1.3298,1,[98]
+datacenter,rc_datacenter_06,501,greedy,0.1098,0.6483,True,100,1.6214,1,[99]
+datacenter,rc_datacenter_06,501,genetic_algorithm,0.1098,0.6878,True,100,1.624,1,[99]
+datacenter,rc_datacenter_06,501,agent_split_v1,0.1098,0.1542,False,100,1.5864,3,"[34, 32, 32]"
+datacenter,rc_datacenter_06,501,agent_budget_aware_v2,0.1098,0.1559,False,100,1.6019,1,[98]
+datacenter,rc_datacenter_06,502,greedy,0.1098,0.6831,True,100,1.5939,1,[99]
+datacenter,rc_datacenter_06,502,genetic_algorithm,0.1098,0.7063,True,100,1.7326,1,[99]
+datacenter,rc_datacenter_06,502,agent_split_v1,0.1098,0.1509,False,100,1.6579,3,"[34, 32, 32]"
+datacenter,rc_datacenter_06,502,agent_budget_aware_v2,0.1098,0.1542,False,100,1.6501,1,[98]
+datacenter,rc_datacenter_06,503,greedy,0.1098,0.6693,True,100,1.6011,1,[99]
+datacenter,rc_datacenter_06,503,genetic_algorithm,0.1098,0.7111,True,100,1.5452,1,[99]
+datacenter,rc_datacenter_06,503,agent_split_v1,0.1098,0.1563,False,100,1.5922,3,"[34, 32, 32]"
+datacenter,rc_datacenter_06,503,agent_budget_aware_v2,0.1098,0.1587,False,100,1.6859,1,[98]
+datacenter,rc_datacenter_07,501,greedy,0.1471,0.7355,True,100,1.2332,1,[99]
+datacenter,rc_datacenter_07,501,genetic_algorithm,0.1471,0.7475,True,100,1.0768,1,[99]
+datacenter,rc_datacenter_07,501,agent_split_v1,0.1471,0.7187,True,100,1.304,3,"[34, 32, 32]"
+datacenter,rc_datacenter_07,501,agent_budget_aware_v2,0.1471,0.6918,True,100,1.2812,1,[98]
+datacenter,rc_datacenter_07,502,greedy,0.1471,0.7163,True,100,1.2648,1,[99]
+datacenter,rc_datacenter_07,502,genetic_algorithm,0.1471,0.7163,True,100,1.2394,1,[99]
+datacenter,rc_datacenter_07,502,agent_split_v1,0.1471,0.7857,True,100,1.212,3,"[34, 32, 32]"
+datacenter,rc_datacenter_07,502,agent_budget_aware_v2,0.1471,0.6964,True,100,1.2817,1,[98]
+datacenter,rc_datacenter_07,503,greedy,0.1471,0.7525,True,100,1.1487,1,[99]
+datacenter,rc_datacenter_07,503,genetic_algorithm,0.1471,0.7398,True,100,1.1809,1,[99]
+datacenter,rc_datacenter_07,503,agent_split_v1,0.1471,0.7253,True,100,1.4289,3,"[34, 32, 32]"
+datacenter,rc_datacenter_07,503,agent_budget_aware_v2,0.1471,0.7002,True,100,1.3346,1,[98]
+datacenter,rc_datacenter_08,501,greedy,0.1426,0.7172,True,100,1.413,1,[99]
+datacenter,rc_datacenter_08,501,genetic_algorithm,0.1426,0.7292,True,100,1.4775,1,[99]
+datacenter,rc_datacenter_08,501,agent_split_v1,0.1426,0.1681,False,100,1.5513,3,"[34, 32, 32]"
+datacenter,rc_datacenter_08,501,agent_budget_aware_v2,0.1426,0.1835,False,100,1.4665,1,[98]
+datacenter,rc_datacenter_08,502,greedy,0.1426,0.7322,True,71,0.9482,1,[99]
+datacenter,rc_datacenter_08,502,genetic_algorithm,0.1426,0.6887,True,100,1.5042,1,[99]
+datacenter,rc_datacenter_08,502,agent_split_v1,0.1426,0.1789,False,100,1.559,3,"[34, 32, 32]"
+datacenter,rc_datacenter_08,502,agent_budget_aware_v2,0.1426,0.7035,True,100,1.4359,1,[98]
+datacenter,rc_datacenter_08,503,greedy,0.1426,0.7148,True,100,1.4499,1,[99]
+datacenter,rc_datacenter_08,503,genetic_algorithm,0.1426,0.7357,True,100,1.4288,1,[99]
+datacenter,rc_datacenter_08,503,agent_split_v1,0.1426,0.1844,False,100,1.5485,3,"[34, 32, 32]"
+datacenter,rc_datacenter_08,503,agent_budget_aware_v2,0.1426,0.6872,True,100,1.5169,1,[98]
+datacenter,rc_datacenter_09,501,greedy,0.1586,0.7324,True,100,1.1639,1,[99]
+datacenter,rc_datacenter_09,501,genetic_algorithm,0.1586,0.7497,True,100,1.1313,1,[99]
+datacenter,rc_datacenter_09,501,agent_split_v1,0.1586,0.7243,True,100,1.5044,3,"[34, 32, 32]"
+datacenter,rc_datacenter_09,501,agent_budget_aware_v2,0.1586,0.6859,True,100,1.3151,1,[98]
+datacenter,rc_datacenter_09,502,greedy,0.1586,0.7517,True,100,1.0653,1,[99]
+datacenter,rc_datacenter_09,502,genetic_algorithm,0.1586,0.7358,True,100,1.3258,1,[99]
+datacenter,rc_datacenter_09,502,agent_split_v1,0.1586,0.7493,True,100,1.3212,3,"[34, 32, 32]"
+datacenter,rc_datacenter_09,502,agent_budget_aware_v2,0.1586,0.7209,True,100,1.3134,1,[98]
+datacenter,rc_datacenter_09,503,greedy,0.1586,0.7417,True,100,1.1649,1,[99]
+datacenter,rc_datacenter_09,503,genetic_algorithm,0.1586,0.7303,True,100,1.2838,1,[99]
+datacenter,rc_datacenter_09,503,agent_split_v1,0.1586,0.759,True,100,1.331,3,"[34, 32, 32]"
+datacenter,rc_datacenter_09,503,agent_budget_aware_v2,0.1586,0.7053,True,100,1.2413,1,[98]
+datacenter,rc_datacenter_10,501,greedy,0.1523,0.7174,True,100,1.4724,1,[99]
+datacenter,rc_datacenter_10,501,genetic_algorithm,0.1523,0.7429,True,100,1.4537,1,[99]
+datacenter,rc_datacenter_10,501,agent_split_v1,0.1523,0.76,True,100,1.5597,3,"[34, 32, 32]"
+datacenter,rc_datacenter_10,501,agent_budget_aware_v2,0.1523,0.7165,True,100,1.5099,1,[98]
+datacenter,rc_datacenter_10,502,greedy,0.1523,0.7207,True,100,1.381,1,[99]
+datacenter,rc_datacenter_10,502,genetic_algorithm,0.1523,0.7318,True,100,1.4102,1,[99]
+datacenter,rc_datacenter_10,502,agent_split_v1,0.1523,0.7334,True,100,1.63,3,"[34, 32, 32]"
+datacenter,rc_datacenter_10,502,agent_budget_aware_v2,0.1523,0.6782,True,100,1.5083,1,[98]
+datacenter,rc_datacenter_10,503,greedy,0.1523,0.7313,True,100,1.5631,1,[99]
+datacenter,rc_datacenter_10,503,genetic_algorithm,0.1523,0.7358,True,100,1.4456,1,[99]
+datacenter,rc_datacenter_10,503,agent_split_v1,0.1523,0.7311,True,100,1.6094,3,"[34, 32, 32]"
+datacenter,rc_datacenter_10,503,agent_budget_aware_v2,0.1523,0.6834,True,100,1.5787,1,[98]

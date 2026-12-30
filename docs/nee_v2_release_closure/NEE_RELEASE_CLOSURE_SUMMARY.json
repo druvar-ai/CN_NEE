@@ -1,0 +1,41 @@
+{
+  "academic_release_status": "PASSED",
+  "authenticated_deployment_status": "PARTIAL",
+  "repository_root": "D:\\coding\\clg\\CN_NEE",
+  "git_revision": "5eabeb22a17995998a5d1db4bc8f77aaa717008c",
+  "overall_weighted_completion_pct": 93.78,
+  "remaining_pct": 6.22,
+  "previous_scorecard_bug_fixed": "Previous release reported 95.1% when category values summed to 94.31%; recalculated programmatically with assertions.",
+  "defects_fixed_this_cycle": [
+    "SQLite WAL backup defect: replaced shutil.copy2 with online sqlite3.Connection.backup()",
+    "Completion scorecard arithmetic discrepancy fixed programmatically",
+    "Consolidated 16-row acceptance matrix restored to full 43-criterion matrix"
+  ],
+  "ai_budget_policy_eval": {
+    "directory": "experiments/nee_v2_release_closure/",
+    "runs": 360,
+    "overall_feasibility_split_v1": 0.7556,
+    "overall_feasibility_budget_aware_v2": 0.8111,
+    "datacenter_feasibility_split_v1": 0.3333,
+    "datacenter_feasibility_budget_aware_v2": 0.4667,
+    "decision": "Retain split_v1 as Phase-4-compatible default and budget_aware_v2 as documented versioned candidate policy."
+  },
+  "dependency_audits": {
+    "npm_prod_vulns": 0,
+    "npm_dev_vulns": 8,
+    "pip_audit_total_advisories": 18,
+    "pip_audit_packages": ["python-dotenv==1.0.1", "pytest==8.3.4", "starlette==0.41.3"]
+  },
+  "tests": {
+    "backend_pytest": {"passed": 65, "failed": 0, "warnings": 1},
+    "frontend_tsc": "0 errors",
+    "frontend_vitest": {"passed": 5, "failed": 0},
+    "frontend_build": "PASSED",
+    "playwright_10_view_e2e": "PASSED",
+    "nl_full_chrome_e2e": "PASSED (0 console/page/5xx errors)"
+  },
+  "blocked_external_checks": [
+    "Docker runtime build/start (Docker Desktop daemon not running)",
+    "Hosted GitHub Actions status (gh CLI not installed)"
+  ]
+}
