@@ -1,4 +1,4 @@
-﻿"""Generate the complete 12-page offline HTML documentation site for NEE 2.0.
+"""Generate the complete 12-page offline HTML documentation site for NEE 2.0.
 
 Reads live OpenAPI schema and verified data/manual_test_topologies/catalog.json so
 every API route and fixture metric matches the actual repository.
@@ -148,7 +148,7 @@ def build_index() -> str:
     <tr><td>Backend <code>pytest</code></td><td><strong>65 passed, 0 failed</strong> (plus 3 new converter tests passing)</td></tr>
     <tr><td>Frontend <code>tsc</code> / <code>vitest</code> / <code>build</code></td><td><strong>0 TS errors</strong>, <strong>5 passed</strong>, production bundle built with <code>vite v6.4.6</code></td></tr>
     <tr><td>Real Chrome Playwright E2E</td><td><strong>10/10 views passed</strong> + full NL command-to-result flow passed (0 console/page/5xx errors)</td></tr>
-    <tr><td>Dependency security audits</td><td><code>pip-audit -r backend\requirements.txt</code>: <strong>0</strong> &bull; <code>npm audit</code> (full &amp; prod): <strong>0</strong></td></tr>
+    <tr><td>Dependency security audits</td><td><code>pip-audit -r backend\\requirements.txt</code>: <strong>0</strong> &bull; <code>npm audit</code> (full &amp; prod): <strong>0</strong></td></tr>
     <tr><td>Historical benchmark SHA-256</td><td><code>phase4_experiment_manifest.json</code> (6/6 OK) &bull; <code>final_experiment_manifest.json</code> (6/6 OK)</td></tr>
   </tbody>
 </table></div>
@@ -171,7 +171,7 @@ def build_installation() -> str:
         + code_block("git clone https://github.com/druvar-ai/CN_NEE.git\ncd CN_NEE")
         + "<ol start=\"3\"><li>Launch using <code>start.bat</code> (creates <code>.env</code> if missing, verifies/creates Python 3.12 <code>backend\\.venv</code>, installs dependencies, picks a free backend port in <code>8000–8019</code>, and opens backend + Vite frontend):</li></ol>"
         + code_block("start.bat")
-        + '<div class="callout"><strong>Dynamic Port Handling</strong><code>start.bat</code> probes ports <code>8000</code> through <code>8019</code> and binds FastAPI to the first free port, then sets <code>VITE_PROXY_TARGET=http://127.0.0.1:&lt;port&gt;</code> for Vite. Always read the printed <code>[READY]</code> URLs rather than assuming port <code>8000</code>.</div>'
+        + '<div class="callout"><strong>Dynamic Port Handling</strong><code>start.bat</code> probes ports <code>8000</code> through <code>8019</code> using <code>socket.bind()</code> (automatically skipping occupied and Windows-reserved <code>WinError 10013</code> ports), then inherits <code>VITE_PROXY_TARGET=http://127.0.0.1:&lt;port&gt;</code> cleanly into Vite. Always read the printed <code>[READY]</code> URLs rather than assuming port <code>8000</code>.</div>'
         "<h2>Verify Backend Health</h2>"
         + code_block("curl http://127.0.0.1:8000/api/health\n# Open API docs: http://127.0.0.1:8000/docs\n# Open UI:       http://localhost:5173")
         + "<h2>Manual Startup (Two Terminals)</h2>"

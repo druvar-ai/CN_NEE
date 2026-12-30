@@ -128,13 +128,26 @@ if not exist "%ROOT_DIR%\frontend\node_modules" (
     popd
 )
 
-for /f "usebackq delims=" %%P in (`"%VENV_PY%" -c "import socket; ports=range(8000,8020); p=next((x for x in ports if socket.socket().connect_ex(('127.0.0.1',x))!=0), 8000); print(p)"`) do set "NEE_BACKEND_PORT=%%P"
-if "%NEE_BACKEND_PORT%"=="" set "NEE_BACKEND_PORT=8000"
+set "PORT_FILE=%TEMP%\nee_backend_port_%RANDOM%.txt"
+"%VENV_PY%" "%ROOT_DIR%\scripts\find_free_port.py" 8000 8019 > "%PORT_FILE%"
+if errorlevel 1 (
+    del "%PORT_FILE%" >nul 2>nul
+    echo [ERROR] Could not bind any free backend port in range 8000-8019.
+    echo Check for Windows reserved ports with: netsh interface ipv4 show excludedportrange protocol=tcp
+    exit /b 1
+)
+set /p NEE_BACKEND_PORT=<"%PORT_FILE%"
+del "%PORT_FILE%" >nul 2>nul
+if not defined NEE_BACKEND_PORT (
+    echo [ERROR] Port discovery did not return a valid port.
+    exit /b 1
+)
 
+set "VITE_PROXY_TARGET=http://127.0.0.1:%NEE_BACKEND_PORT%"
 echo [4/4] Starting Backend (http://127.0.0.1:%NEE_BACKEND_PORT%) and Frontend (http://localhost:5173)...
-start "NEE Backend (FastAPI)" cmd /k "cd /d ""%ROOT_DIR%\backend"" && "".venv\Scripts\python.exe"" -m uvicorn app.main:app --host 127.0.0.1 --port %NEE_BACKEND_PORT%"
-timeout /t 3 /nobreak >nul
-start "NEE Frontend (Vite)" cmd /k "cd /d ""%ROOT_DIR%\frontend"" && set VITE_PROXY_TARGET=http://127.0.0.1:%NEE_BACKEND_PORT% && npm run dev"
+start "NEE Backend (FastAPI)" /D "%ROOT_DIR%\backend" cmd /k ".venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port %NEE_BACKEND_PORT%"
+ping -n 4 127.0.0.1 >nul
+start "NEE Frontend (Vite)" /D "%ROOT_DIR%\frontend" cmd /k "npm run dev"
 
 echo.
 echo [READY] NEE Backend API:  http://127.0.0.1:%NEE_BACKEND_PORT%/docs

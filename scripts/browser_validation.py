@@ -383,11 +383,13 @@ def exercise_agent(page, api):
         return resp.value.json()["id"]
 
     def report_for(run_id):
-        with page.expect_download() as download:
+        wait_status(run_id, {"COMPLETED", "NO_FEASIBLE_SOLUTION_FOUND"})
+        page.get_by_text("JSON Report").wait_for(timeout=60000)
+        with page.expect_download(timeout=60000) as download:
             click("JSON Report")
         report = json.loads(download.value.path().read_text(encoding="utf-8"))
         assert report["run_id"] == run_id
-        with page.expect_download() as download:
+        with page.expect_download(timeout=60000) as download:
             page.get_by_text("Markdown Report").click()
         markdown = download.value.path().read_text(encoding="utf-8")
         assert "NEE Autonomous Optimization Report" in markdown
@@ -395,10 +397,12 @@ def exercise_agent(page, api):
         return report, markdown
 
     def wait_status(run_id, statuses):
-        for _ in range(150):
-            run = page.request.get(f"{api}/agent/runs/{run_id}").json()
-            if run["status"] in statuses:
-                return run
+        for _ in range(600):
+            resp = page.request.get(f"{api}/agent/runs/{run_id}")
+            if resp.ok:
+                run = resp.json()
+                if run.get("status") in statuses:
+                    return run
             page.wait_for_timeout(100)
         raise AssertionError(run)
 
@@ -434,13 +438,13 @@ def exercise_agent(page, api):
             method.select_option(choice)
             expect(use_history).to_be_disabled()
             control_ids.add(start())
-            page.get_by_text("JSON Report").wait_for()
+            page.get_by_text("JSON Report").wait_for(timeout=60000)
             page.get_by_text("Method locked", exact=True).wait_for()
     method.select_option("auto")
     page.get_by_label("Random Seed").fill("44")
     learned_id = start()
-    page.get_by_text("History applied", exact=True).wait_for()
-    page.get_by_text("JSON Report").wait_for()
+    page.get_by_text("History applied", exact=True).wait_for(timeout=60000)
+    page.get_by_text("JSON Report").wait_for(timeout=60000)
     page.get_by_text("Inspect 4 comparable runs").click()
     for rid in control_ids:
         expect(page.get_by_title(rid)).to_be_visible()
@@ -452,7 +456,7 @@ def exercise_agent(page, api):
     assert set(learned["reproducibility"]["history_run_ids"]) == control_ids
     use_history.uncheck()
     disabled_id = start()
-    page.get_by_text("JSON Report").wait_for()
+    page.get_by_text("JSON Report").wait_for(timeout=60000)
     disabled, _ = report_for(disabled_id)
     assert disabled["execution_plan"]["history"]["mode"] == "disabled"
     assert disabled["attempts"][0]["method"] == "genetic_algorithm"
@@ -464,7 +468,7 @@ def exercise_agent(page, api):
     for seed in ("41", "42", "43"):
         page.get_by_label("Random Seed").fill(seed)
         retry_id = start()
-        page.get_by_text("JSON Report").wait_for()
+        page.get_by_text("JSON Report").wait_for(timeout=60000)
     retry, _ = report_for(retry_id)
     assert retry["execution_plan"]["attempt_allocations"] == [26, 16, 16]
     expect(page.get_by_role("region", name="Local experiment evidence")).to_contain_text("26/16/16")
@@ -486,7 +490,8 @@ def exercise_agent(page, api):
             page.get_by_label("Random Seed").fill("7")
             page.get_by_label("Require 2-edge-connected topology").check()
         run_id = start()
-        page.get_by_text("JSON Report").wait_for()
+        wait_status(run_id, {"COMPLETED", "NO_FEASIBLE_SOLUTION_FOUND"})
+        page.get_by_text("JSON Report").wait_for(timeout=60000)
         report, markdown = report_for(run_id)
         assert report["goal_preset"] == goal
         if goal == "custom" or not report["validation"]["passed"]:

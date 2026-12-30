@@ -79,7 +79,7 @@ git clone https://github.com/druvar-ai/CN_NEE.git
 cd CN_NEE
 start.bat
 ```
-`start.bat` creates `.env` from `.env.example` if absent, locates/creates a Python **3.12** `backend\.venv`, installs dependencies, probes free backend ports **`8000–8019`** dynamically, sets `VITE_PROXY_TARGET`, and starts both services:
+`start.bat` creates `.env` from `.env.example` if absent, locates/creates a Python **3.12** `backend\.venv`, probes ports **`8000–8019`** via actual `socket.bind()` (automatically skipping occupied and Windows-reserved `WinError 10013` ports), inherits `VITE_PROXY_TARGET` cleanly into Vite with no trailing whitespace, and handles repository paths containing spaces.
 - **Backend API & Swagger:** `http://127.0.0.1:<port>/docs` (typically `8000`–`8019`; read the printed `[READY]` line)
 - **Frontend UI:** `http://localhost:5173`
 

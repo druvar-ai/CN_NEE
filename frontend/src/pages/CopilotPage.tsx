@@ -174,8 +174,10 @@ export function CopilotPage({ topology }: CopilotPageProps) {
       const a = document.createElement('a');
       a.href = url;
       a.download = `nee_agent_report_${activeRun.id.slice(0, 8)}.json`;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Report download failed');
     }
