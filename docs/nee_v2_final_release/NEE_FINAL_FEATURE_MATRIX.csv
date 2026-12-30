@@ -1,0 +1,12 @@
+Subsystem,Feature,Status,Verification
+Core Networking,CRUD validation analysis centralities λ2 min-cut,COMPLETE,pytest 65/65 + Chrome E2E
+Simulation & Failures,shortest_latency ecmp capacity_aware + 8 failure types,COMPLETE,pytest 65/65 + Chrome E2E
+Optimization,GA Greedy Random + fixed mutation weights + exact accounting,COMPLETE,pytest 65/65 + 750-run bench
+Autonomous Agent,17-state AgentOrchestrator + independent ResultValidator,COMPLETE,pytest 65/65 + Chrome E2E
+Historical Intelligence,Offline case-based paired_cases_v1 + HistoryEvidence.tsx,COMPLETE,pytest + E2E + 150-pair ablation
+Natural-Language AI,Offline parser + preview/confirm + prompt-injection guard + optional LLM,COMPLETE,pytest + NL Chrome screenshot
+Security & Auth,Argon2id + opaque DB sessions + RBAC + rate limit + headers + fail-closed,COMPLETE,pytest 65/65
+Database Migrations,Additive backup-first migrator + schema_versions,COMPLETE,pytest 65/65
+Deployment & CI,Docker Compose + Nginx + GitHub Actions CI + start.bat,COMPLETE,compose config + YAML valid
+Scientific Benchmark,750 held-out runs + 24-run frozen history corpus,COMPLETE,750/750 accounted
+Presentation & Demo,9-slide PPTX + real screenshots + demo guide + viva Q&A,COMPLETE,Artifact verified

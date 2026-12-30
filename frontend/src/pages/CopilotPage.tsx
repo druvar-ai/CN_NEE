@@ -10,6 +10,7 @@ import {
   Square,
 } from 'lucide-react';
 import { HistoryEvidence } from '../components/HistoryEvidence';
+import { NaturalLanguagePanel } from '../components/NaturalLanguagePanel';
 import { TopologyGraph } from '../components/TopologyGraph';
 import { api } from '../services/api';
 import type {
@@ -247,6 +248,18 @@ export function CopilotPage({ topology }: CopilotPageProps) {
           {error}
         </div>
       )}
+
+      <NaturalLanguagePanel
+        topologyId={topology.id}
+        activeRunId={activeRun?.id ?? null}
+        onAgentRunStarted={(run) => {
+          setActiveRun(run);
+          setSteps([]);
+          setAttempts([]);
+          setResult(null);
+          refreshHistory();
+        }}
+      />
 
       {/* Config + Preview */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">

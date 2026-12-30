@@ -1,0 +1,17 @@
+Criterion,Status,Evidence
+Core networking features operational,PASS,pytest 65/65 + Chrome E2E 10/10
+Autonomous agent & historical intelligence operational,PASS,pytest + E2E + 750-run benchmark
+Offline natural-language interface & preview/confirm,PASS,test_phase5_nl_interface.py + copilot_nl_preview.png
+Optional LLM safe fallback & prompt-injection guard,PASS,test_phase5_nl_interface.py
+Argon2id auth RBAC fail-closed remote mode & rate limiting,PASS,test_phase6_security.py
+Additive DB migrations preserve records with backup,PASS,test_additive_migration_preserves_existing_db_and_creates_backup
+Backend pytest suite,PASS,65 passed 0 failed 1 warning
+Frontend TypeScript Vitest & Vite build,PASS,tsc 0 errors Vitest 5/5 build OK
+Real Chrome Playwright E2E (10/10 views),PASS,scripts/browser_validation.py exit 0
+Production npm audit (--omit=dev),PASS,0 vulnerabilities
+Historical benchmark artifacts unchanged,PASS,6/6 SHA-256 MATCH
+750-run final held-out scientific benchmark,PASS,experiments/nee_v2_final/ 750/750 accounted
+Docker Compose & CI workflow config valid,PASS,compose config exit 0 + YAML valid
+Final PPTX & faculty demo & viva docs complete,PASS,presentation/NEE_Final_Project_Presentation.pptx
+Live external paid LLM API call,NOT APPLICABLE,Optional opt-in only; offline-first default
+Docker image build/run execution on host,BLOCKED (Deferred),Config validated; container build not run during benchmark

@@ -599,6 +599,32 @@ export interface AgentValidationEvidence {
   checks: Record<string, unknown>;
 }
 
+export interface NLProviderStatus {
+  configured_provider: string;
+  offline_mode: boolean;
+  external_data_opt_in: boolean;
+  model: string | null;
+  ready: boolean;
+  note: string;
+}
+
+export interface NLParseResponse {
+  intent: string;
+  raw_text: string;
+  interpretation_source: string;
+  extracted_parameters: Record<string, unknown>;
+  proposed_agent_request: Record<string, unknown> | null;
+  proposed_operation: Record<string, unknown> | null;
+  missing_fields: string[];
+  ambiguities: string[];
+  unsupported_requirements: string[];
+  validation_errors: string[];
+  warnings: string[];
+  security_blocked: boolean;
+  confirmation_required: boolean;
+  summary: string;
+}
+
 export interface AgentResult {
   original_topology?: AgentResult['optimized_topology'];
   run_id: string;

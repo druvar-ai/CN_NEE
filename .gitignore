@@ -15,16 +15,19 @@ venv/
 .coverage
 htmlcov/
 
-# Environment & Local DB
+# Environment, Secrets & Local DB
 .env
 .env.*
 !.env.example
 !backend/.env.example
 backend/.env
 frontend/.env
+*.pem
+*.key
 *.db
 *.db-wal
 *.db-shm
+*.backup-*.db
 *.sqlite
 *.sqlite3
 
@@ -49,6 +52,7 @@ ms-playwright/
 *.log
 *.tmp
 *.bak
+experiments/**/_temp_*.db
 
 # IDE / OS
 .vscode/

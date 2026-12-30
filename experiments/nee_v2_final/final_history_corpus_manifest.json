@@ -1,0 +1,251 @@
+{
+  "generated_at_utc": "2026-12-30T14:17:16.161231+00:00",
+  "corpus_topologies": 6,
+  "corpus_runs": 24,
+  "corpus_note": "Bandwidth-scaled distinct fingerprints (0 overlap with held-out 30 topologies).",
+  "run_ids": [
+    "13283e71-91e2-431f-9c6b-db66ca81eef1",
+    "a3ab5e7b-4cd5-4011-b3c5-10264610c783",
+    "5f809da2-631e-45f2-80a3-7e5a46b9f8e0",
+    "35584a86-20de-4601-8965-42c0037db1d8",
+    "66d8a4f3-b5bc-42bf-b38c-0bcd00b0b3f2",
+    "06ea1055-b200-4f57-b3d9-ab7f4473fdd7",
+    "fbce838d-b6f8-4327-9c57-11e9a206f4f3",
+    "a7f11dea-8464-474e-b8b7-7cfb8a9b527f",
+    "eac4291c-07d0-4445-90a4-08393f1c3bb0",
+    "c298250b-7474-4e56-89f5-d0c79b276710",
+    "98133dee-30a5-45bc-bcb7-53e23c653219",
+    "8a7d9cc9-280e-410b-a7a8-15e7049b806c",
+    "fa71179d-526d-4f32-8435-0732ea13d61d",
+    "d867c0fb-916e-4074-baf7-6789832b0c7b",
+    "a9d789b0-61e6-44e2-9db6-55a342194761",
+    "42516f66-a8e9-41cc-b53b-f5d31d0a2de7",
+    "801816a0-68f7-489b-aa42-b607203f3244",
+    "10a4d325-3fcc-4bc5-9421-f61c3bf89e16",
+    "d46f9170-c52b-4b32-ac1c-c2c01b5e3e32",
+    "3691f75d-8c19-4262-89c0-36ae3e9f00a9",
+    "70a0692d-1178-4bf3-b625-ae2a5974c11c",
+    "cd41bca7-7ffe-49a0-970e-0f82610fd2bc",
+    "b9bb7cbe-bae3-4a63-8f31-5206822be746",
+    "d82b013c-e302-4d32-9bc2-a925b5b87955"
+  ],
+  "runs": [
+    {
+      "run_id": "13283e71-91e2-431f-9c6b-db66ca81eef1",
+      "category": "campus",
+      "topology_id": "hist_campus_1",
+      "method": "greedy",
+      "seed": 401,
+      "feasible": true,
+      "final_fitness": 0.8499
+    },
+    {
+      "run_id": "a3ab5e7b-4cd5-4011-b3c5-10264610c783",
+      "category": "campus",
+      "topology_id": "hist_campus_1",
+      "method": "greedy",
+      "seed": 402,
+      "feasible": true,
+      "final_fitness": 0.8536
+    },
+    {
+      "run_id": "5f809da2-631e-45f2-80a3-7e5a46b9f8e0",
+      "category": "campus",
+      "topology_id": "hist_campus_1",
+      "method": "genetic_algorithm",
+      "seed": 401,
+      "feasible": true,
+      "final_fitness": 0.8571
+    },
+    {
+      "run_id": "35584a86-20de-4601-8965-42c0037db1d8",
+      "category": "campus",
+      "topology_id": "hist_campus_1",
+      "method": "genetic_algorithm",
+      "seed": 402,
+      "feasible": true,
+      "final_fitness": 0.8032
+    },
+    {
+      "run_id": "66d8a4f3-b5bc-42bf-b38c-0bcd00b0b3f2",
+      "category": "campus",
+      "topology_id": "hist_campus_2",
+      "method": "greedy",
+      "seed": 401,
+      "feasible": true,
+      "final_fitness": 0.8285
+    },
+    {
+      "run_id": "06ea1055-b200-4f57-b3d9-ab7f4473fdd7",
+      "category": "campus",
+      "topology_id": "hist_campus_2",
+      "method": "greedy",
+      "seed": 402,
+      "feasible": true,
+      "final_fitness": 0.8294
+    },
+    {
+      "run_id": "fbce838d-b6f8-4327-9c57-11e9a206f4f3",
+      "category": "campus",
+      "topology_id": "hist_campus_2",
+      "method": "genetic_algorithm",
+      "seed": 401,
+      "feasible": true,
+      "final_fitness": 0.7101
+    },
+    {
+      "run_id": "a7f11dea-8464-474e-b8b7-7cfb8a9b527f",
+      "category": "campus",
+      "topology_id": "hist_campus_2",
+      "method": "genetic_algorithm",
+      "seed": 402,
+      "feasible": true,
+      "final_fitness": 0.7548
+    },
+    {
+      "run_id": "eac4291c-07d0-4445-90a4-08393f1c3bb0",
+      "category": "enterprise",
+      "topology_id": "hist_enterprise_1",
+      "method": "greedy",
+      "seed": 401,
+      "feasible": true,
+      "final_fitness": 0.8611
+    },
+    {
+      "run_id": "c298250b-7474-4e56-89f5-d0c79b276710",
+      "category": "enterprise",
+      "topology_id": "hist_enterprise_1",
+      "method": "greedy",
+      "seed": 402,
+      "feasible": true,
+      "final_fitness": 0.8659
+    },
+    {
+      "run_id": "98133dee-30a5-45bc-bcb7-53e23c653219",
+      "category": "enterprise",
+      "topology_id": "hist_enterprise_1",
+      "method": "genetic_algorithm",
+      "seed": 401,
+      "feasible": true,
+      "final_fitness": 0.8645
+    },
+    {
+      "run_id": "8a7d9cc9-280e-410b-a7a8-15e7049b806c",
+      "category": "enterprise",
+      "topology_id": "hist_enterprise_1",
+      "method": "genetic_algorithm",
+      "seed": 402,
+      "feasible": true,
+      "final_fitness": 0.8335
+    },
+    {
+      "run_id": "fa71179d-526d-4f32-8435-0732ea13d61d",
+      "category": "enterprise",
+      "topology_id": "hist_enterprise_2",
+      "method": "greedy",
+      "seed": 401,
+      "feasible": true,
+      "final_fitness": 0.7779
+    },
+    {
+      "run_id": "d867c0fb-916e-4074-baf7-6789832b0c7b",
+      "category": "enterprise",
+      "topology_id": "hist_enterprise_2",
+      "method": "greedy",
+      "seed": 402,
+      "feasible": true,
+      "final_fitness": 0.7464
+    },
+    {
+      "run_id": "a9d789b0-61e6-44e2-9db6-55a342194761",
+      "category": "enterprise",
+      "topology_id": "hist_enterprise_2",
+      "method": "genetic_algorithm",
+      "seed": 401,
+      "feasible": true,
+      "final_fitness": 0.7839
+    },
+    {
+      "run_id": "42516f66-a8e9-41cc-b53b-f5d31d0a2de7",
+      "category": "enterprise",
+      "topology_id": "hist_enterprise_2",
+      "method": "genetic_algorithm",
+      "seed": 402,
+      "feasible": false,
+      "final_fitness": 0.1726
+    },
+    {
+      "run_id": "801816a0-68f7-489b-aa42-b607203f3244",
+      "category": "datacenter",
+      "topology_id": "hist_datacenter_1",
+      "method": "greedy",
+      "seed": 401,
+      "feasible": true,
+      "final_fitness": 0.6433
+    },
+    {
+      "run_id": "10a4d325-3fcc-4bc5-9421-f61c3bf89e16",
+      "category": "datacenter",
+      "topology_id": "hist_datacenter_1",
+      "method": "greedy",
+      "seed": 402,
+      "feasible": true,
+      "final_fitness": 0.7449
+    },
+    {
+      "run_id": "d46f9170-c52b-4b32-ac1c-c2c01b5e3e32",
+      "category": "datacenter",
+      "topology_id": "hist_datacenter_1",
+      "method": "genetic_algorithm",
+      "seed": 401,
+      "feasible": true,
+      "final_fitness": 0.7
+    },
+    {
+      "run_id": "3691f75d-8c19-4262-89c0-36ae3e9f00a9",
+      "category": "datacenter",
+      "topology_id": "hist_datacenter_1",
+      "method": "genetic_algorithm",
+      "seed": 402,
+      "feasible": true,
+      "final_fitness": 0.734
+    },
+    {
+      "run_id": "70a0692d-1178-4bf3-b625-ae2a5974c11c",
+      "category": "datacenter",
+      "topology_id": "hist_datacenter_2",
+      "method": "greedy",
+      "seed": 401,
+      "feasible": true,
+      "final_fitness": 0.6864
+    },
+    {
+      "run_id": "cd41bca7-7ffe-49a0-970e-0f82610fd2bc",
+      "category": "datacenter",
+      "topology_id": "hist_datacenter_2",
+      "method": "greedy",
+      "seed": 402,
+      "feasible": false,
+      "final_fitness": 0.1675
+    },
+    {
+      "run_id": "b9bb7cbe-bae3-4a63-8f31-5206822be746",
+      "category": "datacenter",
+      "topology_id": "hist_datacenter_2",
+      "method": "genetic_algorithm",
+      "seed": 401,
+      "feasible": false,
+      "final_fitness": 0.1549
+    },
+    {
+      "run_id": "d82b013c-e302-4d32-9bc2-a925b5b87955",
+      "category": "datacenter",
+      "topology_id": "hist_datacenter_2",
+      "method": "genetic_algorithm",
+      "seed": 402,
+      "feasible": true,
+      "final_fitness": 0.6728
+    }
+  ],
+  "overlap_with_heldout": false
+}

@@ -7,6 +7,8 @@ import type {
   AgentRunSummary,
   AgentStep,
   BenchmarkComparisonReport,
+  NLParseResponse,
+  NLProviderStatus,
   ComparisonJob,
   Experiment,
   FailureLabReport,
@@ -235,4 +237,23 @@ export const api = {
   getAgentResult: (runId: string) => request<AgentResult>(`/agent/runs/${runId}/result`),
   getAgentReportJson: (runId: string) => request<Record<string, unknown>>(`/agent/runs/${runId}/report?format=json`),
   getAgentReportMarkdownUrl: (runId: string) => `${API_BASE}/agent/runs/${runId}/report?format=markdown`,
+
+  getNLStatus: () => request<NLProviderStatus>('/agent/nl/status'),
+  parseNLCommand: (payload: { text: string; topology_id?: string | null; run_id?: string | null; use_llm?: boolean }) =>
+    request<NLParseResponse>('/agent/nl/parse', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  executeNLCommand: (payload: {
+    intent: string;
+    confirmed: boolean;
+    topology_id?: string | null;
+    run_id?: string | null;
+    agent_request?: Record<string, unknown> | null;
+    operation_params?: Record<string, unknown>;
+  }) =>
+    request<AgentRun | Record<string, unknown>>('/agent/nl/execute', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
 };

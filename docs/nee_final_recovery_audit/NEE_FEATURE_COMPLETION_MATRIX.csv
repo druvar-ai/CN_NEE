@@ -1,0 +1,14 @@
+Subsystem,Feature,Source Location,Implementation Status,Test Coverage,Browser E2E Verified,Attribution,Remaining Work
+Topology Management,CRUD + Import/Export + Validation,backend/app/api/topology_routes.py; topology_manager.py,Fully implemented and verified,Yes,Yes,Pre-Astra,None
+Network Analysis,Centrality APs bridges λ2 min-cut alt paths,backend/app/services/network_analyzer.py,Fully implemented and verified,Yes,Yes,Pre-Astra,None
+Traffic Simulation,shortest_latency ecmp capacity_aware flow sim,backend/app/services/simulation_engine.py,Fully implemented and verified,Yes,Yes,Pre-Astra + Astra 3.5,None (non-packet disclaimer documented)
+Failure Lab,8 failure types + systematic single-link sweep,backend/app/services/failure_engine.py; FailureLabPage.tsx,Fully implemented and verified,Yes,Yes,Pre-Astra + Astra 3.5,None
+Optimization,GA Greedy Random + fixed mutation weights,backend/app/services/evolution_engine.py,Fully implemented and verified,Yes,Yes,Pre-Astra + Astra 3.5,Optional NSGA-II wiring
+Execution Engine,BoundedJobExecutor + cancel + restart recovery,backend/app/services/job_executor.py,Fully implemented and verified,Yes,Yes,Pre-Astra + Astra 3.5,Single-process only
+Async Comparison,/api/optimization/compare/jobs + sync guard,backend/app/api/optimization_routes.py; ComparisonPage.tsx,Fully implemented and verified,Yes,Yes,Pre-Astra + Astra 3.5,None
+Autonomous Agent,17-state AgentOrchestrator + 10 modules,backend/app/services/agent/,Fully implemented and verified,Yes,Yes,Pre-Astra + Astra 3.5,None
+Exact Call Accounting,1 unit = 1 FitnessEngine.evaluate call,backend/app/services/agent/orchestrator.py; evolution_engine.py,Fully implemented and verified,Yes (16 tests),Yes,Confirmed Astra (Phase 3.5),None
+Historical Learning,Offline deterministic case-based policy (paired_cases_v1),backend/app/services/agent/history.py; HistoryEvidence.tsx,Fully implemented and verified,Yes (6 tests),Yes,Confirmed Astra (Phase 4),Evaluate on unseen multi-topology suite
+Natural Language / LLM,Chat UI / intent parser / tool-calling adapter,None,Not implemented,No,No,Not started (Phase 5),Implement optional offline-safe Phase 5
+Security / Auth,RBAC / Auth / Rate limiting / Docker / CI,None,Not implemented,No,No,Not started (Phase 6),Add only if deploying beyond localhost
+Scientific Benchmarks,30-topo 450-run historical + smoke suites,experiments/*,Historical verified; Phase 2/3/4 smoke verified,Yes,N/A,Pre-Astra + Astra 4,Optional full 30-topo re-run under corrected weights

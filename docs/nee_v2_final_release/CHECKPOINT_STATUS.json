@@ -1,0 +1,12 @@
+{
+  "base_revision": "e878f49988c5deb19227408b7ab13a057174cf22",
+  "checkpoints": {
+    "A_baseline": "done",
+    "B_phase5_nl": "done",
+    "C_phase6_security": "done",
+    "D_phase7_benchmark": "done",
+    "EF_tests_browser": "done",
+    "G_clean_install": "done",
+    "HI_docs_release": "done"
+  }
+}

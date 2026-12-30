@@ -1,0 +1,35 @@
+{
+  "final_release_status": "PASSED",
+  "repository_root": "D:\\coding\\clg\\CN_NEE",
+  "initial_git_revision": "e878f49988c5deb19227408b7ab13a057174cf22",
+  "overall_weighted_completion_pct": 95.1,
+  "remaining_pct": 4.9,
+  "ai_maturity_level": 4,
+  "tests": {
+    "backend_pytest": {"exit_code": 0, "passed": 65, "failed": 0, "warnings": 1},
+    "frontend_tsc": {"exit_code": 0},
+    "frontend_vitest": {"exit_code": 0, "files": 2, "passed": 5, "failed": 0},
+    "frontend_build": {"exit_code": 0},
+    "playwright_chrome_e2e": {"exit_code": 0, "views": "10/10"}
+  },
+  "security": {
+    "npm_audit_prod": 0,
+    "npm_audit_dev_only": 8,
+    "auth_mode": "optional Argon2id + DB opaque sessions + RBAC (fail-closed remote)"
+  },
+  "benchmark": {
+    "directory": "experiments/nee_v2_final/",
+    "heldout_runs": 750,
+    "frozen_history_runs": 24,
+    "overall_means": {
+      "greedy": 0.7833,
+      "genetic_algorithm": 0.7657,
+      "agent_with_history": 0.6964,
+      "agent_no_history": 0.6956,
+      "random_search": 0.5407
+    },
+    "ablation": {"pairs": 150, "used_cases": 120, "strategy_changed": 10, "mean_delta": 0.0008}
+  },
+  "historical_artifacts_unchanged": true,
+  "presentation_path": "presentation/NEE_Final_Project_Presentation.pptx"
+}

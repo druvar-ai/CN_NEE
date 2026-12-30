@@ -1,0 +1,32 @@
+{
+  "generated_at_utc": "2026-12-30T14:31:54.976803+00:00",
+  "git_revision": "e878f49988c5deb19227408b7ab13a057174cf22",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.14",
+  "evaluation_budget": 100,
+  "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305
+  ],
+  "configs": [
+    "greedy",
+    "genetic_algorithm",
+    "random_search",
+    "agent_no_history",
+    "agent_with_history"
+  ],
+  "total_heldout_runs": 750,
+  "frozen_history_corpus_runs": 24,
+  "bootstrap_resamples": 10000,
+  "artifacts_sha256": {
+    "final_history_ablation.csv": "70d6590063696e65163cde62d16f6fce82975e2a34a65629d24534e71c51c5bf",
+    "final_history_corpus_manifest.json": "da027cf538677a840133e49d8d96ec7ca65b89e6802de1dbffea1164184c4295",
+    "final_runs.csv": "873f5620a4955b0ace0cd3c46ff4328a701fd4624d54fbf15503c8772592ef60",
+    "final_summary.csv": "2152ae392a5153524230d10bc17f6b3500d85374dd734c1d2c62ec563be1123e",
+    "final_topology_aggregates.csv": "cdf7582c2a7251d160c3a045747984eb42b2f8ad4b7194924ad29cbd10630233",
+    "final_topology_manifest.csv": "9c80095f05c575c22889ec5500644306fb75553f13e2dcb424cad1314161c7ef"
+  }
+}

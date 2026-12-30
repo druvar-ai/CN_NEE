@@ -1,0 +1,33 @@
+{
+  "audit_status": "COMPLETED",
+  "repository_root": "D:\\coding\\clg\\CN_NEE",
+  "git_branch": "main",
+  "git_commit": "e878f49988c5deb19227408b7ab13a057174cf22",
+  "working_tree_clean_before_audit": true,
+  "tracked_files": 181,
+  "confirmed_astra_work": [
+    "Phase 3.5 verification, exact fitness-call accounting, budget/reference/cache/deadline/export hardening (16 tests)",
+    "Phase 4 offline deterministic case-based historical learning policy paired_cases_v1 (history.py, HistoryEvidence.tsx, 6 tests, 21-run smoke)"
+  ],
+  "partially_completed_astra_work": [],
+  "not_implemented": [
+    "Phase 5 natural-language goal parser / optional LLM tool-calling wrapper",
+    "Phase 6 auth / RBAC / rate limiting / Docker / CI/CD",
+    "Full 30-topology re-benchmark under corrected weights & exact call accounting"
+  ],
+  "ai_maturity_level": 4,
+  "ai_maturity_label": "Level 4: Adaptive autonomous decision-support agent with offline deterministic case-based learning",
+  "weighted_completion_pct": 80.28,
+  "remaining_pct": 19.72,
+  "test_results": {
+    "backend_pytest": {"exit_code": 0, "passed": 54, "failed": 0, "warnings": 1, "duration_s": 42.79},
+    "frontend_tsc": {"exit_code": 0},
+    "frontend_vitest": {"exit_code": 0, "files": 2, "passed": 5, "failed": 0, "duration_s": 7.76},
+    "frontend_build": {"exit_code": 0, "duration_s": 4.47},
+    "playwright_chrome_e2e": {"exit_code": 0, "views_passed": "10/10", "browser": "Chrome 159.0.8154.113", "duration_s": 59}
+  },
+  "npm_audit": {"critical": 3, "high": 2, "moderate": 3, "total": 8, "all_in_dev_dependencies": true, "runtime_affected": 0},
+  "benchmark_integrity": "ALL_VERIFIED (6/6 historical CSVs + Phase 4 21-run smoke MATCH)",
+  "task_counts": {"P0": 0, "P1": 1, "P2": 4, "P3": 3},
+  "ready_for_final_master_prompt": true
+}

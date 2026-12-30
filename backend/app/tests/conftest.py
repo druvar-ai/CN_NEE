@@ -42,6 +42,10 @@ def db_session(tmp_path):
 
 @pytest.fixture()
 def client(db_session, tmp_path, monkeypatch):
+    from app.main import api_rate_limiter, login_rate_limiter
+
+    api_rate_limiter.reset()
+    login_rate_limiter.reset()
     # Dependency overrides alone do not isolate startup recovery or sample seeding.
     startup_engine = create_engine(f"sqlite:///{(tmp_path / 'startup.db').as_posix()}")
     monkeypatch.setattr("app.main.SessionLocal", sessionmaker(bind=startup_engine))
