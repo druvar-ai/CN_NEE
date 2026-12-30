@@ -1,0 +1,249 @@
+{
+  "name": "14 Redundant Backbone (Synthetic)",
+  "description": "6-node 3-connected backbone with dual paths between every pair of core POPs.",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "data_origin": "synthetic_manual_test_library",
+    "fixture_id": "14_redundant_backbone",
+    "category": "backbone",
+    "units": {
+      "bandwidth": "Mbps",
+      "latency": "ms",
+      "cost": "abstract cost units (USD-like)",
+      "reliability": "probability (0, 1]",
+      "packet_size": "bytes",
+      "volume": "GB"
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "POP1",
+      "name": "POP West",
+      "device_type": "Router",
+      "processing_capacity_mbps": 20000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 3200.0,
+      "x": 140.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "POP2",
+      "name": "POP North-West",
+      "device_type": "Router",
+      "processing_capacity_mbps": 20000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 3200.0,
+      "x": 320.0,
+      "y": 90.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "POP3",
+      "name": "POP South-West",
+      "device_type": "Router",
+      "processing_capacity_mbps": 20000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 3200.0,
+      "x": 320.0,
+      "y": 350.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "POP4",
+      "name": "POP North-East",
+      "device_type": "Router",
+      "processing_capacity_mbps": 20000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 3200.0,
+      "x": 580.0,
+      "y": 90.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "POP5",
+      "name": "POP South-East",
+      "device_type": "Router",
+      "processing_capacity_mbps": 20000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 3200.0,
+      "x": 580.0,
+      "y": 350.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "POP6",
+      "name": "POP East",
+      "device_type": "Router",
+      "processing_capacity_mbps": 20000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 3200.0,
+      "x": 760.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "link_id": "L1",
+      "source": "POP1",
+      "target": "POP2",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 5.0,
+      "cost": 900.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L2",
+      "source": "POP1",
+      "target": "POP3",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 5.0,
+      "cost": 900.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L3",
+      "source": "POP1",
+      "target": "POP4",
+      "bandwidth_mbps": 1500.0,
+      "latency_ms": 9.0,
+      "cost": 1100.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L4",
+      "source": "POP2",
+      "target": "POP3",
+      "bandwidth_mbps": 1500.0,
+      "latency_ms": 4.0,
+      "cost": 800.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L5",
+      "source": "POP2",
+      "target": "POP4",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 6.0,
+      "cost": 950.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L6",
+      "source": "POP3",
+      "target": "POP5",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 6.0,
+      "cost": 950.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L7",
+      "source": "POP4",
+      "target": "POP5",
+      "bandwidth_mbps": 1500.0,
+      "latency_ms": 4.0,
+      "cost": 800.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L8",
+      "source": "POP4",
+      "target": "POP6",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 5.0,
+      "cost": 900.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L9",
+      "source": "POP5",
+      "target": "POP6",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 5.0,
+      "cost": 900.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L10",
+      "source": "POP3",
+      "target": "POP6",
+      "bandwidth_mbps": 1500.0,
+      "latency_ms": 9.0,
+      "cost": 1100.0,
+      "reliability": 0.998,
+      "status": "active"
+    }
+  ],
+  "demands": [
+    {
+      "demand_id": "D1",
+      "source": "POP1",
+      "destination": "POP6",
+      "bandwidth_mbps": 900.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D2",
+      "source": "POP2",
+      "destination": "POP5",
+      "bandwidth_mbps": 700.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D3",
+      "source": "POP3",
+      "destination": "POP4",
+      "bandwidth_mbps": 600.0,
+      "priority": "medium",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "bb_dual_fail",
+      "name": "Dual Core Link Failure",
+      "scenario_type": "multi_link",
+      "config_json": {
+        "failed_links": [
+          "L1",
+          "L5"
+        ]
+      }
+    }
+  ]
+}

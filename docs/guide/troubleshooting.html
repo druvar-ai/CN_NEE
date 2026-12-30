@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Troubleshooting — NEE 2.0 Offline Guide</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script defer src="assets/search-index.js"></script>
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <button id="menuToggle" class="menu-btn" type="button" aria-label="Toggle navigation">&#9776;</button>
+    <a class="brand" href="index.html">NEE 2.0 Docs <span class="brand-badge">OFFLINE</span></a>
+    <div class="search-wrap">
+      <input id="docSearch" class="search-input" type="search" placeholder="Search documentation..." aria-label="Search documentation" autocomplete="off" />
+      <div id="searchResults" class="search-results" role="listbox"></div>
+    </div>
+    <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+  </header>
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="nav-group"><div class="nav-label">Start Here</div><a class="nav-link" href="index.html">Overview</a><a class="nav-link" href="installation.html">Installation &amp; Startup</a></div><div class="nav-group"><div class="nav-label">Using NEE</div><a class="nav-link" href="user-guide.html">User Guide (10 Views)</a><a class="nav-link" href="topology-library.html">Topology Test Library</a><a class="nav-link" href="manual-testing.html">Manual Testing Handbook</a></div><div class="nav-group"><div class="nav-label">Technical Reference</div><a class="nav-link" href="architecture.html">System Architecture</a><a class="nav-link" href="ai-agent.html">AI Agent &amp; NL Guide</a><a class="nav-link" href="api-reference.html">API Reference (52 Ops)</a></div><div class="nav-group"><div class="nav-label">Operations</div><a class="nav-link" href="security.html">Security &amp; Auth</a><a class="nav-link active" href="troubleshooting.html">Troubleshooting</a></div><div class="nav-group"><div class="nav-label">Academic</div><a class="nav-link" href="demo-viva.html">Demo &amp; Viva Guide</a><a class="nav-link" href="glossary.html">Glossary</a></div>
+    </nav>
+    <main id="main-content" class="content">
+      <h1>Troubleshooting</h1><p class="lead">Fast resolutions for common installation, startup, runtime, and environment issues.</p><div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Resolution</th></tr></thead><tbody><tr><td><strong>Python 3.12 not found</strong></td><td>Install Python 3.12 or run <code>uv python install 3.12</code>, or set <code>NEE_PYTHON_EXE</code> to your Python 3.12 binary before running <code>start.bat</code>.</td></tr><tr><td><strong>Incompatible existing .venv</strong></td><td>Remove or rename <code>backend\.venv</code> manually, then re-run <code>start.bat</code>.</td></tr><tr><td><strong>Node / npm not found</strong></td><td>Install Node.js 22+ LTS and reopen your terminal so PATH refreshes.</td></tr><tr><td><strong>Port 8000 already in use</strong></td><td><code>start.bat</code> automatically probes <code>8000–8019</code> and updates <code>VITE_PROXY_TARGET</code>. Use the printed <code>[READY]</code> URL.</td></tr><tr><td><strong>Backend API Disconnected badge</strong></td><td>Confirm the Backend terminal window is still running and test <code>GET http://127.0.0.1:&lt;port&gt;/api/health</code>.</td></tr><tr><td><strong>Docker daemon unavailable</strong></td><td>Start Docker Desktop before running <code>docker compose up --build</code>. Docker is optional for localhost demos.</td></tr><tr><td><strong>GitHub Actions queued</strong></td><td>GitHub-hosted runners occasionally queue jobs for 30+ min. This does not indicate a workflow failure; check the Actions tab in your browser.</td></tr><tr><td><strong>Optional LLM unavailable</strong></td><td>NEE runs completely offline with <code>NEE_LLM_PROVIDER=none</code>. LLM failures safely fall back to the deterministic parser.</td></tr></tbody></table></div>
+      <div class="pager"><a href="security.html">&larr; Security &amp; Auth</a><a href="demo-viva.html">Demo &amp; Viva Guide &rarr;</a></div>
+      <footer class="page-footer">
+        Network Evolution Engine (NEE 2.0) &bull; Offline HTML Documentation &bull; Works directly via <code>file://</code> without internet or backend server.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

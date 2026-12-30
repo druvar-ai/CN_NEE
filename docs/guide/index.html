@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview — NEE 2.0 Offline Guide</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script defer src="assets/search-index.js"></script>
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <button id="menuToggle" class="menu-btn" type="button" aria-label="Toggle navigation">&#9776;</button>
+    <a class="brand" href="index.html">NEE 2.0 Docs <span class="brand-badge">OFFLINE</span></a>
+    <div class="search-wrap">
+      <input id="docSearch" class="search-input" type="search" placeholder="Search documentation..." aria-label="Search documentation" autocomplete="off" />
+      <div id="searchResults" class="search-results" role="listbox"></div>
+    </div>
+    <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+  </header>
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="nav-group"><div class="nav-label">Start Here</div><a class="nav-link active" href="index.html">Overview</a><a class="nav-link" href="installation.html">Installation &amp; Startup</a></div><div class="nav-group"><div class="nav-label">Using NEE</div><a class="nav-link" href="user-guide.html">User Guide (10 Views)</a><a class="nav-link" href="topology-library.html">Topology Test Library</a><a class="nav-link" href="manual-testing.html">Manual Testing Handbook</a></div><div class="nav-group"><div class="nav-label">Technical Reference</div><a class="nav-link" href="architecture.html">System Architecture</a><a class="nav-link" href="ai-agent.html">AI Agent &amp; NL Guide</a><a class="nav-link" href="api-reference.html">API Reference (52 Ops)</a></div><div class="nav-group"><div class="nav-label">Operations</div><a class="nav-link" href="security.html">Security &amp; Auth</a><a class="nav-link" href="troubleshooting.html">Troubleshooting</a></div><div class="nav-group"><div class="nav-label">Academic</div><a class="nav-link" href="demo-viva.html">Demo &amp; Viva Guide</a><a class="nav-link" href="glossary.html">Glossary</a></div>
+    </nav>
+    <main id="main-content" class="content">
+      
+<h1>Network Evolution Engine (NEE 2.0)</h1>
+<p class="lead">An evolutionary optimization and autonomous AI decision-support platform for resilient, cost-efficient network topology design.</p>
+<div class="meta-row">
+  <span class="badge ok">Academic Release: PASSED</span>
+  <span class="badge info">Offline-First (Zero CDN)</span>
+  <span class="badge ok">pip-audit: 0 Vulns</span>
+  <span class="badge ok">npm audit: 0 Vulns</span>
+  <span class="badge warn">Docker Runtime: BLOCKED (Daemon Offline)</span>
+</div>
+<div class="callout">
+  <strong>Topology Optimization &ne; Routing Protocol</strong>
+  NEE 2.0 modifies the <em>physical/logical graph</em> (links, redundancy, bandwidth capacities) to remove single points of failure and bottlenecks. It does <strong>not</strong> replace RIP, OSPF, or BGP, and its traffic engine is a deterministic capacity-enforced graph-flow approximation (not packet-level emulation).
+</div>
+<h2>Explore the Documentation</h2>
+<div class="card-grid">
+  <a class="card" href="installation.html"><h3>Installation &amp; Startup</h3><p>Windows <code>start.bat</code>, Python 3.12, Node 22+, manual commands, and dynamic port discovery.</p></a>
+  <a class="card" href="user-guide.html"><h3>User Guide (10 Views)</h3><p>Step-by-step walkthrough of every screen, control, metric, and verified screenshot.</p></a>
+  <a class="card" href="topology-library.html"><h3>Topology Test Library</h3><p>15 validated synthetic JSON fixtures plus GraphML/GML conversion guide.</p></a>
+  <a class="card" href="manual-testing.html"><h3>Manual Testing Handbook</h3><p>Interactive pass/fail QA checklist persisted locally with JSON export.</p></a>
+  <a class="card" href="ai-agent.html"><h3>AI Agent &amp; NL Guide</h3><p>17-state autonomous orchestrator, <code>split_v1</code> vs <code>budget_aware_v2</code>, and verified NL commands.</p></a>
+  <a class="card" href="api-reference.html"><h3>API Reference</h3><p>All 52 FastAPI OpenAPI operations extracted directly from the live backend.</p></a>
+  <a class="card" href="security.html"><h3>Security &amp; Audits</h3><p>Argon2id auth, RBAC, prompt-injection defense, and zero-vulnerability audit evidence.</p></a>
+  <a class="card" href="demo-viva.html"><h3>Demo &amp; Viva Guide</h3><p>2/5/10-minute faculty demonstration scripts and 42 accurate technical Q&amp;As.</p></a>
+</div>
+<figure class="shot">
+  <img src="assets/screenshots/overview.png" alt="NEE 2.0 Overview Dashboard" />
+  <figcaption>Verified NEE 2.0 Overview Dashboard showing live topology metrics, health badge, and navigation sidebar.</figcaption>
+</figure>
+<h2>Verified Release Snapshot</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Check</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Backend <code>pytest</code></td><td><strong>65 passed, 0 failed</strong> (plus 3 new converter tests passing)</td></tr>
+    <tr><td>Frontend <code>tsc</code> / <code>vitest</code> / <code>build</code></td><td><strong>0 TS errors</strong>, <strong>5 passed</strong>, production bundle built with <code>vite v6.4.6</code></td></tr>
+    <tr><td>Real Chrome Playwright E2E</td><td><strong>10/10 views passed</strong> + full NL command-to-result flow passed (0 console/page/5xx errors)</td></tr>
+    <tr><td>Dependency security audits</td><td><code>pip-audit -r backendequirements.txt</code>: <strong>0</strong> &bull; <code>npm audit</code> (full &amp; prod): <strong>0</strong></td></tr>
+    <tr><td>Historical benchmark SHA-256</td><td><code>phase4_experiment_manifest.json</code> (6/6 OK) &bull; <code>final_experiment_manifest.json</code> (6/6 OK)</td></tr>
+  </tbody>
+</table></div>
+
+      <div class="pager"><span></span><a href="installation.html">Installation &amp; Startup &rarr;</a></div>
+      <footer class="page-footer">
+        Network Evolution Engine (NEE 2.0) &bull; Offline HTML Documentation &bull; Works directly via <code>file://</code> without internet or backend server.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security &amp; Auth — NEE 2.0 Offline Guide</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script defer src="assets/search-index.js"></script>
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <button id="menuToggle" class="menu-btn" type="button" aria-label="Toggle navigation">&#9776;</button>
+    <a class="brand" href="index.html">NEE 2.0 Docs <span class="brand-badge">OFFLINE</span></a>
+    <div class="search-wrap">
+      <input id="docSearch" class="search-input" type="search" placeholder="Search documentation..." aria-label="Search documentation" autocomplete="off" />
+      <div id="searchResults" class="search-results" role="listbox"></div>
+    </div>
+    <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+  </header>
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="nav-group"><div class="nav-label">Start Here</div><a class="nav-link" href="index.html">Overview</a><a class="nav-link" href="installation.html">Installation &amp; Startup</a></div><div class="nav-group"><div class="nav-label">Using NEE</div><a class="nav-link" href="user-guide.html">User Guide (10 Views)</a><a class="nav-link" href="topology-library.html">Topology Test Library</a><a class="nav-link" href="manual-testing.html">Manual Testing Handbook</a></div><div class="nav-group"><div class="nav-label">Technical Reference</div><a class="nav-link" href="architecture.html">System Architecture</a><a class="nav-link" href="ai-agent.html">AI Agent &amp; NL Guide</a><a class="nav-link" href="api-reference.html">API Reference (52 Ops)</a></div><div class="nav-group"><div class="nav-label">Operations</div><a class="nav-link active" href="security.html">Security &amp; Auth</a><a class="nav-link" href="troubleshooting.html">Troubleshooting</a></div><div class="nav-group"><div class="nav-label">Academic</div><a class="nav-link" href="demo-viva.html">Demo &amp; Viva Guide</a><a class="nav-link" href="glossary.html">Glossary</a></div>
+    </nav>
+    <main id="main-content" class="content">
+      <h1>Security, Authentication &amp; Audits</h1><p class="lead">Local loopback mode is the default; optional single-instance authenticated mode fails closed with Argon2id hashing and DB-backed RBAC sessions.</p><h2>Deployment Modes</h2><ul><li><strong>Local Mode (default):</strong> <code>NEE_DEPLOYMENT_MODE=local</code> binds to <code>127.0.0.1</code> for offline academic demos.</li><li><strong>Authenticated Mode:</strong> <code>NEE_DEPLOYMENT_MODE=authenticated</code> requires admin bootstrap credentials, hashes passwords with <strong>Argon2id</strong>, stores SHA-256 opaque expiring/revocable sessions in SQLite (<code>HttpOnly</code>, <code>SameSite=Lax</code>), and enforces RBAC (<code>admin</code>, <code>operator</code>, <code>viewer</code>).</li></ul><h2>Verified Dependency Audit Summary</h2><div class="table-wrap"><table><thead><tr><th>Audit</th><th>Before Patch</th><th>After Patch</th></tr></thead><tbody><tr><td><code>pip-audit -r backend\requirements.txt</code></td><td>18 advisories</td><td><strong>0 vulnerabilities</strong></td></tr><tr><td><code>npm audit --omit=dev</code></td><td>0 advisories</td><td><strong>0 vulnerabilities</strong></td></tr><tr><td><code>npm audit</code> (full incl. devDependencies)</td><td>8 advisories (3 crit, 2 high, 3 mod)</td><td><strong>0 vulnerabilities</strong></td></tr></tbody></table></div><div class="callout warn"><strong>Residual Non-Runtime Note</strong><code>pillow 13.0.0</code> (installed locally only by optional <code>python-pptx</code> slide generator, <strong>not</strong> in <code>backend/requirements.txt</code>) has an unpatched upstream advisory (<code>CVE-2026-137940</code>).</div><h2>Safety Boundaries</h2><ul><li>No secrets or API keys exposed by API endpoints or stored in <code>localStorage</code>.</li><li>Optional LLM integration defaults to <code>NEE_LLM_PROVIDER=none</code> (100% offline).</li><li>Prompt-injection attempts are blocked in Python application code, never by prompt wording alone.</li><li>Database backups use WAL-consistent online <code>sqlite3.Connection.backup()</code>.</li></ul>
+      <div class="pager"><a href="api-reference.html">&larr; API Reference (52 Ops)</a><a href="troubleshooting.html">Troubleshooting &rarr;</a></div>
+      <footer class="page-footer">
+        Network Evolution Engine (NEE 2.0) &bull; Offline HTML Documentation &bull; Works directly via <code>file://</code> without internet or backend server.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

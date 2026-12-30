@@ -1,0 +1,195 @@
+{
+  "name": "03 Ring Topology (Synthetic)",
+  "description": "5-node bidirectional ring providing 2-edge connectivity with zero bridges or SPOFs.",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "data_origin": "synthetic_manual_test_library",
+    "fixture_id": "03_ring",
+    "category": "ring",
+    "units": {
+      "bandwidth": "Mbps",
+      "latency": "ms",
+      "cost": "abstract cost units (USD-like)",
+      "reliability": "probability (0, 1]",
+      "packet_size": "bytes",
+      "volume": "GB"
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "R1",
+      "name": "Ring Router 1",
+      "device_type": "Router",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1800.0,
+      "x": 420.0,
+      "y": 70.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "R2",
+      "name": "Ring Router 2",
+      "device_type": "Router",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1800.0,
+      "x": 650.0,
+      "y": 160.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "R3",
+      "name": "Ring Router 3",
+      "device_type": "Router",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1800.0,
+      "x": 600.0,
+      "y": 360.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "R4",
+      "name": "Ring Router 4",
+      "device_type": "Router",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1800.0,
+      "x": 240.0,
+      "y": 360.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "R5",
+      "name": "Ring Router 5",
+      "device_type": "Router",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1800.0,
+      "x": 190.0,
+      "y": 160.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "link_id": "L1",
+      "source": "R1",
+      "target": "R2",
+      "bandwidth_mbps": 800.0,
+      "latency_ms": 3.0,
+      "cost": 520.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L2",
+      "source": "R2",
+      "target": "R3",
+      "bandwidth_mbps": 800.0,
+      "latency_ms": 3.0,
+      "cost": 520.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L3",
+      "source": "R3",
+      "target": "R4",
+      "bandwidth_mbps": 800.0,
+      "latency_ms": 3.0,
+      "cost": 520.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L4",
+      "source": "R4",
+      "target": "R5",
+      "bandwidth_mbps": 800.0,
+      "latency_ms": 3.0,
+      "cost": 520.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L5",
+      "source": "R5",
+      "target": "R1",
+      "bandwidth_mbps": 800.0,
+      "latency_ms": 3.0,
+      "cost": 520.0,
+      "reliability": 0.998,
+      "status": "active"
+    }
+  ],
+  "demands": [
+    {
+      "demand_id": "D1",
+      "source": "R1",
+      "destination": "R3",
+      "bandwidth_mbps": 320.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D2",
+      "source": "R2",
+      "destination": "R5",
+      "bandwidth_mbps": 280.0,
+      "priority": "medium",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D3",
+      "source": "R4",
+      "destination": "R1",
+      "bandwidth_mbps": 220.0,
+      "priority": "low",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "ring_l1_fail",
+      "name": "Single Link L1 Failure",
+      "scenario_type": "single_link",
+      "config_json": {
+        "failed_links": [
+          "L1"
+        ]
+      }
+    },
+    {
+      "scenario_id": "ring_dual_fail",
+      "name": "Dual Link Failure (Partition)",
+      "scenario_type": "multi_link",
+      "config_json": {
+        "failed_links": [
+          "L1",
+          "L3"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "name": "08 Disconnected Network (Negative Fixture)",
+  "description": "Two isolated islands with cross-island demand. Tests disconnected graph detection and validation warnings.",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "data_origin": "synthetic_manual_test_library",
+    "fixture_id": "08_disconnected_network",
+    "category": "negative_validation",
+    "units": {
+      "bandwidth": "Mbps",
+      "latency": "ms",
+      "cost": "abstract cost units (USD-like)",
+      "reliability": "probability (0, 1]",
+      "packet_size": "bytes",
+      "volume": "GB"
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "A1",
+      "name": "Island A Router 1",
+      "device_type": "Router",
+      "processing_capacity_mbps": 6000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1400.0,
+      "x": 160.0,
+      "y": 160.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "A2",
+      "name": "Island A Switch",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 4000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 900.0,
+      "x": 160.0,
+      "y": 320.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "B1",
+      "name": "Island B Router 1",
+      "device_type": "Router",
+      "processing_capacity_mbps": 6000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1400.0,
+      "x": 580.0,
+      "y": 160.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "B2",
+      "name": "Island B Server",
+      "device_type": "Server",
+      "processing_capacity_mbps": 6000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1800.0,
+      "x": 580.0,
+      "y": 320.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "link_id": "L1",
+      "source": "A1",
+      "target": "A2",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 2.0,
+      "cost": 450.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L2",
+      "source": "B1",
+      "target": "B2",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 2.0,
+      "cost": 450.0,
+      "reliability": 0.998,
+      "status": "active"
+    }
+  ],
+  "demands": [
+    {
+      "demand_id": "D1",
+      "source": "A2",
+      "destination": "B2",
+      "bandwidth_mbps": 300.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D2",
+      "source": "A1",
+      "destination": "A2",
+      "bandwidth_mbps": 150.0,
+      "priority": "low",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "disc_l1",
+      "name": "Island A Link Failure",
+      "scenario_type": "single_link",
+      "config_json": {
+        "failed_links": [
+          "L1"
+        ]
+      }
+    }
+  ]
+}

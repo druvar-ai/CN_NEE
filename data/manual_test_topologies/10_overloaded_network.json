@@ -1,0 +1,158 @@
+{
+  "name": "10 Overloaded Network (Synthetic)",
+  "description": "4-node diamond where total demand far exceeds available link bandwidth (severe congestion).",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "data_origin": "synthetic_manual_test_library",
+    "fixture_id": "10_overloaded_network",
+    "category": "congestion",
+    "units": {
+      "bandwidth": "Mbps",
+      "latency": "ms",
+      "cost": "abstract cost units (USD-like)",
+      "reliability": "probability (0, 1]",
+      "packet_size": "bytes",
+      "volume": "GB"
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "S1",
+      "name": "Source Router",
+      "device_type": "Router",
+      "processing_capacity_mbps": 10000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 2000.0,
+      "x": 140.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "U1",
+      "name": "Upper Transit",
+      "device_type": "Router",
+      "processing_capacity_mbps": 6000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1500.0,
+      "x": 420.0,
+      "y": 100.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "U2",
+      "name": "Lower Transit",
+      "device_type": "Router",
+      "processing_capacity_mbps": 6000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1500.0,
+      "x": 420.0,
+      "y": 340.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "D1",
+      "name": "Destination Server",
+      "device_type": "Server",
+      "processing_capacity_mbps": 10000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 2200.0,
+      "x": 700.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "link_id": "L1",
+      "source": "S1",
+      "target": "U1",
+      "bandwidth_mbps": 200.0,
+      "latency_ms": 3.0,
+      "cost": 350.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L2",
+      "source": "U1",
+      "target": "D1",
+      "bandwidth_mbps": 200.0,
+      "latency_ms": 3.0,
+      "cost": 350.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L3",
+      "source": "S1",
+      "target": "U2",
+      "bandwidth_mbps": 200.0,
+      "latency_ms": 4.0,
+      "cost": 350.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L4",
+      "source": "U2",
+      "target": "D1",
+      "bandwidth_mbps": 200.0,
+      "latency_ms": 4.0,
+      "cost": 350.0,
+      "reliability": 0.998,
+      "status": "active"
+    }
+  ],
+  "demands": [
+    {
+      "demand_id": "DM1",
+      "source": "S1",
+      "destination": "D1",
+      "bandwidth_mbps": 400.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "DM2",
+      "source": "S1",
+      "destination": "D1",
+      "bandwidth_mbps": 350.0,
+      "priority": "medium",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "DM3",
+      "source": "U1",
+      "destination": "U2",
+      "bandwidth_mbps": 200.0,
+      "priority": "low",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "ovl_surge",
+      "name": "1.5x Surge on Overloaded Diamond",
+      "scenario_type": "traffic_surge",
+      "config_json": {
+        "traffic_multiplier": 1.5
+      }
+    }
+  ]
+}

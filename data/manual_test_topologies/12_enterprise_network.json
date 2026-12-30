@@ -1,0 +1,345 @@
+{
+  "name": "12 Enterprise Branch Network (Synthetic)",
+  "description": "10-node HQ + 2 branch offices connected via dual WAN gateways.",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "data_origin": "synthetic_manual_test_library",
+    "fixture_id": "12_enterprise_network",
+    "category": "enterprise",
+    "units": {
+      "bandwidth": "Mbps",
+      "latency": "ms",
+      "cost": "abstract cost units (USD-like)",
+      "reliability": "probability (0, 1]",
+      "packet_size": "bytes",
+      "volume": "GB"
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "HQ_GW1",
+      "name": "HQ Edge GW1",
+      "device_type": "Gateway",
+      "processing_capacity_mbps": 15000.0,
+      "status": "active",
+      "location": "HQ",
+      "cost": 2800.0,
+      "x": 160.0,
+      "y": 120.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "HQ_GW2",
+      "name": "HQ Edge GW2",
+      "device_type": "Gateway",
+      "processing_capacity_mbps": 15000.0,
+      "status": "active",
+      "location": "HQ",
+      "cost": 2800.0,
+      "x": 160.0,
+      "y": 320.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "HQ_R1",
+      "name": "HQ Core 1",
+      "device_type": "Router",
+      "processing_capacity_mbps": 16000.0,
+      "status": "active",
+      "location": "HQ",
+      "cost": 3000.0,
+      "x": 360.0,
+      "y": 120.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "HQ_R2",
+      "name": "HQ Core 2",
+      "device_type": "Router",
+      "processing_capacity_mbps": 16000.0,
+      "status": "active",
+      "location": "HQ",
+      "cost": 3000.0,
+      "x": 360.0,
+      "y": 320.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "HQ_SW1",
+      "name": "HQ Floor 1",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "HQ",
+      "cost": 1200.0,
+      "x": 560.0,
+      "y": 90.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "HQ_SW2",
+      "name": "HQ Floor 2",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "HQ",
+      "cost": 1200.0,
+      "x": 560.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "HQ_SRV",
+      "name": "ERP Server",
+      "device_type": "Server",
+      "processing_capacity_mbps": 12000.0,
+      "status": "active",
+      "location": "HQ-DC",
+      "cost": 2600.0,
+      "x": 760.0,
+      "y": 160.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "BR1_R",
+      "name": "Branch 1 Router",
+      "device_type": "Router",
+      "processing_capacity_mbps": 6000.0,
+      "status": "active",
+      "location": "BR1",
+      "cost": 1600.0,
+      "x": 560.0,
+      "y": 370.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "BR2_R",
+      "name": "Branch 2 Router",
+      "device_type": "Router",
+      "processing_capacity_mbps": 6000.0,
+      "status": "active",
+      "location": "BR2",
+      "cost": 1600.0,
+      "x": 760.0,
+      "y": 370.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "BR2_H",
+      "name": "Branch 2 Host",
+      "device_type": "Host",
+      "processing_capacity_mbps": 2000.0,
+      "status": "active",
+      "location": "BR2",
+      "cost": 600.0,
+      "x": 900.0,
+      "y": 300.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "link_id": "L1",
+      "source": "HQ_GW1",
+      "target": "HQ_R1",
+      "bandwidth_mbps": 1500.0,
+      "latency_ms": 2.0,
+      "cost": 820.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L2",
+      "source": "HQ_GW2",
+      "target": "HQ_R2",
+      "bandwidth_mbps": 1500.0,
+      "latency_ms": 2.0,
+      "cost": 820.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L3",
+      "source": "HQ_GW1",
+      "target": "HQ_GW2",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 1.5,
+      "cost": 650.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L4",
+      "source": "HQ_R1",
+      "target": "HQ_R2",
+      "bandwidth_mbps": 1500.0,
+      "latency_ms": 1.5,
+      "cost": 780.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L5",
+      "source": "HQ_R1",
+      "target": "HQ_SW1",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 2.0,
+      "cost": 560.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L6",
+      "source": "HQ_R2",
+      "target": "HQ_SW2",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 2.0,
+      "cost": 560.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L7",
+      "source": "HQ_R1",
+      "target": "HQ_SW2",
+      "bandwidth_mbps": 800.0,
+      "latency_ms": 2.5,
+      "cost": 500.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L8",
+      "source": "HQ_SW1",
+      "target": "HQ_SRV",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 1.5,
+      "cost": 600.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L9",
+      "source": "HQ_SW2",
+      "target": "HQ_SRV",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 1.5,
+      "cost": 600.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L10",
+      "source": "HQ_R2",
+      "target": "BR1_R",
+      "bandwidth_mbps": 500.0,
+      "latency_ms": 12.0,
+      "cost": 620.0,
+      "reliability": 0.995,
+      "status": "active"
+    },
+    {
+      "link_id": "L11",
+      "source": "BR1_R",
+      "target": "BR2_R",
+      "bandwidth_mbps": 400.0,
+      "latency_ms": 8.0,
+      "cost": 540.0,
+      "reliability": 0.995,
+      "status": "active"
+    },
+    {
+      "link_id": "L12",
+      "source": "BR2_R",
+      "target": "BR2_H",
+      "bandwidth_mbps": 500.0,
+      "latency_ms": 2.0,
+      "cost": 320.0,
+      "reliability": 0.998,
+      "status": "active"
+    }
+  ],
+  "demands": [
+    {
+      "demand_id": "D1",
+      "source": "BR1_R",
+      "destination": "HQ_SRV",
+      "bandwidth_mbps": 320.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D2",
+      "source": "BR2_H",
+      "destination": "HQ_SRV",
+      "bandwidth_mbps": 280.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D3",
+      "source": "HQ_SW1",
+      "destination": "HQ_GW1",
+      "bandwidth_mbps": 400.0,
+      "priority": "medium",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D4",
+      "source": "BR2_R",
+      "destination": "HQ_GW2",
+      "bandwidth_mbps": 260.0,
+      "priority": "medium",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "ent_wan_cut",
+      "name": "WAN Uplink L10 Failure",
+      "scenario_type": "single_link",
+      "config_json": {
+        "failed_links": [
+          "L10"
+        ]
+      }
+    },
+    {
+      "scenario_id": "ent_lat_spike",
+      "name": "Branch Latency Spike",
+      "scenario_type": "latency_increase",
+      "config_json": {
+        "failed_links": [
+          "L10",
+          "L11"
+        ],
+        "latency_multiplier": 3.0
+      }
+    }
+  ]
+}

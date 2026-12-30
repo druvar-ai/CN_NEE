@@ -1,0 +1,222 @@
+{
+  "name": "05 Hierarchical Tree (Synthetic)",
+  "description": "7-node 3-tier binary tree (Root -> Agg -> Access). Every link is a bridge.",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "data_origin": "synthetic_manual_test_library",
+    "fixture_id": "05_tree",
+    "category": "tree",
+    "units": {
+      "bandwidth": "Mbps",
+      "latency": "ms",
+      "cost": "abstract cost units (USD-like)",
+      "reliability": "probability (0, 1]",
+      "packet_size": "bytes",
+      "volume": "GB"
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "ROOT",
+      "name": "Root Gateway",
+      "device_type": "Gateway",
+      "processing_capacity_mbps": 10000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 2200.0,
+      "x": 420.0,
+      "y": 60.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "A1",
+      "name": "Aggregation Left",
+      "device_type": "Router",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1600.0,
+      "x": 240.0,
+      "y": 190.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "A2",
+      "name": "Aggregation Right",
+      "device_type": "Router",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1600.0,
+      "x": 600.0,
+      "y": 190.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "SW1",
+      "name": "Access Switch 1",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 4000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 900.0,
+      "x": 120.0,
+      "y": 340.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "SW2",
+      "name": "Access Switch 2",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 4000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 900.0,
+      "x": 320.0,
+      "y": 340.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "SW3",
+      "name": "Access Switch 3",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 4000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 900.0,
+      "x": 520.0,
+      "y": 340.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "SW4",
+      "name": "Access Switch 4",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 4000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 900.0,
+      "x": 720.0,
+      "y": 340.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "link_id": "L1",
+      "source": "ROOT",
+      "target": "A1",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 2.5,
+      "cost": 550.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L2",
+      "source": "ROOT",
+      "target": "A2",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 2.5,
+      "cost": 550.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L3",
+      "source": "A1",
+      "target": "SW1",
+      "bandwidth_mbps": 500.0,
+      "latency_ms": 3.0,
+      "cost": 380.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L4",
+      "source": "A1",
+      "target": "SW2",
+      "bandwidth_mbps": 500.0,
+      "latency_ms": 3.0,
+      "cost": 380.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L5",
+      "source": "A2",
+      "target": "SW3",
+      "bandwidth_mbps": 500.0,
+      "latency_ms": 3.0,
+      "cost": 380.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L6",
+      "source": "A2",
+      "target": "SW4",
+      "bandwidth_mbps": 500.0,
+      "latency_ms": 3.0,
+      "cost": 380.0,
+      "reliability": 0.998,
+      "status": "active"
+    }
+  ],
+  "demands": [
+    {
+      "demand_id": "D1",
+      "source": "SW1",
+      "destination": "SW4",
+      "bandwidth_mbps": 260.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D2",
+      "source": "SW2",
+      "destination": "ROOT",
+      "bandwidth_mbps": 220.0,
+      "priority": "medium",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D3",
+      "source": "SW3",
+      "destination": "SW1",
+      "bandwidth_mbps": 200.0,
+      "priority": "medium",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "tree_agg_fail",
+      "name": "Aggregation A1 Failure",
+      "scenario_type": "single_node",
+      "config_json": {
+        "failed_nodes": [
+          "A1"
+        ]
+      }
+    }
+  ]
+}

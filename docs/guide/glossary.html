@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glossary — NEE 2.0 Offline Guide</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script defer src="assets/search-index.js"></script>
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <button id="menuToggle" class="menu-btn" type="button" aria-label="Toggle navigation">&#9776;</button>
+    <a class="brand" href="index.html">NEE 2.0 Docs <span class="brand-badge">OFFLINE</span></a>
+    <div class="search-wrap">
+      <input id="docSearch" class="search-input" type="search" placeholder="Search documentation..." aria-label="Search documentation" autocomplete="off" />
+      <div id="searchResults" class="search-results" role="listbox"></div>
+    </div>
+    <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+  </header>
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="nav-group"><div class="nav-label">Start Here</div><a class="nav-link" href="index.html">Overview</a><a class="nav-link" href="installation.html">Installation &amp; Startup</a></div><div class="nav-group"><div class="nav-label">Using NEE</div><a class="nav-link" href="user-guide.html">User Guide (10 Views)</a><a class="nav-link" href="topology-library.html">Topology Test Library</a><a class="nav-link" href="manual-testing.html">Manual Testing Handbook</a></div><div class="nav-group"><div class="nav-label">Technical Reference</div><a class="nav-link" href="architecture.html">System Architecture</a><a class="nav-link" href="ai-agent.html">AI Agent &amp; NL Guide</a><a class="nav-link" href="api-reference.html">API Reference (52 Ops)</a></div><div class="nav-group"><div class="nav-label">Operations</div><a class="nav-link" href="security.html">Security &amp; Auth</a><a class="nav-link" href="troubleshooting.html">Troubleshooting</a></div><div class="nav-group"><div class="nav-label">Academic</div><a class="nav-link" href="demo-viva.html">Demo &amp; Viva Guide</a><a class="nav-link active" href="glossary.html">Glossary</a></div>
+    </nav>
+    <main id="main-content" class="content">
+      <h1>Glossary</h1><p class="lead">Concise definitions of networking, optimization, and AI terminology used in NEE 2.0.</p><div class="table-wrap"><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody><tr><td><strong>Algebraic Connectivity (λ₂)</strong></td><td>Second-smallest eigenvalue of the Laplacian matrix; measures graph robustness to partitioning.</td></tr><tr><td><strong>Articulation Point (SPOF)</strong></td><td>A node whose removal disconnects the graph.</td></tr><tr><td><strong>Bridge Link</strong></td><td>A link whose removal disconnects the graph.</td></tr><tr><td><strong>Computational Budget</strong></td><td>Maximum unique FitnessEngine.evaluate calls permitted in an optimization or agent run.</td></tr><tr><td><strong>Delivery Ratio</strong></td><td>Total delivered traffic divided by total requested traffic across all demands (0.0 to 1.0).</td></tr><tr><td><strong>ECMP</strong></td><td>Equal-Cost Multi-Path routing approximation splitting flow across equal-latency shortest paths.</td></tr><tr><td><strong>Feasibility</strong></td><td>Whether a candidate topology satisfies all hard constraints (connectivity, cost ceiling, min delivery).</td></tr><tr><td><strong>Infrastructure Budget</strong></td><td>Maximum allowed capital cost (sum of node + link costs) for a candidate topology.</td></tr><tr><td><strong>paired_cases_v1</strong></td><td>Offline deterministic case-based historical retrieval policy matching prior SQLite runs.</td></tr><tr><td><strong>split_v1 / budget_aware_v2</strong></td><td>Active multi-attempt budget splitter (split_v1) vs experimental candidate (budget_aware_v2).</td></tr><tr><td><strong>WAL (Write-Ahead Logging)</strong></td><td>SQLite journaling mode improving concurrency; requires online sqlite3.Connection.backup() for safe copies.</td></tr></tbody></table></div>
+      <div class="pager"><a href="demo-viva.html">&larr; Demo &amp; Viva Guide</a><span></span></div>
+      <footer class="page-footer">
+        Network Evolution Engine (NEE 2.0) &bull; Offline HTML Documentation &bull; Works directly via <code>file://</code> without internet or backend server.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

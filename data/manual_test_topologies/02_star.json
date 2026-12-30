@@ -1,0 +1,198 @@
+{
+  "name": "02 Star Topology (Synthetic)",
+  "description": "Central core switch connected to 5 edge hosts. Single point of failure at HUB.",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "data_origin": "synthetic_manual_test_library",
+    "fixture_id": "02_star",
+    "category": "star",
+    "units": {
+      "bandwidth": "Mbps",
+      "latency": "ms",
+      "cost": "abstract cost units (USD-like)",
+      "reliability": "probability (0, 1]",
+      "packet_size": "bytes",
+      "volume": "GB"
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "HUB",
+      "name": "Central Hub Switch",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 10000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 1600.0,
+      "x": 420.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "H1",
+      "name": "Edge Host 1",
+      "device_type": "Host",
+      "processing_capacity_mbps": 2000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 600.0,
+      "x": 160.0,
+      "y": 90.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "H2",
+      "name": "Edge Host 2",
+      "device_type": "Host",
+      "processing_capacity_mbps": 2000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 600.0,
+      "x": 680.0,
+      "y": 90.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "H3",
+      "name": "Edge Host 3",
+      "device_type": "Host",
+      "processing_capacity_mbps": 2000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 600.0,
+      "x": 740.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "H4",
+      "name": "Edge Host 4",
+      "device_type": "Host",
+      "processing_capacity_mbps": 2000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 600.0,
+      "x": 680.0,
+      "y": 350.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "H5",
+      "name": "Edge Host 5",
+      "device_type": "Host",
+      "processing_capacity_mbps": 2000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 600.0,
+      "x": 160.0,
+      "y": 350.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "link_id": "L1",
+      "source": "HUB",
+      "target": "H1",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 2.0,
+      "cost": 400.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L2",
+      "source": "HUB",
+      "target": "H2",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 2.0,
+      "cost": 400.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L3",
+      "source": "HUB",
+      "target": "H3",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 2.0,
+      "cost": 400.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L4",
+      "source": "HUB",
+      "target": "H4",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 2.0,
+      "cost": 400.0,
+      "reliability": 0.998,
+      "status": "active"
+    },
+    {
+      "link_id": "L5",
+      "source": "HUB",
+      "target": "H5",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 2.0,
+      "cost": 400.0,
+      "reliability": 0.998,
+      "status": "active"
+    }
+  ],
+  "demands": [
+    {
+      "demand_id": "D1",
+      "source": "H1",
+      "destination": "H3",
+      "bandwidth_mbps": 300.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D2",
+      "source": "H2",
+      "destination": "H5",
+      "bandwidth_mbps": 250.0,
+      "priority": "medium",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D3",
+      "source": "H4",
+      "destination": "H1",
+      "bandwidth_mbps": 200.0,
+      "priority": "low",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "star_hub_fail",
+      "name": "Central Hub Failure",
+      "scenario_type": "single_node",
+      "config_json": {
+        "failed_nodes": [
+          "HUB"
+        ]
+      }
+    }
+  ]
+}

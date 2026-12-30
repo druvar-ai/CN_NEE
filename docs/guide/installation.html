@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &amp; Startup — NEE 2.0 Offline Guide</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script defer src="assets/search-index.js"></script>
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <button id="menuToggle" class="menu-btn" type="button" aria-label="Toggle navigation">&#9776;</button>
+    <a class="brand" href="index.html">NEE 2.0 Docs <span class="brand-badge">OFFLINE</span></a>
+    <div class="search-wrap">
+      <input id="docSearch" class="search-input" type="search" placeholder="Search documentation..." aria-label="Search documentation" autocomplete="off" />
+      <div id="searchResults" class="search-results" role="listbox"></div>
+    </div>
+    <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+  </header>
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="nav-group"><div class="nav-label">Start Here</div><a class="nav-link" href="index.html">Overview</a><a class="nav-link active" href="installation.html">Installation &amp; Startup</a></div><div class="nav-group"><div class="nav-label">Using NEE</div><a class="nav-link" href="user-guide.html">User Guide (10 Views)</a><a class="nav-link" href="topology-library.html">Topology Test Library</a><a class="nav-link" href="manual-testing.html">Manual Testing Handbook</a></div><div class="nav-group"><div class="nav-label">Technical Reference</div><a class="nav-link" href="architecture.html">System Architecture</a><a class="nav-link" href="ai-agent.html">AI Agent &amp; NL Guide</a><a class="nav-link" href="api-reference.html">API Reference (52 Ops)</a></div><div class="nav-group"><div class="nav-label">Operations</div><a class="nav-link" href="security.html">Security &amp; Auth</a><a class="nav-link" href="troubleshooting.html">Troubleshooting</a></div><div class="nav-group"><div class="nav-label">Academic</div><a class="nav-link" href="demo-viva.html">Demo &amp; Viva Guide</a><a class="nav-link" href="glossary.html">Glossary</a></div>
+    </nav>
+    <main id="main-content" class="content">
+      <h1>Installation &amp; Startup Guide</h1><p class="lead">Run NEE 2.0 locally on Windows 11 with zero external API keys or internet access after dependency installation.</p><h2>Supported Prerequisites</h2><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Supported Version</th><th>Notes</th></tr></thead><tbody><tr><td>Git</td><td>2.x+</td><td>For cloning the repository</td></tr><tr><td>Python</td><td><strong>3.12</strong> (strict)</td><td><code>start.bat</code> refuses to silently fall back to 3.13/3.14</td></tr><tr><td>Node.js &amp; npm</td><td><strong>22+ LTS</strong></td><td>Required by <code>jsdom@31.3.0</code> in frontend Vitest</td></tr></tbody></table></div><h2>Step-by-Step Windows Quick Start</h2><ol><li>Install Git, Python 3.12, and Node.js 22+ LTS.</li><li>Clone the repository and enter the directory:</li></ol><div class="code-block"><pre><code>git clone https://github.com/druvar-ai/CN_NEE.git
+cd CN_NEE</code></pre></div><ol start="3"><li>Launch using <code>start.bat</code> (creates <code>.env</code> if missing, verifies/creates Python 3.12 <code>backend\.venv</code>, installs dependencies, picks a free backend port in <code>8000–8019</code>, and opens backend + Vite frontend):</li></ol><div class="code-block"><pre><code>start.bat</code></pre></div><div class="callout"><strong>Dynamic Port Handling</strong><code>start.bat</code> probes ports <code>8000</code> through <code>8019</code> and binds FastAPI to the first free port, then sets <code>VITE_PROXY_TARGET=http://127.0.0.1:&lt;port&gt;</code> for Vite. Always read the printed <code>[READY]</code> URLs rather than assuming port <code>8000</code>.</div><h2>Verify Backend Health</h2><div class="code-block"><pre><code>curl http://127.0.0.1:8000/api/health
+# Open API docs: http://127.0.0.1:8000/docs
+# Open UI:       http://localhost:5173</code></pre></div><h2>Manual Startup (Two Terminals)</h2><div class="code-block"><pre><code># Terminal 1 — Backend
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000</code></pre></div><div class="code-block"><pre><code># Terminal 2 — Frontend
+cd frontend
+npm ci
+npm run dev</code></pre></div><h2>Stop &amp; Restart Safely</h2><p>Close the spawned Backend and Frontend terminal windows (or press <code>Ctrl+C</code> in each). Saved topologies, experiments, and agent runs remain persisted in SQLite (<code>data/nee.db</code>). On restart, NEE automatically marks any interrupted in-progress jobs as <code>failed</code> rather than leaving orphans.</p><h2>Optional Docker Compose Deployment</h2><div class="code-block"><pre><code>docker compose up --build
+# Frontend via Nginx: http://127.0.0.1:8080</code></pre></div><div class="callout warn"><strong>Docker Verification Status: BLOCKED</strong>Docker CLI 29.6.1 is present, but the Docker Desktop daemon was offline during final release verification. Docker is optional and <strong>not</strong> required for localhost academic demonstration.</div>
+      <div class="pager"><a href="index.html">&larr; Overview</a><a href="user-guide.html">User Guide (10 Views) &rarr;</a></div>
+      <footer class="page-footer">
+        Network Evolution Engine (NEE 2.0) &bull; Offline HTML Documentation &bull; Works directly via <code>file://</code> without internet or backend server.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

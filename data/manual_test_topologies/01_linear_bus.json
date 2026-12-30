@@ -1,0 +1,165 @@
+{
+  "name": "01 Linear Bus (Synthetic)",
+  "description": "5-node daisy-chain bus where every internal node is an articulation point and every link is a bridge.",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "data_origin": "synthetic_manual_test_library",
+    "fixture_id": "01_linear_bus",
+    "category": "bus",
+    "units": {
+      "bandwidth": "Mbps",
+      "latency": "ms",
+      "cost": "abstract cost units (USD-like)",
+      "reliability": "probability (0, 1]",
+      "packet_size": "bytes",
+      "volume": "GB"
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "N1",
+      "name": "Bus Node 1",
+      "device_type": "Host",
+      "processing_capacity_mbps": 4000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 900.0,
+      "x": 240.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "N2",
+      "name": "Bus Node 2",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 4000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 900.0,
+      "x": 400.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "N3",
+      "name": "Bus Node 3",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 4000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 900.0,
+      "x": 560.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "N4",
+      "name": "Bus Node 4",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 4000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 900.0,
+      "x": 720.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "N5",
+      "name": "Bus Node 5",
+      "device_type": "Host",
+      "processing_capacity_mbps": 4000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 900.0,
+      "x": 880.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "link_id": "L1",
+      "source": "N1",
+      "target": "N2",
+      "bandwidth_mbps": 500.0,
+      "latency_ms": 2.5,
+      "cost": 350.0,
+      "reliability": 0.996,
+      "status": "active"
+    },
+    {
+      "link_id": "L2",
+      "source": "N2",
+      "target": "N3",
+      "bandwidth_mbps": 500.0,
+      "latency_ms": 2.5,
+      "cost": 350.0,
+      "reliability": 0.996,
+      "status": "active"
+    },
+    {
+      "link_id": "L3",
+      "source": "N3",
+      "target": "N4",
+      "bandwidth_mbps": 500.0,
+      "latency_ms": 2.5,
+      "cost": 350.0,
+      "reliability": 0.996,
+      "status": "active"
+    },
+    {
+      "link_id": "L4",
+      "source": "N4",
+      "target": "N5",
+      "bandwidth_mbps": 500.0,
+      "latency_ms": 2.5,
+      "cost": 350.0,
+      "reliability": 0.996,
+      "status": "active"
+    }
+  ],
+  "demands": [
+    {
+      "demand_id": "D1",
+      "source": "N1",
+      "destination": "N5",
+      "bandwidth_mbps": 250.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D2",
+      "source": "N2",
+      "destination": "N4",
+      "bandwidth_mbps": 180.0,
+      "priority": "medium",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "bus_mid_fail",
+      "name": "Middle Link L2 Failure",
+      "scenario_type": "single_link",
+      "config_json": {
+        "failed_links": [
+          "L2"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "name": "15 Infeasible Budget Scenario (Negative Fixture)",
+  "description": "Fragile 4-node chain with severe under-capacity and an intentionally tiny budget target.",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "data_origin": "synthetic_manual_test_library",
+    "fixture_id": "15_infeasible_budget_scenario",
+    "category": "negative_validation",
+    "units": {
+      "bandwidth": "Mbps",
+      "latency": "ms",
+      "cost": "abstract cost units (USD-like)",
+      "reliability": "probability (0, 1]",
+      "packet_size": "bytes",
+      "volume": "GB"
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "G1",
+      "name": "Edge GW",
+      "device_type": "Gateway",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 2000.0,
+      "x": 120.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "R1",
+      "name": "Router 1",
+      "device_type": "Router",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 2000.0,
+      "x": 320.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "R2",
+      "name": "Router 2",
+      "device_type": "Router",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 2000.0,
+      "x": 520.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "S1",
+      "name": "Target Server",
+      "device_type": "Server",
+      "processing_capacity_mbps": 8000.0,
+      "status": "active",
+      "location": "Synthetic",
+      "cost": 2000.0,
+      "x": 720.0,
+      "y": 220.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "link_id": "L1",
+      "source": "G1",
+      "target": "R1",
+      "bandwidth_mbps": 100.0,
+      "latency_ms": 5.0,
+      "cost": 300.0,
+      "reliability": 0.995,
+      "status": "active"
+    },
+    {
+      "link_id": "L2",
+      "source": "R1",
+      "target": "R2",
+      "bandwidth_mbps": 100.0,
+      "latency_ms": 5.0,
+      "cost": 300.0,
+      "reliability": 0.995,
+      "status": "active"
+    },
+    {
+      "link_id": "L3",
+      "source": "R2",
+      "target": "S1",
+      "bandwidth_mbps": 100.0,
+      "latency_ms": 5.0,
+      "cost": 300.0,
+      "reliability": 0.995,
+      "status": "active"
+    }
+  ],
+  "demands": [
+    {
+      "demand_id": "D1",
+      "source": "G1",
+      "destination": "S1",
+      "bandwidth_mbps": 500.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "inf_l2",
+      "name": "Chain Link L2 Failure",
+      "scenario_type": "single_link",
+      "config_json": {
+        "failed_links": [
+          "L2"
+        ]
+      }
+    }
+  ]
+}

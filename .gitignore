@@ -53,6 +53,10 @@ ms-playwright/
 *.tmp
 *.bak
 experiments/**/_temp_*.db
+data/external_raw/
+data/external_converted/
+audit_tmp/
+scratch/
 
 # IDE / OS
 .vscode/

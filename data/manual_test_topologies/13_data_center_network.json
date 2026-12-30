@@ -1,0 +1,345 @@
+{
+  "name": "13 Data Center Leaf-Spine (Synthetic)",
+  "description": "10-node 2-tier leaf-spine fabric (2 spines, 4 leaves, 4 servers).",
+  "is_directed": false,
+  "is_synthetic": true,
+  "metadata_json": {
+    "data_origin": "synthetic_manual_test_library",
+    "fixture_id": "13_data_center_network",
+    "category": "datacenter",
+    "units": {
+      "bandwidth": "Mbps",
+      "latency": "ms",
+      "cost": "abstract cost units (USD-like)",
+      "reliability": "probability (0, 1]",
+      "packet_size": "bytes",
+      "volume": "GB"
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "SP1",
+      "name": "Spine 1",
+      "device_type": "Router",
+      "processing_capacity_mbps": 40000.0,
+      "status": "active",
+      "location": "Row-A",
+      "cost": 4200.0,
+      "x": 300.0,
+      "y": 90.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "SP2",
+      "name": "Spine 2",
+      "device_type": "Router",
+      "processing_capacity_mbps": 40000.0,
+      "status": "active",
+      "location": "Row-B",
+      "cost": 4200.0,
+      "x": 620.0,
+      "y": 90.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "LF1",
+      "name": "Leaf 1",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 20000.0,
+      "status": "active",
+      "location": "Rack-1",
+      "cost": 2200.0,
+      "x": 140.0,
+      "y": 240.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "LF2",
+      "name": "Leaf 2",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 20000.0,
+      "status": "active",
+      "location": "Rack-2",
+      "cost": 2200.0,
+      "x": 360.0,
+      "y": 240.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "LF3",
+      "name": "Leaf 3",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 20000.0,
+      "status": "active",
+      "location": "Rack-3",
+      "cost": 2200.0,
+      "x": 580.0,
+      "y": 240.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "LF4",
+      "name": "Leaf 4",
+      "device_type": "Switch",
+      "processing_capacity_mbps": 20000.0,
+      "status": "active",
+      "location": "Rack-4",
+      "cost": 2200.0,
+      "x": 800.0,
+      "y": 240.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "S1",
+      "name": "Compute 1",
+      "device_type": "Server",
+      "processing_capacity_mbps": 10000.0,
+      "status": "active",
+      "location": "Rack-1",
+      "cost": 1800.0,
+      "x": 140.0,
+      "y": 380.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "S2",
+      "name": "Compute 2",
+      "device_type": "Server",
+      "processing_capacity_mbps": 10000.0,
+      "status": "active",
+      "location": "Rack-2",
+      "cost": 1800.0,
+      "x": 360.0,
+      "y": 380.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "S3",
+      "name": "Storage 1",
+      "device_type": "Server",
+      "processing_capacity_mbps": 10000.0,
+      "status": "active",
+      "location": "Rack-3",
+      "cost": 2000.0,
+      "x": 580.0,
+      "y": 380.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    },
+    {
+      "node_id": "S4",
+      "name": "Storage 2",
+      "device_type": "Server",
+      "processing_capacity_mbps": 10000.0,
+      "status": "active",
+      "location": "Rack-4",
+      "cost": 2000.0,
+      "x": 800.0,
+      "y": 380.0,
+      "metadata_json": {
+        "synthetic": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "link_id": "L1",
+      "source": "SP1",
+      "target": "LF1",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 0.5,
+      "cost": 900.0,
+      "reliability": 0.9995,
+      "status": "active"
+    },
+    {
+      "link_id": "L2",
+      "source": "SP1",
+      "target": "LF2",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 0.5,
+      "cost": 900.0,
+      "reliability": 0.9995,
+      "status": "active"
+    },
+    {
+      "link_id": "L3",
+      "source": "SP1",
+      "target": "LF3",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 0.5,
+      "cost": 900.0,
+      "reliability": 0.9995,
+      "status": "active"
+    },
+    {
+      "link_id": "L4",
+      "source": "SP1",
+      "target": "LF4",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 0.5,
+      "cost": 900.0,
+      "reliability": 0.9995,
+      "status": "active"
+    },
+    {
+      "link_id": "L5",
+      "source": "SP2",
+      "target": "LF1",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 0.5,
+      "cost": 900.0,
+      "reliability": 0.9995,
+      "status": "active"
+    },
+    {
+      "link_id": "L6",
+      "source": "SP2",
+      "target": "LF2",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 0.5,
+      "cost": 900.0,
+      "reliability": 0.9995,
+      "status": "active"
+    },
+    {
+      "link_id": "L7",
+      "source": "SP2",
+      "target": "LF3",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 0.5,
+      "cost": 900.0,
+      "reliability": 0.9995,
+      "status": "active"
+    },
+    {
+      "link_id": "L8",
+      "source": "SP2",
+      "target": "LF4",
+      "bandwidth_mbps": 2000.0,
+      "latency_ms": 0.5,
+      "cost": 900.0,
+      "reliability": 0.9995,
+      "status": "active"
+    },
+    {
+      "link_id": "L9",
+      "source": "LF1",
+      "target": "S1",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 0.3,
+      "cost": 450.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L10",
+      "source": "LF2",
+      "target": "S2",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 0.3,
+      "cost": 450.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L11",
+      "source": "LF3",
+      "target": "S3",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 0.3,
+      "cost": 450.0,
+      "reliability": 0.999,
+      "status": "active"
+    },
+    {
+      "link_id": "L12",
+      "source": "LF4",
+      "target": "S4",
+      "bandwidth_mbps": 1000.0,
+      "latency_ms": 0.3,
+      "cost": 450.0,
+      "reliability": 0.999,
+      "status": "active"
+    }
+  ],
+  "demands": [
+    {
+      "demand_id": "D1",
+      "source": "S1",
+      "destination": "S3",
+      "bandwidth_mbps": 800.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D2",
+      "source": "S2",
+      "destination": "S4",
+      "bandwidth_mbps": 750.0,
+      "priority": "high",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D3",
+      "source": "S1",
+      "destination": "S4",
+      "bandwidth_mbps": 600.0,
+      "priority": "medium",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    },
+    {
+      "demand_id": "D4",
+      "source": "S2",
+      "destination": "S3",
+      "bandwidth_mbps": 550.0,
+      "priority": "medium",
+      "packet_size_bytes": 1500,
+      "volume_gb": 10.0
+    }
+  ],
+  "failure_scenarios": [
+    {
+      "scenario_id": "dc_sp1_fail",
+      "name": "Spine SP1 Failure",
+      "scenario_type": "single_node",
+      "config_json": {
+        "failed_nodes": [
+          "SP1"
+        ]
+      }
+    },
+    {
+      "scenario_id": "dc_bw_deg",
+      "name": "Spine Uplink 50% Degradation",
+      "scenario_type": "bandwidth_reduction",
+      "config_json": {
+        "failed_links": [
+          "L1",
+          "L5"
+        ],
+        "bandwidth_factor": 0.5
+      }
+    }
+  ]
+}

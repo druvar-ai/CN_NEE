@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Architecture — NEE 2.0 Offline Guide</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script defer src="assets/search-index.js"></script>
+  <script defer src="assets/guide.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <button id="menuToggle" class="menu-btn" type="button" aria-label="Toggle navigation">&#9776;</button>
+    <a class="brand" href="index.html">NEE 2.0 Docs <span class="brand-badge">OFFLINE</span></a>
+    <div class="search-wrap">
+      <input id="docSearch" class="search-input" type="search" placeholder="Search documentation..." aria-label="Search documentation" autocomplete="off" />
+      <div id="searchResults" class="search-results" role="listbox"></div>
+    </div>
+    <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+  </header>
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="nav-group"><div class="nav-label">Start Here</div><a class="nav-link" href="index.html">Overview</a><a class="nav-link" href="installation.html">Installation &amp; Startup</a></div><div class="nav-group"><div class="nav-label">Using NEE</div><a class="nav-link" href="user-guide.html">User Guide (10 Views)</a><a class="nav-link" href="topology-library.html">Topology Test Library</a><a class="nav-link" href="manual-testing.html">Manual Testing Handbook</a></div><div class="nav-group"><div class="nav-label">Technical Reference</div><a class="nav-link active" href="architecture.html">System Architecture</a><a class="nav-link" href="ai-agent.html">AI Agent &amp; NL Guide</a><a class="nav-link" href="api-reference.html">API Reference (52 Ops)</a></div><div class="nav-group"><div class="nav-label">Operations</div><a class="nav-link" href="security.html">Security &amp; Auth</a><a class="nav-link" href="troubleshooting.html">Troubleshooting</a></div><div class="nav-group"><div class="nav-label">Academic</div><a class="nav-link" href="demo-viva.html">Demo &amp; Viva Guide</a><a class="nav-link" href="glossary.html">Glossary</a></div>
+    </nav>
+    <main id="main-content" class="content">
+      <h1>System Architecture</h1><p class="lead">Single-process, offline-first architecture combining deterministic network graph engines, evolutionary optimization, and an autonomous AI orchestrator.</p><div class="diagram-box">
+<svg viewBox="0 0 820 310" width="100%" role="img" aria-label="NEE 2.0 Architecture Diagram" xmlns="http://www.w3.org/2000/svg">
+  <rect x="10" y="10" width="800" height="62" rx="10" fill="#0284c7" opacity="0.14" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="410" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Frontend: React 18 + TypeScript + Vite 6.4.6 (10 Lazy-Loaded Views · React Flow · Recharts)</text>
+  <text x="410" y="56" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">REST JSON (/api/*) via Vite dev proxy or Nginx same-origin proxy</text>
+  <line x1="410" y1="72" x2="410" y2="96" stroke="#0284c7" stroke-width="2"/>
+  <rect x="10" y="96" width="800" height="58" rx="10" fill="#0ea5e9" opacity="0.12" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="410" y="121" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">FastAPI 0.170.7 + Starlette 1.11.2 · Security Middleware (Argon2id Auth · RBAC · Rate Limit · Headers)</text>
+  <text x="410" y="140" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">52 OpenAPI Operations across 42 Paths · Single-Worker Process</text>
+  <line x1="150" y1="154" x2="150" y2="178" stroke="#0284c7" stroke-width="2"/>
+  <line x1="410" y1="154" x2="410" y2="178" stroke="#0284c7" stroke-width="2"/>
+  <line x1="670" y1="154" x2="670" y2="178" stroke="#0284c7" stroke-width="2"/>
+  <rect x="10" y="178" width="250" height="60" rx="10" fill="#10b981" opacity="0.12" stroke="#10b981" stroke-width="1.5"/>
+  <text x="135" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">BoundedJobExecutor</text>
+  <text x="135" y="222" text-anchor="middle" font-size="11.5" fill="currentColor" opacity="0.8">2 workers · 8 queued · cancel &amp; recovery</text>
+  <rect x="285" y="178" width="250" height="60" rx="10" fill="#8b5cf6" opacity="0.12" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="410" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">17-State AI Agent + NL Parser</text>
+  <text x="410" y="222" text-anchor="middle" font-size="11.5" fill="currentColor" opacity="0.8">split_v1 (active) · paired_cases_v1</text>
+  <rect x="560" y="178" width="250" height="60" rx="10" fill="#f59e0b" opacity="0.12" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="685" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Deterministic Engines</text>
+  <text x="685" y="222" text-anchor="middle" font-size="11.5" fill="currentColor" opacity="0.8">NetworkX · Sim · Failure · Fitness · GA</text>
+  <line x1="410" y1="238" x2="410" y2="258" stroke="#0284c7" stroke-width="2"/>
+  <rect x="180" y="258" width="460" height="42" rx="10" fill="#64748b" opacity="0.16" stroke="#64748b" stroke-width="1.5"/>
+  <text x="410" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">SQLite (SQLAlchemy 2.0 ORM · WAL Mode · Online backup() · FK ON)</text>
+</svg>
+</div><h2>Subsystem Responsibilities</h2><div class="table-wrap"><table><thead><tr><th>Layer</th><th>Key Technologies</th><th>Role</th></tr></thead><tbody><tr><td>Frontend</td><td>React 18, TypeScript, Vite 6.4.6, Tailwind CSS, React Flow, Recharts</td><td>10 lazy-loaded views, interactive graph canvas, charts, NL preview &amp; confirm.</td></tr><tr><td>API &amp; Security</td><td>FastAPI 0.170.7, Starlette 1.11.2, Pydantic 2.10.4, Argon2id</td><td>52 REST operations, validation, optional RBAC auth, rate limits, headers.</td></tr><tr><td>Execution</td><td>BoundedJobExecutor</td><td>Single-process concurrency cap (2 workers, 8 queued), cooperative cancellation, restart recovery.</td></tr><tr><td>AI Agent</td><td>AgentOrchestrator, NL parser, paired_cases_v1</td><td>17-state autonomous pipeline, immutable snapshots, budget accounting, independent validation.</td></tr><tr><td>Networking</td><td>NetworkX 3.4.2, NumPy 2.2.1, Pandas 2.2.3</td><td>Analysis, flow simulation, 8 failure types, GA/Greedy/Random optimization.</td></tr><tr><td>Persistence</td><td>SQLite + SQLAlchemy 2.0.36 + WAL online backup</td><td>Topologies, experiments, agent traces, auth sessions, schema versioning.</td></tr></tbody></table></div>
+      <div class="pager"><a href="manual-testing.html">&larr; Manual Testing Handbook</a><a href="ai-agent.html">AI Agent &amp; NL Guide &rarr;</a></div>
+      <footer class="page-footer">
+        Network Evolution Engine (NEE 2.0) &bull; Offline HTML Documentation &bull; Works directly via <code>file://</code> without internet or backend server.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
